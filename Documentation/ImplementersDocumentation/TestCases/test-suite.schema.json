@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://standards.buildingsmart.org/IDS/testcases/manifest.schema.json",
-  "title": "IDS Test Suite Manifest",
-  "description": "Decoupled manifest binding IDS specifications, IFC models, and schema-aware expected outcomes.",
+  "$id": "https://standards.buildingsmart.org/IDS/testcases/test-suite.schema.json",
+  "title": "IDS Test Suite",
+  "description": "Decoupled test suite definition binding IDS specifications, IFC models, and schema-aware expected outcomes.",
   "type": "object",
   "required": ["version", "models", "tests"],
   "additionalProperties": false,

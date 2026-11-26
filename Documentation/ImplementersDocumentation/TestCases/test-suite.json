@@ -1,5 +1,5 @@
 {
-  "$schema": "./manifest.schema.json",
+  "$schema": "./test-suite.schema.json",
   "version": "2.0",
   "models": {
     "attribute/a_prohibited_facet_returns_the_opposite_of_a_required_facet": {
