@@ -206,12 +206,15 @@ namespace SchemaProject.DocAutomation
             // Validate concrete IFC files and STEP FILE_SCHEMA headers for all models
             foreach (var (modelId, model) in suite.Models)
             {
-                if (!referencedModels.Contains(modelId))
-                    result.Warnings.Add($"Unreferenced model in test-suite.json: '{modelId}'.");
+                var isCoveredByTest = referencedModels.Contains(modelId);
+                if (!isCoveredByTest)
+                    result.Errors.Add($"Unreferenced model in test-suite.json (not covered by any test): '{modelId}'.");
 
                 foreach (var (declaredSchema, fullPath) in ResolveModelFiles(testCasesFolder, model))
                 {
-                    referencedIfcFullPaths.Add(fullPath);
+                    if (isCoveredByTest)
+                        referencedIfcFullPaths.Add(fullPath);
+
                     if (!File.Exists(fullPath))
                     {
                         result.Errors.Add($"Model '{modelId}' ({declaredSchema}) references missing IFC file: {fullPath}");
@@ -230,19 +233,36 @@ namespace SchemaProject.DocAutomation
                 }
             }
 
-            // Informational counts for files on disk not referenced by test-suite.json
-            var allIdsOnDisk = testCasesFolder.GetFiles("*.ids", SearchOption.AllDirectories)
+            // Error for every .ids and .ifc file on disk not covered by any test in test-suite.json
+            var unreferencedIds = testCasesFolder.GetFiles("*.ids", SearchOption.AllDirectories)
                 .Select(f => Path.GetFullPath(f.FullName))
+                .Where(p => !referencedIdsFullPaths.Contains(p))
+                .OrderBy(p => p, StringComparer.OrdinalIgnoreCase)
                 .ToList();
-            var allIfcOnDisk = testCasesFolder.GetFiles("*.ifc", SearchOption.AllDirectories)
+
+            var unreferencedIfc = testCasesFolder.GetFiles("*.ifc", SearchOption.AllDirectories)
                 .Select(f => Path.GetFullPath(f.FullName))
+                .Where(p => !referencedIfcFullPaths.Contains(p))
+                .OrderBy(p => p, StringComparer.OrdinalIgnoreCase)
                 .ToList();
+
+            foreach (var idsPath in unreferencedIds)
+            {
+                var relPath = Path.GetRelativePath(testCasesFolder.FullName, idsPath).Replace('\\', '/');
+                result.Errors.Add($"IDS file not covered by any test in test-suite.json: {relPath}");
+            }
+
+            foreach (var ifcPath in unreferencedIfc)
+            {
+                var relPath = Path.GetRelativePath(testCasesFolder.FullName, ifcPath).Replace('\\', '/');
+                result.Errors.Add($"IFC file not covered by any test in test-suite.json: {relPath}");
+            }
 
             result.TestCount = suite.Tests.Count;
             result.ModelCount = suite.Models.Count;
             result.ReferencedIdsCount = referencedIdsFullPaths.Count;
-            result.UnreferencedIdsCount = allIdsOnDisk.Count(p => !referencedIdsFullPaths.Contains(p));
-            result.UnreferencedIfcCount = allIfcOnDisk.Count(p => !referencedIfcFullPaths.Contains(p));
+            result.UnreferencedIdsCount = unreferencedIds.Count;
+            result.UnreferencedIfcCount = unreferencedIfc.Count;
 
             return result;
         }

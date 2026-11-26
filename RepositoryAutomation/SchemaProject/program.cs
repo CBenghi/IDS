@@ -22,16 +22,14 @@ class Program
 		//
 		Console.WriteLine("Hello IDS!");
 		var delete_ids_first = args.Any(x => x.Equals("--delete-ids-first"));
-		var ok = RegenIDS(delete_ids_first);
+		var validate_only = args.Any(x => x.Equals("--validate-only"));
+		var ok = validate_only ? ValidateOnly() : RegenIDS(delete_ids_first);
 		Console.WriteLine("Done");
 		return ok ? 0 : 1;
 	}
 
-	private static bool RegenIDS(bool delete_ids_first)
+	private static DirectoryInfo? FindTestCasesFolder()
 	{
-		bool inScript = false;
-		string file = "";
-		var buffer = new StringBuilder();
 		DirectoryInfo? testCasesFolder = new DirectoryInfo(".");
 		Console.WriteLine($"Process started in: {testCasesFolder.FullName}");
 		while (testCasesFolder is not null)
@@ -39,17 +37,50 @@ class Program
 			var p = Path.Combine(testCasesFolder.FullName, "Documentation", "ImplementersDocumentation", "TestCases");
 			DirectoryInfo d = new DirectoryInfo(p);
 			if (d.Exists)
-			{
-				testCasesFolder = d;
-				break;
-			}
+				return d;
 			testCasesFolder = testCasesFolder.Parent;
 		}
+		Message("Directory of Test Cases not found. Execution cancelled.", ConsoleColor.Red);
+		return null;
+	}
+
+	private static bool ValidateOnly()
+	{
+		var testCasesFolder = FindTestCasesFolder();
 		if (testCasesFolder is null)
-		{
-			Message("Directory of Test Cases not found. Execution cancelled.", ConsoleColor.Red);
 			return false;
+		return ValidateTestSuite(testCasesFolder);
+	}
+
+	private static bool ValidateTestSuite(DirectoryInfo testCasesFolder)
+	{
+		var validation = TestSuite.Validate(testCasesFolder);
+		foreach (var warning in validation.Warnings)
+		{
+			Message($"Test suite warning: {warning}", ConsoleColor.DarkYellow);
 		}
+		foreach (var error in validation.Errors)
+		{
+			Message($"Test suite error: {error}", ConsoleColor.Red);
+		}
+
+		if (validation.IsValid)
+		{
+			Message($"Test suite valid: {validation.TestCount} tests, {validation.ReferencedIdsCount} unique IDS refs, {validation.ModelCount} IFC models.", ConsoleColor.Green);
+		}
+
+		Console.WriteLine("");
+		return validation.IsValid;
+	}
+
+	private static bool RegenIDS(bool delete_ids_first)
+	{
+		bool inScript = false;
+		string file = "";
+		var buffer = new StringBuilder();
+		var testCasesFolder = FindTestCasesFolder();
+		if (testCasesFolder is null)
+			return false;
 		Console.WriteLine($"Testcase generation started in: {testCasesFolder.FullName}");
 		FileInfo scriptsFile = new FileInfo(Path.Combine(testCasesFolder.FullName, "scripts.md"));
 		if (!scriptsFile.Exists)
@@ -132,34 +163,17 @@ class Program
 		}
 
 		// Validate test-suite.json against generated IDS files and IFC fixtures
-		var validation = TestSuite.Validate(testCasesFolder);
-		foreach (var warning in validation.Warnings)
-		{
-			Message($"Test suite warning: {warning}", ConsoleColor.DarkYellow);
-		}
-		foreach (var error in validation.Errors)
-		{
-			Message($"Test suite error: {error}", ConsoleColor.Red);
-		}
-
-		if (validation.IsValid)
-		{
-			Message($"Test suite valid: {validation.TestCount} tests, {validation.ReferencedIdsCount} unique IDS refs, {validation.ModelCount} IFC models.", ConsoleColor.Green);
-			if (validation.UnreferencedIdsCount > 0 || validation.UnreferencedIfcCount > 0)
-			{
-				Message($"Unreferenced legacy files on disk: {validation.UnreferencedIdsCount} IDS, {validation.UnreferencedIfcCount} IFC.", ConsoleColor.DarkYellow);
-			}
-		}
-
-		Console.WriteLine("");
-		return validation.IsValid;
+		return ValidateTestSuite(testCasesFolder);
 	}
 
 	internal static void Message(string v, ConsoleColor messageColor)
 	{
 		var restore = Console.ForegroundColor;
 		Console.ForegroundColor = messageColor;
-		Console.WriteLine(v);
+		if (messageColor == ConsoleColor.Red)
+			Console.Error.WriteLine(v);
+		else
+			Console.WriteLine(v);
 		Console.ForegroundColor = restore;
 	}
 }

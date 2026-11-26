@@ -164,7 +164,9 @@ class Build : NukeBuild
 		.Executes(() =>
 		{
 			DotNetTasks.DotNetRun(s => s
-				.SetProjectFile(SchemaProjectFileName).SetConfiguration("Release")
+				.SetProjectFile(SchemaProjectFileName)
+				.SetConfiguration("Release")
+				.EnableNoLaunchProfile()
 			);
 		});
 
@@ -173,9 +175,10 @@ class Build : NukeBuild
 		.Executes(() =>
 		{
 			DotNetTasks.DotNetRun(s => s
-				.SetProjectFile(SchemaProjectFileName).SetConfiguration("Release").SetApplicationArguments(
-					"--rename-single-ifc"
-				)
+				.SetProjectFile(SchemaProjectFileName)
+				.SetConfiguration("Release")
+				.EnableNoLaunchProfile()
+				.SetApplicationArguments("--rename-single-ifc")
 			);
 		});
 
@@ -295,10 +298,27 @@ class Build : NukeBuild
 		});
 
 	/// <summary>
+	/// Validates test-suite.json references, STEP FILE_SCHEMA headers, outcome rules, and ensures no uncovered IDS or IFC files exist.
+	/// </summary>
+	Target ValidateTestSuite => _ => _
+		.AssuredAfterFailure()
+		.DependsOn(CleanSchemaProject)
+		.Executes(() =>
+		{
+			DotNetTasks.DotNetRun(s => s
+				.SetProjectFile(SchemaProjectFileName)
+				.SetConfiguration("Release")
+				.EnableNoLaunchProfile()
+				.SetApplicationArguments("--validate-only")
+			);
+		});
+
+	/// <summary>
 	/// Perform all quality assurance of published IDS files; this is the one invoked by default
 	/// </summary>
 	Target AuditAllIdsFiles => _ => _
 		.AssuredAfterFailure()
+		.DependsOn(ValidateTestSuite)
 		.DependsOn(AuditDocTestCases)
 		.DependsOn(AuditExamples)
 		.DependsOn(TestAccurateInvalid)
