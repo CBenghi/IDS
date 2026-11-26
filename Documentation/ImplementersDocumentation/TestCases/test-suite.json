@@ -1469,7 +1469,7 @@
   "tests": [
     {
       "id": "attribute/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
-      "ids": "attribute/fail-a_prohibited_facet_returns_the_opposite_of_a_required_facet.ids",
+      "ids": "attribute/prohibited_name.ids",
       "ifc": "attribute/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "A prohibited facet returns the opposite of a required facet",
       "outcomes": [
@@ -1480,7 +1480,7 @@
     },
     {
       "id": "attribute/an_optional_attribute_fails_if_empty",
-      "ids": "attribute/fail-an_optional_attribute_fails_if_empty.ids",
+      "ids": "attribute/optional_name_equals_foobar.ids",
       "ifc": "attribute/an_optional_attribute_fails_if_empty",
       "description": "An optional attribute fails if empty",
       "outcomes": [
@@ -1491,7 +1491,7 @@
     },
     {
       "id": "attribute/attributes_are_not_inherited_by_the_occurrence",
-      "ids": "attribute/fail-attributes_are_not_inherited_by_the_occurrence.ids",
+      "ids": "attribute/description_equals_foobar.ids",
       "ifc": "attribute/attributes_are_not_inherited_by_the_occurrence",
       "description": "Attributes are not inherited by the occurrence",
       "outcomes": [
@@ -1502,7 +1502,7 @@
     },
     {
       "id": "attribute/attributes_should_check_strings_case_sensitively_2_2",
-      "ids": "attribute/fail-attributes_should_check_strings_case_sensitively_2_2.ids",
+      "ids": "attribute/name_equals_foobar.ids",
       "ifc": "attribute/attributes_should_check_strings_case_sensitively",
       "description": "Attributes should check strings case sensitively 2/2",
       "outcomes": [
@@ -1513,7 +1513,7 @@
     },
     {
       "id": "attribute/attributes_with_a_logical_unknown_always_fail",
-      "ids": "attribute/fail-attributes_with_a_logical_unknown_always_fail.ids",
+      "ids": "attribute/logical_attribute_layer_on.ids",
       "ifc": "attribute/attributes_with_a_logical_unknown_always_fail",
       "description": "Attributes with a logical unknown always fail",
       "outcomes": [
@@ -1524,7 +1524,7 @@
     },
     {
       "id": "attribute/attributes_with_an_empty_list_always_fail",
-      "ids": "attribute/fail-attributes_with_an_empty_list_always_fail.ids",
+      "ids": "attribute/list_attribute_relating_priorities.ids",
       "ifc": "attribute/attributes_with_an_empty_list_always_fail",
       "description": "Attributes with an empty list always fail",
       "outcomes": [
@@ -1535,7 +1535,7 @@
     },
     {
       "id": "attribute/attributes_with_an_empty_set_always_fail",
-      "ids": "attribute/fail-attributes_with_an_empty_set_always_fail.ids",
+      "ids": "attribute/set_attribute_layer_styles.ids",
       "ifc": "attribute/attributes_with_an_empty_set_always_fail",
       "description": "Attributes with an empty set always fail",
       "outcomes": [
@@ -1546,7 +1546,7 @@
     },
     {
       "id": "attribute/attributes_with_empty_strings_always_fail",
-      "ids": "attribute/fail-attributes_with_empty_strings_always_fail.ids",
+      "ids": "attribute/required_name.ids",
       "ifc": "attribute/an_optional_attribute_fails_if_empty",
       "description": "Attributes with empty strings always fail",
       "outcomes": [
@@ -1557,7 +1557,7 @@
     },
     {
       "id": "attribute/attributes_with_null_values_always_fail",
-      "ids": "attribute/fail-attributes_with_empty_strings_always_fail.ids",
+      "ids": "attribute/required_name.ids",
       "ifc": "attribute/attributes_with_null_values_always_fail",
       "description": "Attributes with null values always fail",
       "outcomes": [
@@ -1568,7 +1568,7 @@
     },
     {
       "id": "attribute/booleans_must_be_specified_as_lowercase_strings_1_3",
-      "ids": "attribute/fail-booleans_must_be_specified_as_lowercase_strings_1_3.ids",
+      "ids": "attribute/boolean_is_milestone_true.ids",
       "ifc": "attribute/booleans_must_be_specified_as_lowercase_strings",
       "description": "Booleans must be specified as lowercase strings 1/3",
       "outcomes": [
@@ -1579,7 +1579,7 @@
     },
     {
       "id": "attribute/dates_are_treated_as_strings_1_2",
-      "ids": "attribute/fail-dates_are_treated_as_strings_1_2.ids",
+      "ids": "attribute/date_edition_date.ids",
       "ifc": "attribute/dates_are_treated_as_strings",
       "description": "Dates are treated as strings 1/2",
       "outcomes": [
@@ -1590,7 +1590,7 @@
     },
     {
       "id": "attribute/durations_are_treated_as_strings_2_2",
-      "ids": "attribute/fail-durations_are_treated_as_strings_2_2.ids",
+      "ids": "attribute/duration_schedule_duration_pt16h.ids",
       "ifc": "attribute/durations_are_treated_as_strings",
       "description": "Durations are treated as strings 2/2",
       "outcomes": [
@@ -1601,7 +1601,7 @@
     },
     {
       "id": "attribute/ids_does_not_handle_string_truncation_such_as_for_identifiers",
-      "ids": "attribute/fail-ids_does_not_handle_string_truncation_such_as_for_identifiers.ids",
+      "ids": "attribute/identifier_string_over_255_chars.ids",
       "ifc": "attribute/ids_does_not_handle_string_truncation_such_as_for_identifiers",
       "description": "IDS does not handle string truncation such as for identifiers",
       "outcomes": [
@@ -1612,7 +1612,7 @@
     },
     {
       "id": "attribute/numeric_values_are_checked_using_type_casting_4_4",
-      "ids": "attribute/fail-numeric_values_are_checked_using_type_casting_4_4.ids",
+      "ids": "attribute/numeric_refraction_index_42.ids",
       "ifc": "attribute/numeric_values_are_checked_using_type_casting",
       "description": "Numeric values are checked using type casting 4/4",
       "outcomes": [
@@ -1623,7 +1623,7 @@
     },
     {
       "id": "attribute/value_restrictions_may_be_used_3_3",
-      "ids": "attribute/fail-value_restrictions_may_be_used_3_3.ids",
+      "ids": "attribute/name_enumeration_foo_bar.ids",
       "ifc": "attribute/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "Value restrictions may be used 3/3",
       "outcomes": [
@@ -1634,7 +1634,7 @@
     },
     {
       "id": "attribute/booleans_must_be_specified_as_lowercase_strings_2_3",
-      "ids": "attribute/invalid-booleans_must_be_specified_as_lowercase_strings_2_3.ids",
+      "ids": "attribute/boolean_is_milestone_uppercase_false.ids",
       "ifc": "attribute/booleans_must_be_specified_as_lowercase_strings",
       "description": "Booleans must be specified as lowercase strings 2/3",
       "outcomes": [
@@ -1645,7 +1645,7 @@
     },
     {
       "id": "attribute/derived_attributes_cannot_be_checked_and_always_fail",
-      "ids": "attribute/invalid-derived_attributes_cannot_be_checked_and_always_fail.ids",
+      "ids": "attribute/derived_attribute_dim.ids",
       "ifc": "attribute/derived_attributes_cannot_be_checked_and_always_fail",
       "description": "Derived attributes cannot be checked and always fail",
       "outcomes": [
@@ -1656,7 +1656,7 @@
     },
     {
       "id": "attribute/integers_cannot_be_expressed_as_floating_point_numbers_2_2",
-      "ids": "attribute/invalid-integers_cannot_be_expressed_as_floating_point_numbers_2_2.ids",
+      "ids": "attribute/integer_number_of_risers_float_42_0.ids",
       "ifc": "attribute/integers_cannot_be_expressed_as_floating_point_numbers",
       "description": "Integers cannot be expressed as floating point numbers 2/2",
       "outcomes": [
@@ -1667,7 +1667,7 @@
     },
     {
       "id": "attribute/invalid_attribute_names_always_fail",
-      "ids": "attribute/invalid-invalid_attribute_names_always_fail.ids",
+      "ids": "attribute/nonexistent_attribute_acting_role.ids",
       "ifc": "attribute/attributes_with_null_values_always_fail",
       "description": "Invalid attribute names always fail",
       "outcomes": [
@@ -1678,7 +1678,7 @@
     },
     {
       "id": "attribute/inverse_attributes_cannot_be_checked_and_always_fail",
-      "ids": "attribute/invalid-inverse_attributes_cannot_be_checked_and_always_fail.ids",
+      "ids": "attribute/inverse_attribute_engaged_in.ids",
       "ifc": "attribute/inverse_attributes_cannot_be_checked_and_always_fail",
       "description": "Inverse attributes cannot be checked and always fail",
       "outcomes": [
@@ -1689,7 +1689,7 @@
     },
     {
       "id": "attribute/only_specifically_formatted_numbers_are_allowed_1_4",
-      "ids": "attribute/invalid-only_specifically_formatted_numbers_are_allowed_1_4.ids",
+      "ids": "attribute/numeric_format_comma_decimal.ids",
       "ifc": "attribute/numeric_values_are_checked_using_type_casting",
       "description": "Only specifically formatted numbers are allowed 1/4",
       "outcomes": [
@@ -1700,7 +1700,7 @@
     },
     {
       "id": "attribute/only_specifically_formatted_numbers_are_allowed_2_4",
-      "ids": "attribute/invalid-only_specifically_formatted_numbers_are_allowed_2_4.ids",
+      "ids": "attribute/numeric_format_thousands_separator.ids",
       "ifc": "attribute/only_specifically_formatted_numbers_are_allowed",
       "description": "Only specifically formatted numbers are allowed 2/4",
       "outcomes": [
@@ -1711,7 +1711,7 @@
     },
     {
       "id": "attribute/specifying_a_float_when_the_value_is_an_integer_is_invalid",
-      "ids": "attribute/invalid-specifying_a_float_when_the_value_is_an_integer_is_invalid.ids",
+      "ids": "attribute/integer_pattern_float_42_3.ids",
       "ifc": "attribute/integers_cannot_be_expressed_as_floating_point_numbers",
       "description": "Specifying a float when the value is an integer is invalid",
       "outcomes": [
@@ -1722,7 +1722,7 @@
     },
     {
       "id": "attribute/value_checks_always_fail_for_lists",
-      "ids": "attribute/invalid-value_checks_always_fail_for_lists.ids",
+      "ids": "attribute/list_attribute_value_check.ids",
       "ifc": "attribute/derived_attributes_cannot_be_checked_and_always_fail",
       "description": "Value checks always fail for lists",
       "outcomes": [
@@ -1733,7 +1733,7 @@
     },
     {
       "id": "attribute/value_checks_always_fail_for_objects",
-      "ids": "attribute/invalid-value_checks_always_fail_for_objects.ids",
+      "ids": "attribute/object_attribute_value_check.ids",
       "ifc": "attribute/value_checks_always_fail_for_objects",
       "description": "Value checks always fail for objects",
       "outcomes": [
@@ -1744,7 +1744,7 @@
     },
     {
       "id": "attribute/value_checks_always_fail_for_selects",
-      "ids": "attribute/invalid-value_checks_always_fail_for_selects.ids",
+      "ids": "attribute/select_attribute_value_check.ids",
       "ifc": "attribute/value_checks_always_fail_for_selects",
       "description": "Value checks always fail for selects",
       "outcomes": [
@@ -1755,7 +1755,7 @@
     },
     {
       "id": "attribute/a_required_facet_checks_all_parameters_as_normal",
-      "ids": "attribute/fail-attributes_with_empty_strings_always_fail.ids",
+      "ids": "attribute/required_name.ids",
       "ifc": "attribute/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "A required facet checks all parameters as normal",
       "outcomes": [
@@ -1766,7 +1766,7 @@
     },
     {
       "id": "attribute/an_optional_attribute_passes_if_null",
-      "ids": "attribute/fail-an_optional_attribute_fails_if_empty.ids",
+      "ids": "attribute/optional_name_equals_foobar.ids",
       "ifc": "attribute/attributes_with_null_values_always_fail",
       "description": "An optional attribute passes if null",
       "outcomes": [
@@ -1777,7 +1777,7 @@
     },
     {
       "id": "attribute/an_optional_attribute_passes_if_specified",
-      "ids": "attribute/fail-an_optional_attribute_fails_if_empty.ids",
+      "ids": "attribute/optional_name_equals_foobar.ids",
       "ifc": "attribute/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "An optional attribute passes if specified",
       "outcomes": [
@@ -1788,7 +1788,7 @@
     },
     {
       "id": "attribute/attributes_referencing_an_object_should_pass",
-      "ids": "attribute/pass-attributes_referencing_an_object_should_pass.ids",
+      "ids": "attribute/object_attribute_task_time.ids",
       "ifc": "attribute/attributes_referencing_an_object_should_pass",
       "description": "Attributes referencing an object should pass",
       "outcomes": [
@@ -1799,7 +1799,7 @@
     },
     {
       "id": "attribute/attributes_should_check_strings_case_sensitively_1_2",
-      "ids": "attribute/fail-attributes_should_check_strings_case_sensitively_2_2.ids",
+      "ids": "attribute/name_equals_foobar.ids",
       "ifc": "attribute/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "Attributes should check strings case sensitively 1/2",
       "outcomes": [
@@ -1810,7 +1810,7 @@
     },
     {
       "id": "attribute/attributes_with_a_boolean_false_should_pass",
-      "ids": "attribute/pass-attributes_with_a_boolean_false_should_pass.ids",
+      "ids": "attribute/boolean_attribute_is_critical.ids",
       "ifc": "attribute/attributes_with_a_boolean_false_should_pass",
       "description": "Attributes with a boolean false should pass",
       "outcomes": [
@@ -1821,7 +1821,7 @@
     },
     {
       "id": "attribute/attributes_with_a_boolean_true_should_pass",
-      "ids": "attribute/pass-attributes_with_a_boolean_false_should_pass.ids",
+      "ids": "attribute/boolean_attribute_is_critical.ids",
       "ifc": "attribute/attributes_with_a_boolean_true_should_pass",
       "description": "Attributes with a boolean true should pass",
       "outcomes": [
@@ -1832,7 +1832,7 @@
     },
     {
       "id": "attribute/attributes_with_a_select_referencing_a_primitive_should_pass",
-      "ids": "attribute/pass-attributes_with_a_select_referencing_a_primitive_should_pass.ids",
+      "ids": "attribute/select_attribute_diffuse_colour.ids",
       "ifc": "attribute/value_checks_always_fail_for_selects",
       "description": "Attributes with a select referencing a primitive should pass",
       "outcomes": [
@@ -1843,7 +1843,7 @@
     },
     {
       "id": "attribute/attributes_with_a_select_referencing_an_object_should_pass",
-      "ids": "attribute/pass-attributes_with_a_select_referencing_a_primitive_should_pass.ids",
+      "ids": "attribute/select_attribute_diffuse_colour.ids",
       "ifc": "attribute/attributes_with_a_select_referencing_an_object_should_pass",
       "description": "Attributes with a select referencing an object should pass",
       "outcomes": [
@@ -1854,7 +1854,7 @@
     },
     {
       "id": "attribute/attributes_with_a_string_value_should_pass",
-      "ids": "attribute/fail-attributes_with_empty_strings_always_fail.ids",
+      "ids": "attribute/required_name.ids",
       "ifc": "attribute/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "Attributes with a string value should pass",
       "outcomes": [
@@ -1865,7 +1865,7 @@
     },
     {
       "id": "attribute/attributes_with_a_zero_duration_should_pass",
-      "ids": "attribute/pass-attributes_with_a_zero_duration_should_pass.ids",
+      "ids": "attribute/duration_attribute_schedule_duration.ids",
       "ifc": "attribute/attributes_with_a_zero_duration_should_pass",
       "description": "Attributes with a zero duration should pass",
       "outcomes": [
@@ -1876,7 +1876,7 @@
     },
     {
       "id": "attribute/attributes_with_a_zero_number_have_meaning_and_should_pass",
-      "ids": "attribute/pass-attributes_with_a_zero_number_have_meaning_and_should_pass.ids",
+      "ids": "attribute/numeric_attribute_count_value.ids",
       "ifc": "attribute/attributes_with_a_zero_number_have_meaning_and_should_pass",
       "description": "Attributes with a zero number have meaning and should pass",
       "outcomes": [
@@ -1887,7 +1887,7 @@
     },
     {
       "id": "attribute/booleans_must_be_specified_as_lowercase_strings_3_3",
-      "ids": "attribute/pass-booleans_must_be_specified_as_lowercase_strings_3_3.ids",
+      "ids": "attribute/boolean_is_milestone_false.ids",
       "ifc": "attribute/booleans_must_be_specified_as_lowercase_strings",
       "description": "Booleans must be specified as lowercase strings 3/3",
       "outcomes": [
@@ -1898,7 +1898,7 @@
     },
     {
       "id": "attribute/dates_are_treated_as_strings_2_2",
-      "ids": "attribute/fail-dates_are_treated_as_strings_1_2.ids",
+      "ids": "attribute/date_edition_date.ids",
       "ifc": "attribute/dates_are_treated_as_strings_2",
       "description": "Dates are treated as strings 2/2",
       "outcomes": [
@@ -1909,7 +1909,7 @@
     },
     {
       "id": "attribute/durations_are_treated_as_strings_1_2",
-      "ids": "attribute/fail-durations_are_treated_as_strings_2_2.ids",
+      "ids": "attribute/duration_schedule_duration_pt16h.ids",
       "ifc": "attribute/durations_are_treated_as_strings_2",
       "description": "Durations are treated as strings 1/2",
       "outcomes": [
@@ -1920,7 +1920,7 @@
     },
     {
       "id": "attribute/globalids_are_treated_as_strings_and_not_expanded",
-      "ids": "attribute/pass-globalids_are_treated_as_strings_and_not_expanded.ids",
+      "ids": "attribute/globalid_exact_string.ids",
       "ifc": "attribute/attributes_with_null_values_always_fail",
       "description": "GlobalIds are treated as strings and not expanded",
       "outcomes": [
@@ -1931,7 +1931,7 @@
     },
     {
       "id": "attribute/integers_follow_the_same_rules_as_numbers",
-      "ids": "attribute/pass-integers_follow_the_same_rules_as_numbers.ids",
+      "ids": "attribute/integer_number_of_risers_42.ids",
       "ifc": "attribute/integers_cannot_be_expressed_as_floating_point_numbers",
       "description": "Integers follow the same rules as numbers",
       "outcomes": [
@@ -1942,7 +1942,7 @@
     },
     {
       "id": "attribute/name_restrictions_will_match_any_result_1_3",
-      "ids": "attribute/pass-name_restrictions_will_match_any_result_1_3.ids",
+      "ids": "attribute/name_pattern_on_material_layer_set.ids",
       "ifc": "attribute/name_restrictions_will_match_any_result",
       "description": "Name restrictions will match any result 1/3",
       "outcomes": [
@@ -1953,7 +1953,7 @@
     },
     {
       "id": "attribute/name_restrictions_will_match_any_result_2_3",
-      "ids": "attribute/pass-name_restrictions_will_match_any_result_2_3.ids",
+      "ids": "attribute/name_enumeration_name_or_description.ids",
       "ifc": "attribute/name_restrictions_will_match_any_result_2",
       "description": "Name restrictions will match any result 2/3",
       "outcomes": [
@@ -1964,7 +1964,7 @@
     },
     {
       "id": "attribute/name_restrictions_will_match_any_result_3_3",
-      "ids": "attribute/pass-name_restrictions_will_match_any_result_2_3.ids",
+      "ids": "attribute/name_enumeration_name_or_description.ids",
       "ifc": "attribute/name_restrictions_will_match_any_result_3",
       "description": "Name restrictions will match any result 3/3",
       "outcomes": [
@@ -1975,7 +1975,7 @@
     },
     {
       "id": "attribute/non_ascii_characters_are_treated_without_encoding",
-      "ids": "attribute/pass-non_ascii_characters_are_treated_without_encoding.ids",
+      "ids": "attribute/non_ascii_characters.ids",
       "ifc": "attribute/non_ascii_characters_are_treated_without_encoding",
       "description": "Non-ascii characters are treated without encoding",
       "outcomes": [
@@ -1986,7 +1986,7 @@
     },
     {
       "id": "attribute/numeric_values_are_checked_using_type_casting_1_4",
-      "ids": "attribute/fail-numeric_values_are_checked_using_type_casting_4_4.ids",
+      "ids": "attribute/numeric_refraction_index_42.ids",
       "ifc": "attribute/numeric_values_are_checked_using_type_casting_2",
       "description": "Numeric values are checked using type casting 1/4",
       "outcomes": [
@@ -1997,7 +1997,7 @@
     },
     {
       "id": "attribute/numeric_values_are_checked_using_type_casting_2_4",
-      "ids": "attribute/pass-numeric_values_are_checked_using_type_casting_2_4.ids",
+      "ids": "attribute/numeric_refraction_index_42_dot.ids",
       "ifc": "attribute/numeric_values_are_checked_using_type_casting_2",
       "description": "Numeric values are checked using type casting 2/4",
       "outcomes": [
@@ -2008,7 +2008,7 @@
     },
     {
       "id": "attribute/numeric_values_are_checked_using_type_casting_3_4",
-      "ids": "attribute/pass-numeric_values_are_checked_using_type_casting_3_4.ids",
+      "ids": "attribute/numeric_refraction_index_42_0.ids",
       "ifc": "attribute/numeric_values_are_checked_using_type_casting_2",
       "description": "Numeric values are checked using type casting 3/4",
       "outcomes": [
@@ -2019,7 +2019,7 @@
     },
     {
       "id": "attribute/only_specifically_formatted_numbers_are_allowed_3_4",
-      "ids": "attribute/pass-only_specifically_formatted_numbers_are_allowed_3_4.ids",
+      "ids": "attribute/numeric_scientific_lowercase_e.ids",
       "ifc": "attribute/only_specifically_formatted_numbers_are_allowed",
       "description": "Only specifically formatted numbers are allowed 3/4",
       "outcomes": [
@@ -2030,7 +2030,7 @@
     },
     {
       "id": "attribute/only_specifically_formatted_numbers_are_allowed_4_4",
-      "ids": "attribute/pass-only_specifically_formatted_numbers_are_allowed_4_4.ids",
+      "ids": "attribute/numeric_scientific_uppercase_e.ids",
       "ifc": "attribute/only_specifically_formatted_numbers_are_allowed",
       "description": "Only specifically formatted numbers are allowed 4/4",
       "outcomes": [
@@ -2041,7 +2041,7 @@
     },
     {
       "id": "attribute/strict_numeric_checking_may_be_done_with_a_bounds_restriction",
-      "ids": "attribute/pass-strict_numeric_checking_may_be_done_with_a_bounds_restriction.ids",
+      "ids": "attribute/numeric_bounds_restriction_42.ids",
       "ifc": "attribute/numeric_values_are_checked_using_type_casting_2",
       "description": "Strict numeric checking may be done with a bounds restriction",
       "outcomes": [
@@ -2052,7 +2052,7 @@
     },
     {
       "id": "attribute/typecast_checking_may_also_occur_within_enumeration_restrictions",
-      "ids": "attribute/pass-typecast_checking_may_also_occur_within_enumeration_restrictions.ids",
+      "ids": "attribute/numeric_enumeration_42_43.ids",
       "ifc": "attribute/numeric_values_are_checked_using_type_casting_2",
       "description": "Typecast checking may also occur within enumeration restrictions",
       "outcomes": [
@@ -2063,7 +2063,7 @@
     },
     {
       "id": "attribute/value_restrictions_may_be_used_1_3",
-      "ids": "attribute/fail-value_restrictions_may_be_used_3_3.ids",
+      "ids": "attribute/name_enumeration_foo_bar.ids",
       "ifc": "attribute/name_restrictions_will_match_any_result_2",
       "description": "Value restrictions may be used 1/3",
       "outcomes": [
@@ -2074,7 +2074,7 @@
     },
     {
       "id": "attribute/value_restrictions_may_be_used_2_3",
-      "ids": "attribute/fail-value_restrictions_may_be_used_3_3.ids",
+      "ids": "attribute/name_enumeration_foo_bar.ids",
       "ifc": "attribute/value_restrictions_may_be_used",
       "description": "Value restrictions may be used 2/3",
       "outcomes": [
@@ -2085,7 +2085,7 @@
     },
     {
       "id": "classification/a_classification_facet_with_no_data_matches_any_classification_1_2",
-      "ids": "classification/fail-a_classification_facet_with_no_data_matches_any_classification_1_2.ids",
+      "ids": "classification/wall_any_classification.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "A classification facet with no data matches any classification 1/2",
       "outcomes": [
@@ -2096,7 +2096,7 @@
     },
     {
       "id": "classification/a_prohibited_classification_reference_returns_the_opposite_of_a_required_facet",
-      "ids": "classification/fail-a_prohibited_classification_reference_returns_the_opposite_of_a_required_facet.ids",
+      "ids": "classification/slab_prohibited_foobar_1.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "A prohibited classification reference returns the opposite of a required facet",
       "outcomes": [
@@ -2107,7 +2107,7 @@
     },
     {
       "id": "classification/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
-      "ids": "classification/fail-a_prohibited_facet_returns_the_opposite_of_a_required_facet.ids",
+      "ids": "classification/slab_prohibited_any.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "A prohibited facet returns the opposite of a required facet",
       "outcomes": [
@@ -2118,7 +2118,7 @@
     },
     {
       "id": "classification/a_required_classification_system_fails_if_no_match",
-      "ids": "classification/fail-a_required_classification_system_fails_if_no_match.ids",
+      "ids": "classification/slab_system_foobar1.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "A required classification system fails if no match",
       "outcomes": [
@@ -2129,7 +2129,7 @@
     },
     {
       "id": "classification/an_optional_classification_value_fails_if_no_match",
-      "ids": "classification/fail-an_optional_classification_value_fails_if_no_match.ids",
+      "ids": "classification/wall_optional_value_expected.ids",
       "ifc": "classification/an_optional_classification_value_fails_if_no_match",
       "description": "An optional classification value fails if no match",
       "outcomes": [
@@ -2140,7 +2140,7 @@
     },
     {
       "id": "classification/both_system_and_value_must_match__all__not_any__if_specified_2_2",
-      "ids": "classification/fail-both_system_and_value_must_match__all__not_any__if_specified_2_2.ids",
+      "ids": "classification/column_system_foobar_value_1.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Both system and value must match (all, not any) if specified 2/2",
       "outcomes": [
@@ -2151,7 +2151,7 @@
     },
     {
       "id": "classification/occurrences_override_the_type_classification_per_system_2_3",
-      "ids": "classification/fail-occurrences_override_the_type_classification_per_system_2_3.ids",
+      "ids": "classification/wall_any_system_value_22.ids",
       "ifc": "classification/occurrences_override_the_type_classification_per_system",
       "description": "Occurrences override the type classification per system 2/3",
       "outcomes": [
@@ -2162,7 +2162,7 @@
     },
     {
       "id": "classification/restrictions_can_be_used_for_systems_1_2",
-      "ids": "classification/fail-restrictions_can_be_used_for_systems_1_2.ids",
+      "ids": "classification/wall_system_pattern_foo.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Restrictions can be used for systems 1/2",
       "outcomes": [
@@ -2173,7 +2173,7 @@
     },
     {
       "id": "classification/restrictions_can_be_used_for_values_3_3",
-      "ids": "classification/fail-restrictions_can_be_used_for_values_3_3.ids",
+      "ids": "classification/beam_value_pattern_1.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Restrictions can be used for values 3/3",
       "outcomes": [
@@ -2184,7 +2184,7 @@
     },
     {
       "id": "classification/systems_should_match_exactly_2_5",
-      "ids": "classification/fail-systems_should_match_exactly_2_5.ids",
+      "ids": "classification/wall_system_foobar.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Systems should match exactly 2/5",
       "outcomes": [
@@ -2195,7 +2195,7 @@
     },
     {
       "id": "classification/a_classification_facet_with_no_data_matches_any_classification_2_2",
-      "ids": "classification/pass-a_classification_facet_with_no_data_matches_any_classification_2_2.ids",
+      "ids": "classification/slab_any_classification.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "A classification facet with no data matches any classification 2/2",
       "outcomes": [
@@ -2206,7 +2206,7 @@
     },
     {
       "id": "classification/a_required_facet_checks_all_parameters_as_normal",
-      "ids": "classification/pass-a_classification_facet_with_no_data_matches_any_classification_2_2.ids",
+      "ids": "classification/slab_any_classification.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "A required facet checks all parameters as normal",
       "outcomes": [
@@ -2217,7 +2217,7 @@
     },
     {
       "id": "classification/an_optional_classification_value_passes_if_null",
-      "ids": "classification/fail-an_optional_classification_value_fails_if_no_match.ids",
+      "ids": "classification/wall_optional_value_expected.ids",
       "ifc": "classification/an_optional_classification_value_passes_if_null",
       "description": "An optional classification value passes if null",
       "outcomes": [
@@ -2228,7 +2228,7 @@
     },
     {
       "id": "classification/an_optional_classification_value_passes_if_specified",
-      "ids": "classification/fail-an_optional_classification_value_fails_if_no_match.ids",
+      "ids": "classification/wall_optional_value_expected.ids",
       "ifc": "classification/an_optional_classification_value_passes_if_specified",
       "description": "An optional classification value passes if specified",
       "outcomes": [
@@ -2239,7 +2239,7 @@
     },
     {
       "id": "classification/both_system_and_value_must_match__all__not_any__if_specified_1_2",
-      "ids": "classification/pass-both_system_and_value_must_match__all__not_any__if_specified_1_2.ids",
+      "ids": "classification/slab_system_foobar_value_1.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Both system and value must match (all, not any) if specified 1/2",
       "outcomes": [
@@ -2250,7 +2250,7 @@
     },
     {
       "id": "classification/non_rooted_resources_that_have_external_classification_references_should_also_pass",
-      "ids": "classification/pass-non_rooted_resources_that_have_external_classification_references_should_also_pass.ids",
+      "ids": "classification/material_any_system_value_1.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Non-rooted resources that have external classification references should also pass",
       "outcomes": [
@@ -2261,7 +2261,7 @@
     },
     {
       "id": "classification/occurrences_override_the_type_classification_per_system_1_3",
-      "ids": "classification/pass-occurrences_override_the_type_classification_per_system_1_3.ids",
+      "ids": "classification/wall_any_system_value_11.ids",
       "ifc": "classification/occurrences_override_the_type_classification_per_system",
       "description": "Occurrences override the type classification per system 1/3",
       "outcomes": [
@@ -2272,7 +2272,7 @@
     },
     {
       "id": "classification/occurrences_override_the_type_classification_per_system_3_3",
-      "ids": "classification/pass-occurrences_override_the_type_classification_per_system_3_3.ids",
+      "ids": "classification/wall_any_system_value_x.ids",
       "ifc": "classification/occurrences_override_the_type_classification_per_system",
       "description": "Occurrences override the type classification per system 3/3",
       "outcomes": [
@@ -2283,7 +2283,7 @@
     },
     {
       "id": "classification/restrictions_can_be_used_for_systems_2_2",
-      "ids": "classification/pass-restrictions_can_be_used_for_systems_2_2.ids",
+      "ids": "classification/slab_system_pattern_foo.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Restrictions can be used for systems 2/2",
       "outcomes": [
@@ -2294,7 +2294,7 @@
     },
     {
       "id": "classification/restrictions_can_be_used_for_values_1_3",
-      "ids": "classification/pass-restrictions_can_be_used_for_values_1_3.ids",
+      "ids": "classification/slab_value_pattern_1.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Restrictions can be used for values 1/3",
       "outcomes": [
@@ -2305,7 +2305,7 @@
     },
     {
       "id": "classification/restrictions_can_be_used_for_values_2_3",
-      "ids": "classification/pass-restrictions_can_be_used_for_values_2_3.ids",
+      "ids": "classification/column_value_pattern_1.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Restrictions can be used for values 2/3",
       "outcomes": [
@@ -2316,7 +2316,7 @@
     },
     {
       "id": "classification/systems_should_match_exactly_1_5",
-      "ids": "classification/pass-systems_should_match_exactly_1_5.ids",
+      "ids": "classification/project_system_foobar.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Systems should match exactly 1/5",
       "outcomes": [
@@ -2327,7 +2327,7 @@
     },
     {
       "id": "classification/systems_should_match_exactly_3_5",
-      "ids": "classification/pass-systems_should_match_exactly_3_5.ids",
+      "ids": "classification/slab_system_foobar.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Systems should match exactly 3/5",
       "outcomes": [
@@ -2338,7 +2338,7 @@
     },
     {
       "id": "classification/systems_should_match_exactly_4_5",
-      "ids": "classification/pass-systems_should_match_exactly_4_5.ids",
+      "ids": "classification/column_system_foobar.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Systems should match exactly 4/5",
       "outcomes": [
@@ -2349,7 +2349,7 @@
     },
     {
       "id": "classification/systems_should_match_exactly_5_5",
-      "ids": "classification/pass-systems_should_match_exactly_5_5.ids",
+      "ids": "classification/beam_system_foobar.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Systems should match exactly 5/5",
       "outcomes": [
@@ -2360,7 +2360,7 @@
     },
     {
       "id": "classification/values_match_subreferences_if_full_classifications_are_used__e_g__ef_25_10_should_match_ef_25_10_25__ef_25_10_30__etc_",
-      "ids": "classification/pass-values_match_subreferences_if_full_classifications_are_used__e_g__ef_25_10_should_match_ef_25_10_25__ef_25_10_30__etc_.ids",
+      "ids": "classification/beam_any_system_value_2.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Values match subreferences if full classifications are used (e.g. EF_25_10 should match EF_25_10_25, EF_25_10_30, etc)",
       "outcomes": [
@@ -2371,7 +2371,7 @@
     },
     {
       "id": "classification/values_should_match_exactly_if_lightweight_classifications_are_used",
-      "ids": "classification/pass-values_should_match_exactly_if_lightweight_classifications_are_used.ids",
+      "ids": "classification/slab_any_system_value_1.ids",
       "ifc": "classification/a_classification_facet_with_no_data_matches_any_classification",
       "description": "Values should match exactly if lightweight classifications are used",
       "outcomes": [
@@ -2382,7 +2382,7 @@
     },
     {
       "id": "entity/a_null_predefined_type_should_always_fail_a_specified_predefined_types",
-      "ids": "entity/fail-a_null_predefined_type_should_always_fail_a_specified_predefined_types.ids",
+      "ids": "entity/wall_predefined_type_solidwall.ids",
       "ifc": "attribute/attributes_with_null_values_always_fail",
       "description": "A null predefined type should always fail a specified predefined types",
       "outcomes": [
@@ -2393,7 +2393,7 @@
     },
     {
       "id": "entity/a_predefined_type_from_an_enumeration_must_be_uppercase",
-      "ids": "entity/fail-a_predefined_type_from_an_enumeration_must_be_uppercase.ids",
+      "ids": "entity/wall_predefined_type_lowercase_solidwall.ids",
       "ifc": "entity/a_predefined_type_from_an_enumeration_must_be_uppercase",
       "description": "A predefined type from an enumeration must be uppercase",
       "outcomes": [
@@ -2404,7 +2404,7 @@
     },
     {
       "id": "entity/an_entity_not_matching_a_specified_predefined_type_will_fail",
-      "ids": "entity/fail-a_null_predefined_type_should_always_fail_a_specified_predefined_types.ids",
+      "ids": "entity/wall_predefined_type_solidwall.ids",
       "ifc": "entity/an_entity_not_matching_a_specified_predefined_type_will_fail",
       "description": "An entity not matching a specified predefined type will fail",
       "outcomes": [
@@ -2415,7 +2415,7 @@
     },
     {
       "id": "entity/in_ifc2x3_a_user_defined_airterminal_predefined_type_resolves_via_the_type_mapping_table_2_2",
-      "ids": "entity/fail-in_ifc2x3_a_user_defined_airterminal_predefined_type_resolves_via_the_type_mapping_table_2_2.ids",
+      "ids": "entity/ifc2x3_airterminal_userdefined.ids",
       "ifc": "entity/in_ifc2x3_a_user_defined_airterminal_predefined_type_resolves_via_the_type_mapping_table",
       "description": "In IFC2X3 a user-defined AirTerminal predefined type resolves via the type mapping table 2/2",
       "outcomes": [
@@ -2426,7 +2426,7 @@
     },
     {
       "id": "entity/in_ifc2x3_an_airterminal_can_be_checked_by_name_via_the_type_mapping_table_2_2",
-      "ids": "entity/fail-in_ifc2x3_an_airterminal_can_be_checked_by_name_via_the_type_mapping_table_2_2.ids",
+      "ids": "entity/ifc2x3_airterminal_name_pattern.ids",
       "ifc": "entity/in_ifc2x3_an_airterminal_can_be_checked_by_name_via_the_type_mapping_table",
       "description": "In IFC2X3 an AirTerminal can be checked by name via the type mapping table 2/2",
       "outcomes": [
@@ -2437,7 +2437,7 @@
     },
     {
       "id": "entity/in_ifc2x3_an_airterminal_predefined_type_resolves_via_the_type_mapping_table_2_2",
-      "ids": "entity/fail-in_ifc2x3_an_airterminal_predefined_type_resolves_via_the_type_mapping_table_2_2.ids",
+      "ids": "entity/ifc2x3_airterminal_diffuser.ids",
       "ifc": "entity/in_ifc2x3_an_airterminal_predefined_type_resolves_via_the_type_mapping_table",
       "description": "In IFC2X3 an AirTerminal predefined type resolves via the type mapping table 2/2",
       "outcomes": [
@@ -2448,7 +2448,7 @@
     },
     {
       "id": "entity/in_ifc2x3_there_must_be_an_airterminal_per_the_type_mapping_table_2_2",
-      "ids": "entity/fail-in_ifc2x3_there_must_be_an_airterminal_per_the_type_mapping_table_2_2.ids",
+      "ids": "entity/ifc2x3_airterminal_required.ids",
       "ifc": "entity/in_ifc2x3_there_must_be_an_airterminal_per_the_type_mapping_table",
       "description": "In IFC2X3 there must be an AirTerminal per the type mapping table 2/2",
       "outcomes": [
@@ -2459,7 +2459,7 @@
     },
     {
       "id": "entity/restrictions_can_be_specified_for_the_predefined_type_3_3",
-      "ids": "entity/fail-restrictions_can_be_specified_for_the_predefined_type_3_3.ids",
+      "ids": "entity/wall_predefined_type_pattern_foo.ids",
       "ifc": "entity/restrictions_can_be_specified_for_the_predefined_type",
       "description": "Restrictions can be specified for the predefined type 3/3",
       "outcomes": [
@@ -2470,7 +2470,7 @@
     },
     {
       "id": "entity/user_defined_types_are_checked_case_sensitively",
-      "ids": "entity/fail-user_defined_types_are_checked_case_sensitively.ids",
+      "ids": "entity/wall_predefined_type_waldo.ids",
       "ifc": "entity/user_defined_types_are_checked_case_sensitively",
       "description": "User-defined types are checked case sensitively",
       "outcomes": [
@@ -2481,7 +2481,7 @@
     },
     {
       "id": "entity/an_entity_not_matching_the_specified_class_should_fail",
-      "ids": "entity/invalid-an_entity_not_matching_the_specified_class_should_fail.ids",
+      "ids": "entity/slab_required_to_be_wall.ids",
       "ifc": "entity/an_entity_not_matching_the_specified_class_should_fail",
       "description": "An entity not matching the specified class should fail",
       "outcomes": [
@@ -2492,7 +2492,7 @@
     },
     {
       "id": "entity/entities_can_be_specified_as_a_xsd_regex_pattern_1_2",
-      "ids": "entity/invalid-entities_can_be_specified_as_a_xsd_regex_pattern_1_2.ids",
+      "ids": "entity/wall_required_to_match_type_pattern.ids",
       "ifc": "attribute/attributes_with_null_values_always_fail",
       "description": "Entities can be specified as a XSD regex pattern 1/2",
       "outcomes": [
@@ -2503,7 +2503,7 @@
     },
     {
       "id": "entity/entities_can_be_specified_as_an_enumeration_3_3",
-      "ids": "entity/invalid-entities_can_be_specified_as_an_enumeration_3_3.ids",
+      "ids": "entity/beam_required_in_wall_slab_enumeration.ids",
       "ifc": "entity/entities_can_be_specified_as_an_enumeration",
       "description": "Entities can be specified as an enumeration 3/3",
       "outcomes": [
@@ -2514,7 +2514,7 @@
     },
     {
       "id": "entity/entities_must_be_specified_as_uppercase_strings",
-      "ids": "entity/invalid-entities_must_be_specified_as_uppercase_strings.ids",
+      "ids": "entity/wall_mixed_case_entity_name.ids",
       "ifc": "attribute/attributes_with_null_values_always_fail",
       "description": "Entities must be specified as uppercase strings",
       "outcomes": [
@@ -2525,7 +2525,7 @@
     },
     {
       "id": "entity/invalid_entities_always_fail",
-      "ids": "entity/invalid-invalid_entities_always_fail.ids",
+      "ids": "entity/nonexistent_entity_ifcrabbit.ids",
       "ifc": "attribute/attributes_with_null_values_always_fail",
       "description": "Invalid entities always fail",
       "outcomes": [
@@ -2536,7 +2536,7 @@
     },
     {
       "id": "entity/subclasses_are_not_considered_as_matching",
-      "ids": "entity/invalid-subclasses_are_not_considered_as_matching.ids",
+      "ids": "entity/wallstandardcase_required_to_be_wall.ids",
       "ifc": "entity/subclasses_are_not_considered_as_matching",
       "description": "Subclasses are not considered as matching",
       "outcomes": [
@@ -2547,7 +2547,7 @@
     },
     {
       "id": "entity/a_matching_entity_should_pass",
-      "ids": "entity/pass-a_matching_entity_should_pass.ids",
+      "ids": "entity/wall_matches_wall.ids",
       "ifc": "attribute/attributes_with_null_values_always_fail",
       "description": "A matching entity should pass",
       "outcomes": [
@@ -2558,7 +2558,7 @@
     },
     {
       "id": "entity/a_matching_predefined_type_should_pass",
-      "ids": "entity/fail-a_null_predefined_type_should_always_fail_a_specified_predefined_types.ids",
+      "ids": "entity/wall_predefined_type_solidwall.ids",
       "ifc": "entity/a_predefined_type_from_an_enumeration_must_be_uppercase",
       "description": "A matching predefined type should pass",
       "outcomes": [
@@ -2569,7 +2569,7 @@
     },
     {
       "id": "entity/a_predefined_type_may_specify_a_user_defined_element_type",
-      "ids": "entity/pass-a_predefined_type_may_specify_a_user_defined_element_type.ids",
+      "ids": "entity/walltype_predefined_type_waldo.ids",
       "ifc": "entity/a_predefined_type_may_specify_a_user_defined_element_type",
       "description": "A predefined type may specify a user-defined element type",
       "outcomes": [
@@ -2580,7 +2580,7 @@
     },
     {
       "id": "entity/a_predefined_type_may_specify_a_user_defined_object_type",
-      "ids": "entity/fail-user_defined_types_are_checked_case_sensitively.ids",
+      "ids": "entity/wall_predefined_type_waldo.ids",
       "ifc": "entity/a_predefined_type_may_specify_a_user_defined_object_type",
       "description": "A predefined type may specify a user-defined object type",
       "outcomes": [
@@ -2591,7 +2591,7 @@
     },
     {
       "id": "entity/a_predefined_type_may_specify_a_user_defined_process_type",
-      "ids": "entity/pass-a_predefined_type_may_specify_a_user_defined_process_type.ids",
+      "ids": "entity/tasktype_predefined_type_tasky.ids",
       "ifc": "entity/a_predefined_type_may_specify_a_user_defined_process_type",
       "description": "A predefined type may specify a user-defined process type",
       "outcomes": [
@@ -2602,7 +2602,7 @@
     },
     {
       "id": "entity/an_matching_entity_should_pass_regardless_of_predefined_type",
-      "ids": "entity/pass-a_matching_entity_should_pass.ids",
+      "ids": "entity/wall_matches_wall.ids",
       "ifc": "entity/a_predefined_type_from_an_enumeration_must_be_uppercase",
       "description": "An matching entity should pass regardless of predefined type",
       "outcomes": [
@@ -2613,7 +2613,7 @@
     },
     {
       "id": "entity/entities_can_be_specified_as_a_xsd_regex_pattern_2_2",
-      "ids": "entity/pass-entities_can_be_specified_as_a_xsd_regex_pattern_2_2.ids",
+      "ids": "entity/walltype_matches_type_pattern.ids",
       "ifc": "entity/entities_can_be_specified_as_a_xsd_regex_pattern",
       "description": "Entities can be specified as a XSD regex pattern 2/2",
       "outcomes": [
@@ -2624,7 +2624,7 @@
     },
     {
       "id": "entity/entities_can_be_specified_as_an_enumeration_1_3",
-      "ids": "entity/pass-entities_can_be_specified_as_an_enumeration_1_3.ids",
+      "ids": "entity/wall_in_wall_slab_enumeration.ids",
       "ifc": "attribute/attributes_with_null_values_always_fail",
       "description": "Entities can be specified as an enumeration 1/3",
       "outcomes": [
@@ -2635,7 +2635,7 @@
     },
     {
       "id": "entity/entities_can_be_specified_as_an_enumeration_2_3",
-      "ids": "entity/pass-entities_can_be_specified_as_an_enumeration_2_3.ids",
+      "ids": "entity/slab_in_wall_slab_enumeration.ids",
       "ifc": "entity/an_entity_not_matching_the_specified_class_should_fail",
       "description": "Entities can be specified as an enumeration 2/3",
       "outcomes": [
@@ -2646,7 +2646,7 @@
     },
     {
       "id": "entity/in_ifc2x3_a_user_defined_airterminal_predefined_type_resolves_via_the_type_mapping_table_1_2",
-      "ids": "entity/fail-in_ifc2x3_a_user_defined_airterminal_predefined_type_resolves_via_the_type_mapping_table_2_2.ids",
+      "ids": "entity/ifc2x3_airterminal_userdefined.ids",
       "ifc": "entity/in_ifc2x3_a_user_defined_airterminal_predefined_type_resolves_via_the_type_mapping_table_2",
       "description": "In IFC2X3 a user-defined AirTerminal predefined type resolves via the type mapping table 1/2",
       "outcomes": [
@@ -2657,7 +2657,7 @@
     },
     {
       "id": "entity/in_ifc2x3_an_airterminal_can_be_checked_by_name_via_the_type_mapping_table_1_2",
-      "ids": "entity/fail-in_ifc2x3_an_airterminal_can_be_checked_by_name_via_the_type_mapping_table_2_2.ids",
+      "ids": "entity/ifc2x3_airterminal_name_pattern.ids",
       "ifc": "entity/in_ifc2x3_an_airterminal_can_be_checked_by_name_via_the_type_mapping_table_2",
       "description": "In IFC2X3 an AirTerminal can be checked by name via the type mapping table 1/2",
       "outcomes": [
@@ -2668,7 +2668,7 @@
     },
     {
       "id": "entity/in_ifc2x3_an_airterminal_predefined_type_resolves_via_the_type_mapping_table_1_2",
-      "ids": "entity/fail-in_ifc2x3_an_airterminal_predefined_type_resolves_via_the_type_mapping_table_2_2.ids",
+      "ids": "entity/ifc2x3_airterminal_diffuser.ids",
       "ifc": "entity/in_ifc2x3_an_airterminal_predefined_type_resolves_via_the_type_mapping_table_2",
       "description": "In IFC2X3 an AirTerminal predefined type resolves via the type mapping table 1/2",
       "outcomes": [
@@ -2679,7 +2679,7 @@
     },
     {
       "id": "entity/in_ifc2x3_there_must_be_an_airterminal_per_the_type_mapping_table_1_2",
-      "ids": "entity/fail-in_ifc2x3_there_must_be_an_airterminal_per_the_type_mapping_table_2_2.ids",
+      "ids": "entity/ifc2x3_airterminal_required.ids",
       "ifc": "entity/in_ifc2x3_there_must_be_an_airterminal_per_the_type_mapping_table_2",
       "description": "In IFC2X3 there must be an AirTerminal per the type mapping table 1/2",
       "outcomes": [
@@ -2690,7 +2690,7 @@
     },
     {
       "id": "entity/inherited_predefined_types_should_pass",
-      "ids": "entity/pass-inherited_predefined_types_should_pass.ids",
+      "ids": "entity/wall_predefined_type_x.ids",
       "ifc": "entity/inherited_predefined_types_should_pass",
       "description": "Inherited predefined types should pass",
       "outcomes": [
@@ -2701,7 +2701,7 @@
     },
     {
       "id": "entity/overridden_predefined_types_should_pass",
-      "ids": "entity/pass-inherited_predefined_types_should_pass.ids",
+      "ids": "entity/wall_predefined_type_x.ids",
       "ifc": "entity/overridden_predefined_types_should_pass",
       "description": "Overridden predefined types should pass",
       "outcomes": [
@@ -2712,7 +2712,7 @@
     },
     {
       "id": "entity/restrictions_can_be_specified_for_the_predefined_type_1_3",
-      "ids": "entity/fail-restrictions_can_be_specified_for_the_predefined_type_3_3.ids",
+      "ids": "entity/wall_predefined_type_pattern_foo.ids",
       "ifc": "entity/restrictions_can_be_specified_for_the_predefined_type_2",
       "description": "Restrictions can be specified for the predefined type 1/3",
       "outcomes": [
@@ -2723,7 +2723,7 @@
     },
     {
       "id": "entity/restrictions_can_be_specified_for_the_predefined_type_2_3",
-      "ids": "entity/fail-restrictions_can_be_specified_for_the_predefined_type_3_3.ids",
+      "ids": "entity/wall_predefined_type_pattern_foo.ids",
       "ifc": "entity/restrictions_can_be_specified_for_the_predefined_type_3",
       "description": "Restrictions can be specified for the predefined type 2/3",
       "outcomes": [
@@ -2734,7 +2734,7 @@
     },
     {
       "id": "entity/userdefined_predefined_types_may_be_specified",
-      "ids": "entity/pass-userdefined_predefined_types_may_be_specified.ids",
+      "ids": "entity/walltype_predefined_type_userdefined.ids",
       "ifc": "entity/a_predefined_type_may_specify_a_user_defined_element_type",
       "description": "Userdefined predefined types may be specified",
       "outcomes": [
@@ -2745,7 +2745,7 @@
     },
     {
       "id": "ids/a_minimal_ids_can_check_a_minimal_ifc_1_2",
-      "ids": "ids/fail-a_minimal_ids_can_check_a_minimal_ifc_1_2.ids",
+      "ids": "ids/minimal_optional_wall_name_waldo_ifc4.ids",
       "ifc": "ids/a_minimal_ids_can_check_a_minimal_ifc",
       "description": "A minimal ids can check a minimal ifc (1/2)",
       "outcomes": [
@@ -2756,7 +2756,7 @@
     },
     {
       "id": "ids/a_specification_passes_only_if_all_requirements_pass_1_2",
-      "ids": "ids/fail-a_specification_passes_only_if_all_requirements_pass_1_2.ids",
+      "ids": "ids/optional_wall_name_and_description.ids",
       "ifc": "ids/a_specification_passes_only_if_all_requirements_pass",
       "description": "A specification passes only if all requirements pass (1/2)",
       "outcomes": [
@@ -2767,7 +2767,7 @@
     },
     {
       "id": "ids/prohibited_specifications_fails_if_the_applicability_matches",
-      "ids": "ids/fail-prohibited_specifications_fails_if_the_applicability_matches.ids",
+      "ids": "ids/prohibited_wall.ids",
       "ifc": "ids/a_specification_passes_only_if_all_requirements_pass",
       "description": "Prohibited specifications fails if the applicability matches",
       "outcomes": [
@@ -2778,7 +2778,7 @@
     },
     {
       "id": "ids/required_specifications_need_at_least_one_applicable_entity_2_2",
-      "ids": "ids/fail-required_specifications_need_at_least_one_applicable_entity_2_2.ids",
+      "ids": "ids/required_wall_name_waldo.ids",
       "ifc": "ids/required_specifications_need_at_least_one_applicable_entity",
       "description": "Required specifications need at least one applicable entity (2/2)",
       "outcomes": [
@@ -2789,7 +2789,7 @@
     },
     {
       "id": "ids/prohibited_specifications_invalid_if_requirements_are_specified",
-      "ids": "ids/invalid-prohibited_specifications_invalid_if_requirements_are_specified.ids",
+      "ids": "ids/prohibited_wall_with_requirements.ids",
       "ifc": "ids/a_specification_passes_only_if_all_requirements_pass",
       "description": "Prohibited specifications invalid if requirements are specified",
       "outcomes": [
@@ -2800,7 +2800,7 @@
     },
     {
       "id": "ids/a_minimal_ids_can_check_a_minimal_ifc_2_2",
-      "ids": "ids/fail-a_minimal_ids_can_check_a_minimal_ifc_1_2.ids",
+      "ids": "ids/minimal_optional_wall_name_waldo_ifc4.ids",
       "ifc": "ids/a_minimal_ids_can_check_a_minimal_ifc_2",
       "description": "A minimal ids can check a minimal ifc (2/2)",
       "outcomes": [
@@ -2811,7 +2811,7 @@
     },
     {
       "id": "ids/a_specification_passes_only_if_all_requirements_pass_2_2",
-      "ids": "ids/fail-a_specification_passes_only_if_all_requirements_pass_1_2.ids",
+      "ids": "ids/optional_wall_name_and_description.ids",
       "ifc": "ids/a_specification_passes_only_if_all_requirements_pass_2",
       "description": "A specification passes only if all requirements pass (2/2)",
       "outcomes": [
@@ -2822,7 +2822,7 @@
     },
     {
       "id": "ids/optional_specifications_may_still_pass_if_nothing_is_applicable",
-      "ids": "ids/pass-optional_specifications_may_still_pass_if_nothing_is_applicable.ids",
+      "ids": "ids/optional_wall_name_waldo_ifc2x3.ids",
       "ifc": "ids/required_specifications_need_at_least_one_applicable_entity",
       "description": "Optional specifications may still pass if nothing is applicable",
       "outcomes": [
@@ -2833,7 +2833,7 @@
     },
     {
       "id": "ids/prohibited_specifications_passes_if_the_applicability_does_not_matches",
-      "ids": "ids/pass-prohibited_specifications_passes_if_the_applicability_does_not_matches.ids",
+      "ids": "ids/prohibited_window.ids",
       "ifc": "ids/a_specification_passes_only_if_all_requirements_pass",
       "description": "Prohibited specifications passes if the applicability does not matches",
       "outcomes": [
@@ -2844,7 +2844,7 @@
     },
     {
       "id": "ids/required_specifications_need_at_least_one_applicable_entity_1_2",
-      "ids": "ids/fail-required_specifications_need_at_least_one_applicable_entity_2_2.ids",
+      "ids": "ids/required_wall_name_waldo.ids",
       "ifc": "ids/a_specification_passes_only_if_all_requirements_pass",
       "description": "Required specifications need at least one applicable entity (1/2)",
       "outcomes": [
@@ -2855,7 +2855,7 @@
     },
     {
       "id": "ids/specification_optionality_and_facet_optionality_can_be_combined",
-      "ids": "ids/pass-specification_optionality_and_facet_optionality_can_be_combined.ids",
+      "ids": "ids/optional_wall_required_name_optional_description.ids",
       "ifc": "ids/a_specification_passes_only_if_all_requirements_pass",
       "description": "Specification optionality and facet optionality can be combined",
       "outcomes": [
@@ -2866,7 +2866,7 @@
     },
     {
       "id": "ids/specification_version_is_purely_metadata_and_does_not_impact_pass_or_fail_result",
-      "ids": "ids/pass-optional_specifications_may_still_pass_if_nothing_is_applicable.ids",
+      "ids": "ids/optional_wall_name_waldo_ifc2x3.ids",
       "ifc": "ids/a_minimal_ids_can_check_a_minimal_ifc_2",
       "description": "Specification version is purely metadata and does not impact pass or fail result",
       "outcomes": [
@@ -2877,7 +2877,7 @@
     },
     {
       "id": "material/a_constituent_set_with_no_data_will_fail_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/a_constituent_set_with_no_data_will_fail_a_value_check",
       "description": "A constituent set with no data will fail a value check",
       "outcomes": [
@@ -2888,7 +2888,7 @@
     },
     {
       "id": "material/a_material_list_with_no_data_will_fail_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/a_material_list_with_no_data_will_fail_a_value_check",
       "description": "A material list with no data will fail a value check",
       "outcomes": [
@@ -2899,7 +2899,7 @@
     },
     {
       "id": "material/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
-      "ids": "material/fail-a_prohibited_facet_returns_the_opposite_of_a_required_facet.ids",
+      "ids": "material/wall_prohibited_material.ids",
       "ifc": "material/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "A prohibited facet returns the opposite of a required facet",
       "outcomes": [
@@ -2910,7 +2910,7 @@
     },
     {
       "id": "material/an_optional_material_fails_if_no_value_matches",
-      "ids": "material/fail-an_optional_material_fails_if_no_value_matches.ids",
+      "ids": "material/wall_optional_material_foo.ids",
       "ifc": "material/an_optional_material_fails_if_no_value_matches",
       "description": "An optional material fails if no value matches",
       "outcomes": [
@@ -2921,7 +2921,7 @@
     },
     {
       "id": "material/elements_without_a_material_always_fail",
-      "ids": "material/fail-elements_without_a_material_always_fail.ids",
+      "ids": "material/wall_any_material.ids",
       "ifc": "attribute/attributes_with_null_values_always_fail",
       "description": "Elements without a material always fail",
       "outcomes": [
@@ -2932,7 +2932,7 @@
     },
     {
       "id": "material/material_with_no_data_will_fail_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/material_with_no_data_will_fail_a_value_check",
       "description": "Material with no data will fail a value check",
       "outcomes": [
@@ -2943,7 +2943,7 @@
     },
     {
       "id": "material/a_layer_set_name_will_pass_a_value_check",
-      "ids": "material/pass-a_layer_set_name_will_pass_a_value_check.ids",
+      "ids": "material/wall_material_bar.ids",
       "ifc": "material/a_layer_set_name_will_pass_a_value_check",
       "description": "A layer set name will pass the value check",
       "outcomes": [
@@ -2954,7 +2954,7 @@
     },
     {
       "id": "material/a_material_category_may_pass_the_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/a_material_category_may_pass_the_value_check",
       "description": "A material category may pass the value check",
       "outcomes": [
@@ -2965,7 +2965,7 @@
     },
     {
       "id": "material/a_material_name_may_pass_the_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/a_material_name_may_pass_the_value_check",
       "description": "A material name may pass the value check",
       "outcomes": [
@@ -2976,7 +2976,7 @@
     },
     {
       "id": "material/a_required_facet_checks_all_parameters_as_normal",
-      "ids": "material/fail-elements_without_a_material_always_fail.ids",
+      "ids": "material/wall_any_material.ids",
       "ifc": "material/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "A required facet checks all parameters as normal",
       "outcomes": [
@@ -2987,7 +2987,7 @@
     },
     {
       "id": "material/an_optional_material_passes_if_null",
-      "ids": "material/fail-an_optional_material_fails_if_no_value_matches.ids",
+      "ids": "material/wall_optional_material_foo.ids",
       "ifc": "attribute/attributes_with_null_values_always_fail",
       "description": "An optional material passes if null",
       "outcomes": [
@@ -2998,7 +2998,7 @@
     },
     {
       "id": "material/an_optional_material_passes_if_specified",
-      "ids": "material/fail-an_optional_material_fails_if_no_value_matches.ids",
+      "ids": "material/wall_optional_material_foo.ids",
       "ifc": "material/a_material_name_may_pass_the_value_check",
       "description": "An optional material passes if specified",
       "outcomes": [
@@ -3009,7 +3009,7 @@
     },
     {
       "id": "material/any_constituent_category_in_a_constituent_set_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_constituent_category_in_a_constituent_set_will_pass_a_value_check",
       "description": "Any constituent Category in a constituent set will pass a value check",
       "outcomes": [
@@ -3020,7 +3020,7 @@
     },
     {
       "id": "material/any_constituent_name_in_a_constituent_set_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_constituent_name_in_a_constituent_set_will_pass_a_value_check",
       "description": "Any constituent Name in a constituent set will pass a value check",
       "outcomes": [
@@ -3031,7 +3031,7 @@
     },
     {
       "id": "material/any_layer_category_in_a_layer_set_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_layer_category_in_a_layer_set_will_pass_a_value_check",
       "description": "Any layer Category in a layer set will pass a value check",
       "outcomes": [
@@ -3042,7 +3042,7 @@
     },
     {
       "id": "material/any_layer_name_in_a_layer_set_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_layer_name_in_a_layer_set_will_pass_a_value_check",
       "description": "Any layer Name in a layer set will pass a value check",
       "outcomes": [
@@ -3053,7 +3053,7 @@
     },
     {
       "id": "material/any_material_category_in_a_constituent_set_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_material_category_in_a_constituent_set_will_pass_a_value_check",
       "description": "Any material Category in a constituent set will pass a value check",
       "outcomes": [
@@ -3064,7 +3064,7 @@
     },
     {
       "id": "material/any_material_category_in_a_layer_set_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_material_category_in_a_layer_set_will_pass_a_value_check",
       "description": "Any material Category in a layer set will pass a value check",
       "outcomes": [
@@ -3075,7 +3075,7 @@
     },
     {
       "id": "material/any_material_category_in_a_list_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_material_category_in_a_list_will_pass_a_value_check",
       "description": "Any material Category in a list will pass a value check",
       "outcomes": [
@@ -3086,7 +3086,7 @@
     },
     {
       "id": "material/any_material_category_in_a_profile_set_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_material_category_in_a_profile_set_will_pass_a_value_check",
       "description": "Any material category in a profile set will pass a value check",
       "outcomes": [
@@ -3097,7 +3097,7 @@
     },
     {
       "id": "material/any_material_name_in_a_constituent_set_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_material_name_in_a_constituent_set_will_pass_a_value_check",
       "description": "Any material Name in a constituent set will pass a value check",
       "outcomes": [
@@ -3108,7 +3108,7 @@
     },
     {
       "id": "material/any_material_name_in_a_layer_set_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_material_name_in_a_layer_set_will_pass_a_value_check",
       "description": "Any material Name in a layer set will pass a value check",
       "outcomes": [
@@ -3119,7 +3119,7 @@
     },
     {
       "id": "material/any_material_name_in_a_list_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_material_name_in_a_list_will_pass_a_value_check",
       "description": "Any material Name in a list will pass a value check",
       "outcomes": [
@@ -3130,7 +3130,7 @@
     },
     {
       "id": "material/any_material_name_in_a_profile_set_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_material_name_in_a_profile_set_will_pass_a_value_check",
       "description": "Any material Name in a profile set will pass a value check",
       "outcomes": [
@@ -3141,7 +3141,7 @@
     },
     {
       "id": "material/any_profile_category_in_a_profile_set_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_profile_category_in_a_profile_set_will_pass_a_value_check",
       "description": "Any profile Category in a profile set will pass a value check",
       "outcomes": [
@@ -3152,7 +3152,7 @@
     },
     {
       "id": "material/any_profile_name_in_a_profile_set_will_pass_a_value_check",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/any_profile_name_in_a_profile_set_will_pass_a_value_check",
       "description": "Any profile Name in a profile set will pass a value check",
       "outcomes": [
@@ -3163,7 +3163,7 @@
     },
     {
       "id": "material/elements_with_any_material_will_pass_an_empty_material_facet",
-      "ids": "material/fail-elements_without_a_material_always_fail.ids",
+      "ids": "material/wall_any_material.ids",
       "ifc": "material/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "Elements with any material will pass an empty material facet",
       "outcomes": [
@@ -3174,7 +3174,7 @@
     },
     {
       "id": "material/occurrences_can_inherit_materials_from_their_types",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/occurrences_can_inherit_materials_from_their_types",
       "description": "Occurrences can inherit materials from their types",
       "outcomes": [
@@ -3185,7 +3185,7 @@
     },
     {
       "id": "material/occurrences_can_override_materials_from_their_types",
-      "ids": "material/fail-a_constituent_set_with_no_data_will_fail_a_value_check.ids",
+      "ids": "material/wall_material_foo.ids",
       "ifc": "material/occurrences_can_override_materials_from_their_types",
       "description": "Occurrences can override materials from their types",
       "outcomes": [
@@ -3196,7 +3196,7 @@
     },
     {
       "id": "partof/a_group_entity_must_match_exactly_1_2",
-      "ids": "partof/fail-a_group_entity_must_match_exactly_1_2.ids",
+      "ids": "partof/assembly_grouped_in_ifcgroup.ids",
       "ifc": "partof/a_group_entity_must_match_exactly",
       "description": "A group entity must match exactly 1/2",
       "outcomes": [
@@ -3207,7 +3207,7 @@
     },
     {
       "id": "partof/a_non_aggregated_element_fails_an_aggregate_relationship",
-      "ids": "partof/fail-a_non_aggregated_element_fails_an_aggregate_relationship.ids",
+      "ids": "partof/wall_aggregated_in_any.ids",
       "ifc": "partof/a_non_aggregated_element_fails_an_aggregate_relationship",
       "description": "A non aggregated element fails an aggregate relationship",
       "outcomes": [
@@ -3218,7 +3218,7 @@
     },
     {
       "id": "partof/a_non_grouped_element_fails_a_group_relationship",
-      "ids": "partof/fail-a_non_grouped_element_fails_a_group_relationship.ids",
+      "ids": "partof/assembly_grouped_in_any.ids",
       "ifc": "partof/a_non_grouped_element_fails_a_group_relationship",
       "description": "A non grouped element fails a group relationship",
       "outcomes": [
@@ -3229,7 +3229,7 @@
     },
     {
       "id": "partof/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
-      "ids": "partof/fail-a_prohibited_facet_returns_the_opposite_of_a_required_facet.ids",
+      "ids": "partof/wall_prohibited_aggregate.ids",
       "ifc": "partof/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "A prohibited facet returns the opposite of a required facet",
       "outcomes": [
@@ -3240,7 +3240,7 @@
     },
     {
       "id": "partof/an_aggregate_may_specify_the_entity_of_the_whole_2_2",
-      "ids": "partof/fail-an_aggregate_may_specify_the_entity_of_the_whole_2_2.ids",
+      "ids": "partof/beam_aggregated_in_wall.ids",
       "ifc": "partof/an_aggregate_may_specify_the_entity_of_the_whole",
       "description": "An aggregate may specify the entity of the whole 2/2",
       "outcomes": [
@@ -3251,7 +3251,7 @@
     },
     {
       "id": "partof/an_aggregate_may_specify_the_predefined_type_of_the_whole_2_2",
-      "ids": "partof/fail-an_aggregate_may_specify_the_predefined_type_of_the_whole_2_2.ids",
+      "ids": "partof/beam_aggregated_in_slab_slabrador.ids",
       "ifc": "partof/an_aggregate_may_specify_the_predefined_type_of_the_whole",
       "description": "An aggregate may specify the predefined type of the whole 2/2",
       "outcomes": [
@@ -3262,7 +3262,7 @@
     },
     {
       "id": "partof/any_contained_element_passes_a_containment_relationship_1_2",
-      "ids": "partof/fail-any_contained_element_passes_a_containment_relationship_1_2.ids",
+      "ids": "partof/assembly_contained_in_any.ids",
       "ifc": "partof/any_contained_element_passes_a_containment_relationship",
       "description": "Any contained element passes a containment relationship 1/2",
       "outcomes": [
@@ -3273,7 +3273,7 @@
     },
     {
       "id": "partof/any_nested_whole_fails_a_nest_relationship",
-      "ids": "partof/fail-any_nested_whole_fails_a_nest_relationship.ids",
+      "ids": "partof/furniture_nested_in_any.ids",
       "ifc": "partof/any_nested_whole_fails_a_nest_relationship",
       "description": "Any nested whole fails a nest relationship",
       "outcomes": [
@@ -3284,7 +3284,7 @@
     },
     {
       "id": "partof/the_aggregated_whole_fails_an_aggregate_relationship",
-      "ids": "partof/fail-the_aggregated_whole_fails_an_aggregate_relationship.ids",
+      "ids": "partof/assembly_aggregated_in_any.ids",
       "ifc": "partof/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "The aggregated whole fails an aggregate relationship",
       "outcomes": [
@@ -3295,7 +3295,7 @@
     },
     {
       "id": "partof/the_container_entity_must_match_exactly_1_2",
-      "ids": "partof/fail-the_container_entity_must_match_exactly_1_2.ids",
+      "ids": "partof/assembly_contained_in_site.ids",
       "ifc": "partof/the_container_entity_must_match_exactly",
       "description": "The container entity must match exactly 1/2",
       "outcomes": [
@@ -3306,7 +3306,7 @@
     },
     {
       "id": "partof/the_container_itself_always_fails",
-      "ids": "partof/fail-the_container_itself_always_fails.ids",
+      "ids": "partof/space_contained_in_any.ids",
       "ifc": "partof/the_container_entity_must_match_exactly",
       "description": "The container itself always fails",
       "outcomes": [
@@ -3317,7 +3317,7 @@
     },
     {
       "id": "partof/the_container_must_be_related_using_specified_relation_2_2",
-      "ids": "partof/fail-the_container_must_be_related_using_specified_relation_2_2.ids",
+      "ids": "partof/beam_contained_in_space.ids",
       "ifc": "partof/the_container_must_be_related_using_specified_relation",
       "description": "The container must be related using specified relation 2/2",
       "outcomes": [
@@ -3328,7 +3328,7 @@
     },
     {
       "id": "partof/the_container_predefined_type_must_match_exactly_1_2",
-      "ids": "partof/fail-the_container_predefined_type_must_match_exactly_1_2.ids",
+      "ids": "partof/assembly_contained_in_space_warren.ids",
       "ifc": "partof/the_container_predefined_type_must_match_exactly",
       "description": "The container predefined type must match exactly 1/2",
       "outcomes": [
@@ -3339,7 +3339,7 @@
     },
     {
       "id": "partof/the_containment_can_be_indirect_2_2",
-      "ids": "partof/fail-the_containment_can_be_indirect_2_2.ids",
+      "ids": "partof/beam_aggregated_in_building.ids",
       "ifc": "partof/the_containment_can_be_indirect",
       "description": "The containment can be indirect 2/2",
       "outcomes": [
@@ -3350,7 +3350,7 @@
     },
     {
       "id": "partof/the_nest_entity_must_match_exactly_1_2",
-      "ids": "partof/fail-the_nest_entity_must_match_exactly_1_2.ids",
+      "ids": "partof/discrete_accessory_nested_in_beam.ids",
       "ifc": "partof/any_nested_whole_fails_a_nest_relationship",
       "description": "The nest entity must match exactly 1/2",
       "outcomes": [
@@ -3361,7 +3361,7 @@
     },
     {
       "id": "partof/the_nest_predefined_type_must_match_exactly_1_2",
-      "ids": "partof/fail-the_nest_predefined_type_must_match_exactly_1_2.ids",
+      "ids": "partof/discrete_accessory_nested_in_furniture_litterbox.ids",
       "ifc": "partof/the_nest_predefined_type_must_match_exactly",
       "description": "The nest predefined type must match exactly 1/2",
       "outcomes": [
@@ -3372,7 +3372,7 @@
     },
     {
       "id": "partof/a_group_predefined_type_must_match_exactly_1_2",
-      "ids": "partof/invalid-a_group_predefined_type_must_match_exactly_1_2.ids",
+      "ids": "partof/assembly_grouped_in_inventory_bunnary.ids",
       "ifc": "partof/a_group_predefined_type_must_match_exactly",
       "description": "A group predefined type must match exactly 1/2",
       "outcomes": [
@@ -3383,7 +3383,7 @@
     },
     {
       "id": "partof/a_group_entity_must_match_exactly_2_2",
-      "ids": "partof/pass-a_group_entity_must_match_exactly_2_2.ids",
+      "ids": "partof/assembly_grouped_in_inventory.ids",
       "ifc": "partof/a_group_entity_must_match_exactly",
       "description": "A group entity must match exactly 2/2",
       "outcomes": [
@@ -3394,7 +3394,7 @@
     },
     {
       "id": "partof/a_group_predefined_type_must_match_exactly_2_2",
-      "ids": "partof/pass-a_group_predefined_type_must_match_exactly_2_2.ids",
+      "ids": "partof/assembly_grouped_in_inventory_bunny.ids",
       "ifc": "partof/a_group_predefined_type_must_match_exactly",
       "description": "A group predefined type must match exactly 2/2",
       "outcomes": [
@@ -3405,7 +3405,7 @@
     },
     {
       "id": "partof/a_grouped_element_passes_a_group_relationship",
-      "ids": "partof/fail-a_non_grouped_element_fails_a_group_relationship.ids",
+      "ids": "partof/assembly_grouped_in_any.ids",
       "ifc": "partof/a_grouped_element_passes_a_group_relationship",
       "description": "A grouped element passes a group relationship",
       "outcomes": [
@@ -3416,7 +3416,7 @@
     },
     {
       "id": "partof/a_required_facet_checks_all_parameters_as_normal",
-      "ids": "partof/fail-a_non_aggregated_element_fails_an_aggregate_relationship.ids",
+      "ids": "partof/wall_aggregated_in_any.ids",
       "ifc": "partof/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "A required facet checks all parameters as normal",
       "outcomes": [
@@ -3427,7 +3427,7 @@
     },
     {
       "id": "partof/an_aggregate_entity_may_pass_any_ancestral_whole_passes",
-      "ids": "partof/pass-an_aggregate_entity_may_pass_any_ancestral_whole_passes.ids",
+      "ids": "partof/beam_aggregated_in_assembly.ids",
       "ifc": "partof/an_aggregate_entity_may_pass_any_ancestral_whole_passes",
       "description": "An aggregate entity may pass any ancestral whole passes",
       "outcomes": [
@@ -3438,7 +3438,7 @@
     },
     {
       "id": "partof/an_aggregate_may_specify_the_entity_of_the_whole_1_2",
-      "ids": "partof/pass-an_aggregate_may_specify_the_entity_of_the_whole_1_2.ids",
+      "ids": "partof/beam_aggregated_in_slab.ids",
       "ifc": "partof/an_aggregate_may_specify_the_entity_of_the_whole",
       "description": "An aggregate may specify the entity of the whole 1/2",
       "outcomes": [
@@ -3449,7 +3449,7 @@
     },
     {
       "id": "partof/an_aggregate_may_specify_the_predefined_type_of_the_whole_1_2",
-      "ids": "partof/pass-an_aggregate_may_specify_the_predefined_type_of_the_whole_1_2.ids",
+      "ids": "partof/beam_aggregated_in_slab_baseslab.ids",
       "ifc": "partof/an_aggregate_may_specify_the_predefined_type_of_the_whole",
       "description": "An aggregate may specify the predefined type of the whole 1/2",
       "outcomes": [
@@ -3460,7 +3460,7 @@
     },
     {
       "id": "partof/any_contained_element_passes_a_containment_relationship_2_2",
-      "ids": "partof/fail-any_contained_element_passes_a_containment_relationship_1_2.ids",
+      "ids": "partof/assembly_contained_in_any.ids",
       "ifc": "partof/the_container_entity_must_match_exactly",
       "description": "Any contained element passes a containment relationship 2/2",
       "outcomes": [
@@ -3471,7 +3471,7 @@
     },
     {
       "id": "partof/any_nested_part_passes_a_nest_relationship",
-      "ids": "partof/pass-any_nested_part_passes_a_nest_relationship.ids",
+      "ids": "partof/discrete_accessory_nested_in_any.ids",
       "ifc": "partof/any_nested_whole_fails_a_nest_relationship",
       "description": "Any nested part passes a nest relationship",
       "outcomes": [
@@ -3482,7 +3482,7 @@
     },
     {
       "id": "partof/nesting_may_be_indirect",
-      "ids": "partof/pass-nesting_may_be_indirect.ids",
+      "ids": "partof/mechanical_fastener_nested_in_furniture.ids",
       "ifc": "partof/nesting_may_be_indirect",
       "description": "Nesting may be indirect",
       "outcomes": [
@@ -3493,7 +3493,7 @@
     },
     {
       "id": "partof/the_aggregated_part_passes_an_aggregate_relationship",
-      "ids": "partof/fail-a_non_aggregated_element_fails_an_aggregate_relationship.ids",
+      "ids": "partof/wall_aggregated_in_any.ids",
       "ifc": "partof/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "The aggregated part passes an aggregate relationship",
       "outcomes": [
@@ -3504,7 +3504,7 @@
     },
     {
       "id": "partof/the_container_entity_must_match_exactly_2_2",
-      "ids": "partof/pass-the_container_entity_must_match_exactly_2_2.ids",
+      "ids": "partof/assembly_contained_in_space.ids",
       "ifc": "partof/the_container_entity_must_match_exactly",
       "description": "The container entity must match exactly 2/2",
       "outcomes": [
@@ -3515,7 +3515,7 @@
     },
     {
       "id": "partof/the_container_must_be_related_using_specified_relation_1_2",
-      "ids": "partof/fail-the_container_must_be_related_using_specified_relation_2_2.ids",
+      "ids": "partof/beam_contained_in_space.ids",
       "ifc": "partof/the_container_must_be_related_using_specified_relation_2",
       "description": "The container must be related using specified relation 1/2",
       "outcomes": [
@@ -3526,7 +3526,7 @@
     },
     {
       "id": "partof/the_container_predefined_type_must_match_exactly_2_2",
-      "ids": "partof/pass-the_container_predefined_type_must_match_exactly_2_2.ids",
+      "ids": "partof/assembly_contained_in_space_burrow.ids",
       "ifc": "partof/the_container_predefined_type_must_match_exactly_2",
       "description": "The container predefined type must match exactly 2/2",
       "outcomes": [
@@ -3537,7 +3537,7 @@
     },
     {
       "id": "partof/the_containment_can_be_indirect_1_2",
-      "ids": "partof/fail-the_containment_can_be_indirect_2_2.ids",
+      "ids": "partof/beam_aggregated_in_building.ids",
       "ifc": "partof/the_containment_can_be_indirect_2",
       "description": "The containment can be indirect 1/2",
       "outcomes": [
@@ -3548,7 +3548,7 @@
     },
     {
       "id": "partof/the_nest_entity_must_match_exactly_2_2",
-      "ids": "partof/pass-the_nest_entity_must_match_exactly_2_2.ids",
+      "ids": "partof/discrete_accessory_nested_in_furniture.ids",
       "ifc": "partof/any_nested_whole_fails_a_nest_relationship",
       "description": "The nest entity must match exactly 2/2",
       "outcomes": [
@@ -3559,7 +3559,7 @@
     },
     {
       "id": "partof/the_nest_predefined_type_must_match_exactly_2_2",
-      "ids": "partof/pass-the_nest_predefined_type_must_match_exactly_2_2.ids",
+      "ids": "partof/discrete_accessory_nested_in_furniture_waterbottle.ids",
       "ifc": "partof/the_nest_predefined_type_must_match_exactly",
       "description": "The nest predefined type must match exactly 2/2",
       "outcomes": [
@@ -3570,7 +3570,7 @@
     },
     {
       "id": "property/a_logical_unknown_is_considered_false_and_will_not_pass",
-      "ids": "property/fail-a_logical_unknown_is_considered_false_and_will_not_pass.ids",
+      "ids": "property/wall_logical_foo.ids",
       "ifc": "property/a_logical_unknown_is_considered_false_and_will_not_pass",
       "description": "A logical unknown is considered as not matching and will not pass",
       "outcomes": [
@@ -3581,7 +3581,7 @@
     },
     {
       "id": "property/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
-      "ids": "property/fail-a_prohibited_facet_returns_the_opposite_of_a_required_facet.ids",
+      "ids": "property/wall_prohibited_foo.ids",
       "ifc": "property/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "A prohibited facet returns the opposite of a required facet",
       "outcomes": [
@@ -3592,7 +3592,7 @@
     },
     {
       "id": "property/all_matching_properties_must_satisfy_requirements_3_3",
-      "ids": "property/fail-all_matching_properties_must_satisfy_requirements_3_3.ids",
+      "ids": "property/wall_property_pattern_foo_equals_x.ids",
       "ifc": "property/all_matching_properties_must_satisfy_requirements",
       "description": "All matching properties must satisfy requirements 3/3",
       "outcomes": [
@@ -3603,7 +3603,7 @@
     },
     {
       "id": "property/all_matching_property_sets_must_satisfy_requirements_2_3",
-      "ids": "property/fail-all_matching_property_sets_must_satisfy_requirements_2_3.ids",
+      "ids": "property/wall_pset_pattern_foo_label.ids",
       "ifc": "property/all_matching_property_sets_must_satisfy_requirements",
       "description": "All matching property sets must satisfy requirements 2/3",
       "outcomes": [
@@ -3614,7 +3614,7 @@
     },
     {
       "id": "property/an_empty_string_is_considered_false_and_will_not_pass",
-      "ids": "property/fail-an_empty_string_is_considered_false_and_will_not_pass.ids",
+      "ids": "property/wall_label_foo.ids",
       "ifc": "property/an_empty_string_is_considered_false_and_will_not_pass",
       "description": "An empty string is considered not matching and will not pass",
       "outcomes": [
@@ -3625,7 +3625,7 @@
     },
     {
       "id": "property/any_matching_value_in_a_bounded_property_will_pass_4_4",
-      "ids": "property/fail-any_matching_value_in_a_bounded_property_will_pass_4_4.ids",
+      "ids": "property/wall_length_foo_equals_2.ids",
       "ifc": "property/any_matching_value_in_a_bounded_property_will_pass",
       "description": "Any matching value in a bounded property will pass 4/4",
       "outcomes": [
@@ -3636,7 +3636,7 @@
     },
     {
       "id": "property/any_matching_value_in_a_list_property_will_pass_3_3",
-      "ids": "property/fail-any_matching_value_in_a_list_property_will_pass_3_3.ids",
+      "ids": "property/wall_label_foo_equals_z.ids",
       "ifc": "property/any_matching_value_in_a_list_property_will_pass",
       "description": "Any matching value in a list property will pass 3/3",
       "outcomes": [
@@ -3647,7 +3647,7 @@
     },
     {
       "id": "property/any_matching_value_in_a_table_property_will_pass_3_3",
-      "ids": "property/fail-any_matching_value_in_a_table_property_will_pass_3_3.ids",
+      "ids": "property/wall_label_foo_equals_y.ids",
       "ifc": "property/any_matching_value_in_a_table_property_will_pass",
       "description": "Any matching value in a table property will pass 3/3",
       "outcomes": [
@@ -3658,7 +3658,7 @@
     },
     {
       "id": "property/booleans_must_be_specified_as_lowercase_strings_1_3",
-      "ids": "property/fail-booleans_must_be_specified_as_lowercase_strings_1_3.ids",
+      "ids": "property/wall_boolean_foo_true.ids",
       "ifc": "property/booleans_must_be_specified_as_lowercase_strings",
       "description": "Booleans must be specified as lowercase strings 1/3",
       "outcomes": [
@@ -3669,7 +3669,7 @@
     },
     {
       "id": "property/complex_properties_are_not_supported_1_2",
-      "ids": "property/fail-complex_properties_are_not_supported_1_2.ids",
+      "ids": "property/wall_length_foo.ids",
       "ifc": "property/complex_properties_are_not_supported",
       "description": "Complex properties are not supported 1/2",
       "outcomes": [
@@ -3680,7 +3680,7 @@
     },
     {
       "id": "property/complex_properties_are_not_supported_2_2",
-      "ids": "property/fail-complex_properties_are_not_supported_2_2.ids",
+      "ids": "property/wall_length_pset_foo_mylength.ids",
       "ifc": "property/complex_properties_are_not_supported",
       "description": "Complex properties are not supported 2/2",
       "outcomes": [
@@ -3691,7 +3691,7 @@
     },
     {
       "id": "property/dates_are_treated_as_strings_2_2",
-      "ids": "property/fail-dates_are_treated_as_strings_2_2.ids",
+      "ids": "property/wall_date_foo_2022_01_01.ids",
       "ifc": "property/dates_are_treated_as_strings",
       "description": "Dates are treated as strings 2/2",
       "outcomes": [
@@ -3702,7 +3702,7 @@
     },
     {
       "id": "property/durations_are_treated_as_strings_1_2",
-      "ids": "property/fail-durations_are_treated_as_strings_1_2.ids",
+      "ids": "property/wall_duration_foo_pt16h.ids",
       "ifc": "property/durations_are_treated_as_strings",
       "description": "Durations are treated as strings 1/2",
       "outcomes": [
@@ -3713,7 +3713,7 @@
     },
     {
       "id": "property/elements_with_a_matching_pset_but_no_property_also_fail",
-      "ids": "property/fail-an_empty_string_is_considered_false_and_will_not_pass.ids",
+      "ids": "property/wall_label_foo.ids",
       "ifc": "property/elements_with_a_matching_pset_but_no_property_also_fail",
       "description": "Elements with a matching pset but no property also fail",
       "outcomes": [
@@ -3724,7 +3724,7 @@
     },
     {
       "id": "property/elements_with_no_properties_always_fail",
-      "ids": "property/fail-an_empty_string_is_considered_false_and_will_not_pass.ids",
+      "ids": "property/wall_label_foo.ids",
       "ifc": "property/elements_with_no_properties_always_fail",
       "description": "Elements with no properties always fail",
       "outcomes": [
@@ -3735,7 +3735,7 @@
     },
     {
       "id": "property/ids_does_not_handle_string_truncation_such_as_for_identifiers",
-      "ids": "property/fail-ids_does_not_handle_string_truncation_such_as_for_identifiers.ids",
+      "ids": "property/wall_identifier_over_255_chars.ids",
       "ifc": "property/ids_does_not_handle_string_truncation_such_as_for_identifiers",
       "description": "IDS does not handle string truncation such as for identifiers",
       "outcomes": [
@@ -3746,7 +3746,7 @@
     },
     {
       "id": "property/if_multiple_properties_are_matched__all_values_must_satisfy_requirements_2_2",
-      "ids": "property/fail-if_multiple_properties_are_matched__all_values_must_satisfy_requirements_2_2.ids",
+      "ids": "property/wall_property_pattern_foo_enum_x_y.ids",
       "ifc": "property/if_multiple_properties_are_matched__all_values_must_satisfy_requirements",
       "description": "If multiple properties are matched, all values must satisfy requirements 2/2",
       "outcomes": [
@@ -3757,7 +3757,7 @@
     },
     {
       "id": "property/material_properties_that_are_absent_fail_under_ifc2x3",
-      "ids": "property/fail-material_properties_that_are_absent_fail_under_ifc2x3.ids",
+      "ids": "property/material_custom_pset_foo_ifc2x3.ids",
       "ifc": "property/material_properties_that_are_absent_fail_under_ifc2x3",
       "description": "Material properties that are absent fail under IFC2X3",
       "outcomes": [
@@ -3768,7 +3768,7 @@
     },
     {
       "id": "property/material_properties_that_are_absent_fail_under_ifc4",
-      "ids": "property/fail-material_properties_that_are_absent_fail_under_ifc4.ids",
+      "ids": "property/material_custom_pset_foo_ifc4.ids",
       "ifc": "property/material_properties_that_are_absent_fail_under_ifc4",
       "description": "Material properties that are absent fail under IFC4",
       "outcomes": [
@@ -3779,7 +3779,7 @@
     },
     {
       "id": "property/measures_are_used_to_specify_an_ifc_data_type_1_2",
-      "ids": "property/fail-measures_are_used_to_specify_an_ifc_data_type_1_2.ids",
+      "ids": "property/wall_time_measure_foo_equals_2.ids",
       "ifc": "property/measures_are_used_to_specify_an_ifc_data_type",
       "description": "Measures are used to specify an IFC data type 1/2",
       "outcomes": [
@@ -3790,7 +3790,7 @@
     },
     {
       "id": "property/no_matching_value_in_an_enumerated_property_will_fail_3_3",
-      "ids": "property/fail-no_matching_value_in_an_enumerated_property_will_fail_3_3.ids",
+      "ids": "property/wall_common_status_new.ids",
       "ifc": "property/no_matching_value_in_an_enumerated_property_will_fail",
       "description": "No matching value in an enumerated property will fail 3/3",
       "outcomes": [
@@ -3801,7 +3801,7 @@
     },
     {
       "id": "property/predefined_properties_are_supported_but_discouraged_2_2",
-      "ids": "property/fail-predefined_properties_are_supported_but_discouraged_2_2.ids",
+      "ids": "property/door_panel_operation_swonging.ids",
       "ifc": "property/predefined_properties_are_supported_but_discouraged",
       "description": "Predefined properties are supported but discouraged 2/2",
       "outcomes": [
@@ -3812,7 +3812,7 @@
     },
     {
       "id": "property/project_properties_that_are_absent_fail_under_ifc2x3_via_ifcobject",
-      "ids": "property/fail-project_properties_that_are_absent_fail_under_ifc2x3_via_ifcobject.ids",
+      "ids": "property/project_custom_pset_foo_ifc2x3.ids",
       "ifc": "property/project_properties_that_are_absent_fail_under_ifc2x3_via_ifcobject",
       "description": "Project properties that are absent fail under IFC2X3 via IfcObject",
       "outcomes": [
@@ -3823,7 +3823,7 @@
     },
     {
       "id": "property/project_properties_that_are_absent_fail_under_ifc4_via_ifccontext",
-      "ids": "property/fail-project_properties_that_are_absent_fail_under_ifc4_via_ifccontext.ids",
+      "ids": "property/project_custom_pset_foo_ifc4.ids",
       "ifc": "property/project_properties_that_are_absent_fail_under_ifc4_via_ifccontext",
       "description": "Project properties that are absent fail under IFC4 via IfcContext",
       "outcomes": [
@@ -3834,7 +3834,7 @@
     },
     {
       "id": "property/properties_can_be_associated_to_relevant_object_types",
-      "ids": "property/fail-properties_can_be_associated_to_relevant_object_types.ids",
+      "ids": "property/walltype_optional_fire_rating_pattern.ids",
       "ifc": "property/properties_can_be_associated_to_relevant_object_types",
       "description": "Properties can be associated to relevant object types",
       "outcomes": [
@@ -3845,7 +3845,7 @@
     },
     {
       "id": "property/properties_can_be_overriden_by_an_occurrence_2_2",
-      "ids": "property/fail-properties_can_be_overriden_by_an_occurrence_2_2.ids",
+      "ids": "property/walltype_label_foo_equals_bar.ids",
       "ifc": "property/properties_can_be_overriden_by_an_occurrence",
       "description": "Properties can be overriden by an occurrence 2/2",
       "outcomes": [
@@ -3856,7 +3856,7 @@
     },
     {
       "id": "property/properties_with_a_null_value_fail",
-      "ids": "property/fail-an_empty_string_is_considered_false_and_will_not_pass.ids",
+      "ids": "property/wall_label_foo.ids",
       "ifc": "property/properties_with_a_null_value_fail",
       "description": "Properties with a null value fail",
       "outcomes": [
@@ -3867,7 +3867,7 @@
     },
     {
       "id": "property/quantities_must_also_match_the_appropriate_measure",
-      "ids": "property/fail-quantities_must_also_match_the_appropriate_measure.ids",
+      "ids": "property/wall_area_measure_foo.ids",
       "ifc": "property/quantities_must_also_match_the_appropriate_measure",
       "description": "Quantities must also match the appropriate measure",
       "outcomes": [
@@ -3878,7 +3878,7 @@
     },
     {
       "id": "property/reference_properties_are_treated_as_objects_and_not_supported",
-      "ids": "property/fail-an_empty_string_is_considered_false_and_will_not_pass.ids",
+      "ids": "property/wall_label_foo.ids",
       "ifc": "property/reference_properties_are_treated_as_objects_and_not_supported",
       "description": "Reference properties are treated as objects and not supported",
       "outcomes": [
@@ -3889,7 +3889,7 @@
     },
     {
       "id": "property/specifying_a_value_fails_against_different_values",
-      "ids": "property/fail-specifying_a_value_fails_against_different_values.ids",
+      "ids": "property/wall_label_foo_equals_bar.ids",
       "ifc": "property/specifying_a_value_fails_against_different_values",
       "description": "Specifying a value fails against different values",
       "outcomes": [
@@ -3900,7 +3900,7 @@
     },
     {
       "id": "property/specifying_a_value_performs_a_case_sensitive_match_2_2",
-      "ids": "property/fail-specifying_a_value_fails_against_different_values.ids",
+      "ids": "property/wall_label_foo_equals_bar.ids",
       "ifc": "property/specifying_a_value_performs_a_case_sensitive_match",
       "description": "Specifying a value performs a case-sensitive match 2/2",
       "outcomes": [
@@ -3911,7 +3911,7 @@
     },
     {
       "id": "property/unit_conversions_shall_take_place_to_ids_nominated_standard_units_1_2",
-      "ids": "property/fail-any_matching_value_in_a_bounded_property_will_pass_4_4.ids",
+      "ids": "property/wall_length_foo_equals_2.ids",
       "ifc": "property/unit_conversions_shall_take_place_to_ids_nominated_standard_units",
       "description": "Unit conversions shall take place to IDS-nominated standard units 1/2",
       "outcomes": [
@@ -3922,7 +3922,7 @@
     },
     {
       "id": "property/booleans_must_be_specified_as_lowercase_strings_3_3",
-      "ids": "property/invalid-booleans_must_be_specified_as_lowercase_strings_3_3.ids",
+      "ids": "property/wall_boolean_foo_uppercase_false.ids",
       "ifc": "property/booleans_must_be_specified_as_lowercase_strings",
       "description": "Booleans must be specified as lowercase strings 3/3",
       "outcomes": [
@@ -3933,7 +3933,7 @@
     },
     {
       "id": "property/integer_values_are_checked_using_type_casting_4_4",
-      "ids": "property/invalid-integer_values_are_checked_using_type_casting_4_4.ids",
+      "ids": "property/wall_integer_foo_float_42_3.ids",
       "ifc": "property/integer_values_are_checked_using_type_casting",
       "description": "Integer values are checked using type casting 4/4",
       "outcomes": [
@@ -3944,7 +3944,7 @@
     },
     {
       "id": "property/integer_values_cannot_be_stored_with_decimal_2_4",
-      "ids": "property/invalid-integer_values_cannot_be_stored_with_decimal_2_4.ids",
+      "ids": "property/wall_integer_foo_42_dot.ids",
       "ifc": "property/integer_values_are_checked_using_type_casting",
       "description": "Integer values cannot be stored with decimal 2/4",
       "outcomes": [
@@ -3955,7 +3955,7 @@
     },
     {
       "id": "property/integer_values_cannot_be_stored_with_decimal_3_4",
-      "ids": "property/invalid-integer_values_cannot_be_stored_with_decimal_3_4.ids",
+      "ids": "property/wall_integer_foo_42_0.ids",
       "ifc": "property/integer_values_are_checked_using_type_casting",
       "description": "Integer values cannot be stored with decimal 3/4",
       "outcomes": [
@@ -3966,7 +3966,7 @@
     },
     {
       "id": "property/only_specifically_formatted_numbers_are_allowed_1_4",
-      "ids": "property/invalid-only_specifically_formatted_numbers_are_allowed_1_4.ids",
+      "ids": "property/wall_real_foo_comma_decimal.ids",
       "ifc": "property/only_specifically_formatted_numbers_are_allowed",
       "description": "Only specifically formatted numbers are allowed 1/4",
       "outcomes": [
@@ -3977,7 +3977,7 @@
     },
     {
       "id": "property/only_specifically_formatted_numbers_are_allowed_2_4",
-      "ids": "property/invalid-only_specifically_formatted_numbers_are_allowed_2_4.ids",
+      "ids": "property/wall_real_foo_thousands_separator.ids",
       "ifc": "property/only_specifically_formatted_numbers_are_allowed_2",
       "description": "Only specifically formatted numbers are allowed 2/4",
       "outcomes": [
@@ -3988,7 +3988,7 @@
     },
     {
       "id": "property/a_name_check_will_match_any_property_with_any_string_value",
-      "ids": "property/fail-an_empty_string_is_considered_false_and_will_not_pass.ids",
+      "ids": "property/wall_label_foo.ids",
       "ifc": "property/a_name_check_will_match_any_property_with_any_string_value",
       "description": "A name check will match any property with any string value",
       "outcomes": [
@@ -3999,7 +3999,7 @@
     },
     {
       "id": "property/a_name_check_will_match_any_quantity_with_any_value",
-      "ids": "property/fail-complex_properties_are_not_supported_1_2.ids",
+      "ids": "property/wall_length_foo.ids",
       "ifc": "property/quantities_must_also_match_the_appropriate_measure",
       "description": "A name check will match any quantity with any value",
       "outcomes": [
@@ -4010,7 +4010,7 @@
     },
     {
       "id": "property/a_number_specified_as_a_string_is_treated_as_a_string",
-      "ids": "property/pass-a_number_specified_as_a_string_is_treated_as_a_string.ids",
+      "ids": "property/wall_label_foo_equals_1.ids",
       "ifc": "property/a_number_specified_as_a_string_is_treated_as_a_string",
       "description": "A number specified as a string is treated as a string",
       "outcomes": [
@@ -4021,7 +4021,7 @@
     },
     {
       "id": "property/a_property_set_to_false_is_still_considered_a_value_and_will_pass_a_name_check",
-      "ids": "property/pass-a_property_set_to_false_is_still_considered_a_value_and_will_pass_a_name_check.ids",
+      "ids": "property/wall_boolean_foo.ids",
       "ifc": "property/booleans_must_be_specified_as_lowercase_strings",
       "description": "A property set to false is still considered a value and will pass a name check",
       "outcomes": [
@@ -4032,7 +4032,7 @@
     },
     {
       "id": "property/a_property_set_to_true_will_pass_a_name_check",
-      "ids": "property/pass-a_property_set_to_false_is_still_considered_a_value_and_will_pass_a_name_check.ids",
+      "ids": "property/wall_boolean_foo.ids",
       "ifc": "property/a_property_set_to_true_will_pass_a_name_check",
       "description": "A property set to true will pass a name check",
       "outcomes": [
@@ -4043,7 +4043,7 @@
     },
     {
       "id": "property/a_required_facet_checks_all_parameters_as_normal",
-      "ids": "property/fail-an_empty_string_is_considered_false_and_will_not_pass.ids",
+      "ids": "property/wall_label_foo.ids",
       "ifc": "property/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "A required facet checks all parameters as normal",
       "outcomes": [
@@ -4054,7 +4054,7 @@
     },
     {
       "id": "property/a_zero_duration_will_pass",
-      "ids": "property/pass-a_zero_duration_will_pass.ids",
+      "ids": "property/wall_duration_foo.ids",
       "ifc": "property/a_zero_duration_will_pass",
       "description": "A zero duration will pass",
       "outcomes": [
@@ -4065,7 +4065,7 @@
     },
     {
       "id": "property/all_matching_properties_must_satisfy_requirements_1_3",
-      "ids": "property/fail-all_matching_properties_must_satisfy_requirements_3_3.ids",
+      "ids": "property/wall_property_pattern_foo_equals_x.ids",
       "ifc": "property/all_matching_properties_must_satisfy_requirements_2",
       "description": "All matching properties must satisfy requirements 1/3",
       "outcomes": [
@@ -4076,7 +4076,7 @@
     },
     {
       "id": "property/all_matching_properties_must_satisfy_requirements_2_3",
-      "ids": "property/fail-all_matching_properties_must_satisfy_requirements_3_3.ids",
+      "ids": "property/wall_property_pattern_foo_equals_x.ids",
       "ifc": "property/all_matching_properties_must_satisfy_requirements_3",
       "description": "All matching properties must satisfy requirements 2/3",
       "outcomes": [
@@ -4087,7 +4087,7 @@
     },
     {
       "id": "property/all_matching_property_sets_must_satisfy_requirements_1_3",
-      "ids": "property/fail-all_matching_property_sets_must_satisfy_requirements_2_3.ids",
+      "ids": "property/wall_pset_pattern_foo_label.ids",
       "ifc": "property/all_matching_property_sets_must_satisfy_requirements_2",
       "description": "All matching property sets must satisfy requirements 1/3",
       "outcomes": [
@@ -4098,7 +4098,7 @@
     },
     {
       "id": "property/all_matching_property_sets_must_satisfy_requirements_3_3",
-      "ids": "property/fail-all_matching_property_sets_must_satisfy_requirements_2_3.ids",
+      "ids": "property/wall_pset_pattern_foo_label.ids",
       "ifc": "property/all_matching_property_sets_must_satisfy_requirements_3",
       "description": "All matching property sets must satisfy requirements 3/3",
       "outcomes": [
@@ -4109,7 +4109,7 @@
     },
     {
       "id": "property/an_optional_facet_always_passes_regardless_of_outcome_1_2",
-      "ids": "property/pass-an_optional_facet_always_passes_regardless_of_outcome_1_2.ids",
+      "ids": "property/wall_optional_label_foo.ids",
       "ifc": "property/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "An optional facet always passes regardless of outcome 1/2",
       "outcomes": [
@@ -4120,7 +4120,7 @@
     },
     {
       "id": "property/an_optional_facet_always_passes_regardless_of_outcome_2_2",
-      "ids": "property/pass-an_optional_facet_always_passes_regardless_of_outcome_2_2.ids",
+      "ids": "property/wall_optional_label_bar.ids",
       "ifc": "property/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
       "description": "An optional facet always passes regardless of outcome 2/2",
       "outcomes": [
@@ -4131,7 +4131,7 @@
     },
     {
       "id": "property/any_matching_value_in_a_bounded_property_will_pass_1_4",
-      "ids": "property/pass-any_matching_value_in_a_bounded_property_will_pass_1_4.ids",
+      "ids": "property/wall_length_foo_equals_1.ids",
       "ifc": "property/any_matching_value_in_a_bounded_property_will_pass",
       "description": "Any matching value in a bounded property will pass 1/4",
       "outcomes": [
@@ -4142,7 +4142,7 @@
     },
     {
       "id": "property/any_matching_value_in_a_bounded_property_will_pass_2_4",
-      "ids": "property/pass-any_matching_value_in_a_bounded_property_will_pass_2_4.ids",
+      "ids": "property/wall_length_foo_equals_5.ids",
       "ifc": "property/any_matching_value_in_a_bounded_property_will_pass",
       "description": "Any matching value in a bounded property will pass 2/4",
       "outcomes": [
@@ -4153,7 +4153,7 @@
     },
     {
       "id": "property/any_matching_value_in_a_bounded_property_will_pass_3_4",
-      "ids": "property/pass-any_matching_value_in_a_bounded_property_will_pass_3_4.ids",
+      "ids": "property/wall_length_foo_equals_3.ids",
       "ifc": "property/any_matching_value_in_a_bounded_property_will_pass",
       "description": "Any matching value in a bounded property will pass 3/4",
       "outcomes": [
@@ -4164,7 +4164,7 @@
     },
     {
       "id": "property/any_matching_value_in_a_list_property_will_pass_1_3",
-      "ids": "property/pass-any_matching_value_in_a_list_property_will_pass_1_3.ids",
+      "ids": "property/wall_label_foo_equals_x.ids",
       "ifc": "property/any_matching_value_in_a_list_property_will_pass",
       "description": "Any matching value in a list property will pass 1/3",
       "outcomes": [
@@ -4175,7 +4175,7 @@
     },
     {
       "id": "property/any_matching_value_in_a_list_property_will_pass_2_3",
-      "ids": "property/fail-any_matching_value_in_a_table_property_will_pass_3_3.ids",
+      "ids": "property/wall_label_foo_equals_y.ids",
       "ifc": "property/any_matching_value_in_a_list_property_will_pass",
       "description": "Any matching value in a list property will pass 2/3",
       "outcomes": [
@@ -4186,7 +4186,7 @@
     },
     {
       "id": "property/any_matching_value_in_a_table_property_will_pass_1_3",
-      "ids": "property/pass-any_matching_value_in_a_list_property_will_pass_1_3.ids",
+      "ids": "property/wall_label_foo_equals_x.ids",
       "ifc": "property/any_matching_value_in_a_table_property_will_pass",
       "description": "Any matching value in a table property will pass 1/3",
       "outcomes": [
@@ -4197,7 +4197,7 @@
     },
     {
       "id": "property/any_matching_value_in_a_table_property_will_pass_2_3",
-      "ids": "property/pass-any_matching_value_in_a_bounded_property_will_pass_1_4.ids",
+      "ids": "property/wall_length_foo_equals_1.ids",
       "ifc": "property/any_matching_value_in_a_table_property_will_pass",
       "description": "Any matching value in a table property will pass 2/3",
       "outcomes": [
@@ -4208,7 +4208,7 @@
     },
     {
       "id": "property/any_matching_value_in_an_enumerated_property_will_pass_1_3",
-      "ids": "property/pass-any_matching_value_in_an_enumerated_property_will_pass_1_3.ids",
+      "ids": "property/wall_common_status_existing.ids",
       "ifc": "property/no_matching_value_in_an_enumerated_property_will_fail",
       "description": "Any matching value in an enumerated property will pass 1/3",
       "outcomes": [
@@ -4219,7 +4219,7 @@
     },
     {
       "id": "property/any_matching_value_in_an_enumerated_property_will_pass_2_3",
-      "ids": "property/pass-any_matching_value_in_an_enumerated_property_will_pass_2_3.ids",
+      "ids": "property/wall_common_status_demolish.ids",
       "ifc": "property/no_matching_value_in_an_enumerated_property_will_fail",
       "description": "Any matching value in an enumerated property will pass 2/3",
       "outcomes": [
@@ -4230,7 +4230,7 @@
     },
     {
       "id": "property/booleans_must_be_specified_as_lowercase_strings_2_3",
-      "ids": "property/pass-booleans_must_be_specified_as_lowercase_strings_2_3.ids",
+      "ids": "property/wall_boolean_foo_false.ids",
       "ifc": "property/booleans_must_be_specified_as_lowercase_strings",
       "description": "Booleans must be specified as lowercase strings 2/3",
       "outcomes": [
@@ -4241,7 +4241,7 @@
     },
     {
       "id": "property/dates_are_treated_as_strings_1_2",
-      "ids": "property/fail-dates_are_treated_as_strings_2_2.ids",
+      "ids": "property/wall_date_foo_2022_01_01.ids",
       "ifc": "property/dates_are_treated_as_strings_2",
       "description": "Dates are treated as strings 1/2",
       "outcomes": [
@@ -4252,7 +4252,7 @@
     },
     {
       "id": "property/durations_are_treated_as_strings_2_2",
-      "ids": "property/fail-durations_are_treated_as_strings_1_2.ids",
+      "ids": "property/wall_duration_foo_pt16h.ids",
       "ifc": "property/durations_are_treated_as_strings_2",
       "description": "Durations are treated as strings 2/2",
       "outcomes": [
@@ -4263,7 +4263,7 @@
     },
     {
       "id": "property/if_multiple_properties_are_matched__all_values_must_satisfy_requirements_1_2",
-      "ids": "property/fail-if_multiple_properties_are_matched__all_values_must_satisfy_requirements_2_2.ids",
+      "ids": "property/wall_property_pattern_foo_enum_x_y.ids",
       "ifc": "property/all_matching_properties_must_satisfy_requirements",
       "description": "If multiple properties are matched, all values must satisfy requirements 1/2",
       "outcomes": [
@@ -4274,7 +4274,7 @@
     },
     {
       "id": "property/integer_values_are_checked_using_type_casting_1_4",
-      "ids": "property/pass-integer_values_are_checked_using_type_casting_1_4.ids",
+      "ids": "property/wall_integer_foo_42.ids",
       "ifc": "property/integer_values_are_checked_using_type_casting",
       "description": "Integer values are checked using type casting 1/4",
       "outcomes": [
@@ -4285,7 +4285,7 @@
     },
     {
       "id": "property/material_properties_are_supported_under_ifc2x3_via_extendedmaterialproperties",
-      "ids": "property/fail-material_properties_that_are_absent_fail_under_ifc2x3.ids",
+      "ids": "property/material_custom_pset_foo_ifc2x3.ids",
       "ifc": "property/material_properties_are_supported_under_ifc2x3_via_extendedmaterialproperties",
       "description": "Material properties are supported under IFC2X3 via extended material properties",
       "outcomes": [
@@ -4296,7 +4296,7 @@
     },
     {
       "id": "property/material_properties_are_supported_under_ifc4_via_ifcmaterialproperties",
-      "ids": "property/fail-material_properties_that_are_absent_fail_under_ifc4.ids",
+      "ids": "property/material_custom_pset_foo_ifc4.ids",
       "ifc": "property/material_properties_are_supported_under_ifc4_via_ifcmaterialproperties",
       "description": "Material properties are supported under IFC4 via IfcMaterialProperties",
       "outcomes": [
@@ -4307,7 +4307,7 @@
     },
     {
       "id": "property/measures_are_used_to_specify_an_ifc_data_type_2_2",
-      "ids": "property/fail-measures_are_used_to_specify_an_ifc_data_type_1_2.ids",
+      "ids": "property/wall_time_measure_foo_equals_2.ids",
       "ifc": "property/measures_are_used_to_specify_an_ifc_data_type_2",
       "description": "Measures are used to specify an IFC data type 2/2",
       "outcomes": [
@@ -4318,7 +4318,7 @@
     },
     {
       "id": "property/non_ascii_characters_are_treated_without_encoding",
-      "ids": "property/pass-non_ascii_characters_are_treated_without_encoding.ids",
+      "ids": "property/wall_label_non_ascii.ids",
       "ifc": "property/non_ascii_characters_are_treated_without_encoding",
       "description": "Non-ascii characters are treated without encoding",
       "outcomes": [
@@ -4329,7 +4329,7 @@
     },
     {
       "id": "property/only_specifically_formatted_numbers_are_allowed_3_4",
-      "ids": "property/pass-only_specifically_formatted_numbers_are_allowed_3_4.ids",
+      "ids": "property/wall_real_scientific_lowercase_e.ids",
       "ifc": "property/only_specifically_formatted_numbers_are_allowed_2",
       "description": "Only specifically formatted numbers are allowed 3/4",
       "outcomes": [
@@ -4340,7 +4340,7 @@
     },
     {
       "id": "property/only_specifically_formatted_numbers_are_allowed_4_4",
-      "ids": "property/pass-only_specifically_formatted_numbers_are_allowed_4_4.ids",
+      "ids": "property/wall_real_scientific_uppercase_e.ids",
       "ifc": "property/only_specifically_formatted_numbers_are_allowed_2",
       "description": "Only specifically formatted numbers are allowed 4/4",
       "outcomes": [
@@ -4351,7 +4351,7 @@
     },
     {
       "id": "property/predefined_properties_are_supported_but_discouraged_1_2",
-      "ids": "property/pass-predefined_properties_are_supported_but_discouraged_1_2.ids",
+      "ids": "property/door_panel_operation_swinging.ids",
       "ifc": "property/predefined_properties_are_supported_but_discouraged",
       "description": "Predefined properties are supported but discouraged 1/2",
       "outcomes": [
@@ -4362,7 +4362,7 @@
     },
     {
       "id": "property/project_properties_are_supported_under_ifc2x3_via_ifcobject",
-      "ids": "property/fail-project_properties_that_are_absent_fail_under_ifc2x3_via_ifcobject.ids",
+      "ids": "property/project_custom_pset_foo_ifc2x3.ids",
       "ifc": "property/project_properties_are_supported_under_ifc2x3_via_ifcobject",
       "description": "Project properties are supported under IFC2X3 via IfcObject",
       "outcomes": [
@@ -4373,7 +4373,7 @@
     },
     {
       "id": "property/project_properties_are_supported_under_ifc4_via_ifccontext",
-      "ids": "property/fail-project_properties_that_are_absent_fail_under_ifc4_via_ifccontext.ids",
+      "ids": "property/project_custom_pset_foo_ifc4.ids",
       "ifc": "property/project_properties_are_supported_under_ifc4_via_ifccontext",
       "description": "Project properties are supported under IFC4 via IfcContext",
       "outcomes": [
@@ -4384,7 +4384,7 @@
     },
     {
       "id": "property/properties_can_be_inherited_from_the_type_1_2",
-      "ids": "property/fail-an_empty_string_is_considered_false_and_will_not_pass.ids",
+      "ids": "property/wall_label_foo.ids",
       "ifc": "property/properties_can_be_inherited_from_the_type",
       "description": "Properties can be inherited from the type 1/2",
       "outcomes": [
@@ -4395,7 +4395,7 @@
     },
     {
       "id": "property/properties_can_be_inherited_from_the_type_2_2",
-      "ids": "property/pass-properties_can_be_inherited_from_the_type_2_2.ids",
+      "ids": "property/walltype_label_foo.ids",
       "ifc": "property/properties_can_be_inherited_from_the_type",
       "description": "Properties can be inherited from the type 2/2",
       "outcomes": [
@@ -4406,7 +4406,7 @@
     },
     {
       "id": "property/properties_can_be_overriden_by_an_occurrence_1_2",
-      "ids": "property/fail-specifying_a_value_fails_against_different_values.ids",
+      "ids": "property/wall_label_foo_equals_bar.ids",
       "ifc": "property/properties_can_be_overriden_by_an_occurrence",
       "description": "Properties can be overriden by an occurrence 1/2",
       "outcomes": [
@@ -4417,7 +4417,7 @@
     },
     {
       "id": "property/real_values_are_checked_using_type_casting_1_3",
-      "ids": "property/pass-real_values_are_checked_using_type_casting_1_3.ids",
+      "ids": "property/wall_real_foo_42.ids",
       "ifc": "property/real_values_are_checked_using_type_casting",
       "description": "Real values are checked using type casting 1/3",
       "outcomes": [
@@ -4428,7 +4428,7 @@
     },
     {
       "id": "property/real_values_are_checked_using_type_casting_2_3",
-      "ids": "property/pass-real_values_are_checked_using_type_casting_2_3.ids",
+      "ids": "property/wall_real_foo_42_0.ids",
       "ifc": "property/real_values_are_checked_using_type_casting",
       "description": "Real values are checked using type casting 2/3",
       "outcomes": [
@@ -4439,7 +4439,7 @@
     },
     {
       "id": "property/real_values_are_checked_using_type_casting_3_3",
-      "ids": "property/pass-real_values_are_checked_using_type_casting_3_3.ids",
+      "ids": "property/wall_real_foo_42_3.ids",
       "ifc": "property/only_specifically_formatted_numbers_are_allowed",
       "description": "Real values are checked using type casting 3/3",
       "outcomes": [
@@ -4450,7 +4450,7 @@
     },
     {
       "id": "property/specifying_a_value_performs_a_case_sensitive_match_1_2",
-      "ids": "property/fail-specifying_a_value_fails_against_different_values.ids",
+      "ids": "property/wall_label_foo_equals_bar.ids",
       "ifc": "property/specifying_a_value_performs_a_case_sensitive_match_2",
       "description": "Specifying a value performs a case-sensitive match 1/2",
       "outcomes": [
@@ -4461,7 +4461,7 @@
     },
     {
       "id": "property/unit_conversions_shall_take_place_to_ids_nominated_standard_units_2_2",
-      "ids": "property/fail-any_matching_value_in_a_bounded_property_will_pass_4_4.ids",
+      "ids": "property/wall_length_foo_equals_2.ids",
       "ifc": "property/unit_conversions_shall_take_place_to_ids_nominated_standard_units_2",
       "description": "Unit conversions shall take place to IDS-nominated standard units 2/2",
       "outcomes": [
@@ -4472,7 +4472,7 @@
     },
     {
       "id": "restriction/a_bound_can_be_exclusive_1_3",
-      "ids": "restriction/fail-a_bound_can_be_exclusive_1_3.ids",
+      "ids": "restriction/bounds_exclusive_0_to_10.ids",
       "ifc": "restriction/a_bound_can_be_exclusive",
       "description": "A bound can be exclusive 1/3",
       "outcomes": [
@@ -4483,7 +4483,7 @@
     },
     {
       "id": "restriction/a_bound_can_be_exclusive_3_3",
-      "ids": "restriction/fail-a_bound_can_be_exclusive_1_3.ids",
+      "ids": "restriction/bounds_exclusive_0_to_10.ids",
       "ifc": "restriction/a_bound_can_be_exclusive_2",
       "description": "A bound can be exclusive 3/3",
       "outcomes": [
@@ -4494,7 +4494,7 @@
     },
     {
       "id": "restriction/a_bound_can_be_inclusive_4_4",
-      "ids": "restriction/fail-a_bound_can_be_inclusive_4_4.ids",
+      "ids": "restriction/bounds_inclusive_0_to_10.ids",
       "ifc": "restriction/a_bound_can_be_inclusive",
       "description": "A bound can be inclusive 4/4",
       "outcomes": [
@@ -4505,7 +4505,7 @@
     },
     {
       "id": "restriction/an_enumeration_matches_case_sensitively_3_3",
-      "ids": "attribute/fail-value_restrictions_may_be_used_3_3.ids",
+      "ids": "attribute/name_enumeration_foo_bar.ids",
       "ifc": "restriction/an_enumeration_matches_case_sensitively",
       "description": "An enumeration matches case sensitively 3/3",
       "outcomes": [
@@ -4516,7 +4516,7 @@
     },
     {
       "id": "restriction/an_enumeration_matches_case_sensitively_4_3",
-      "ids": "attribute/fail-value_restrictions_may_be_used_3_3.ids",
+      "ids": "attribute/name_enumeration_foo_bar.ids",
       "ifc": "restriction/an_enumeration_matches_case_sensitively_2",
       "description": "An enumeration matches case sensitively 4/3",
       "outcomes": [
@@ -4527,7 +4527,7 @@
     },
     {
       "id": "restriction/length_checks_can_be_used_1_2",
-      "ids": "restriction/fail-length_checks_can_be_used_1_2.ids",
+      "ids": "restriction/length_equals_2.ids",
       "ifc": "restriction/length_checks_can_be_used",
       "description": "Length checks can be used 1/2",
       "outcomes": [
@@ -4538,7 +4538,7 @@
     },
     {
       "id": "restriction/max_and_min_length_checks_can_be_used_1_3",
-      "ids": "restriction/fail-max_and_min_length_checks_can_be_used_1_3.ids",
+      "ids": "restriction/length_min_2_max_3.ids",
       "ifc": "restriction/max_and_min_length_checks_can_be_used",
       "description": "Max and min length checks can be used 1/3",
       "outcomes": [
@@ -4549,7 +4549,7 @@
     },
     {
       "id": "restriction/max_and_min_length_checks_can_be_used_4_3",
-      "ids": "restriction/fail-max_and_min_length_checks_can_be_used_1_3.ids",
+      "ids": "restriction/length_min_2_max_3.ids",
       "ifc": "restriction/max_and_min_length_checks_can_be_used_2",
       "description": "Max and min length checks can be used 4/3",
       "outcomes": [
@@ -4560,7 +4560,7 @@
     },
     {
       "id": "restriction/regex_patterns_can_be_used_3_3",
-      "ids": "restriction/fail-regex_patterns_can_be_used_3_3.ids",
+      "ids": "restriction/pattern_two_upper_two_digits.ids",
       "ifc": "restriction/regex_patterns_can_be_used",
       "description": "Regex patterns can be used 3/3",
       "outcomes": [
@@ -4571,7 +4571,7 @@
     },
     {
       "id": "restriction/regex_patterns_work_in_OR_3_3",
-      "ids": "restriction/fail-regex_patterns_work_in_OR_3_3.ids",
+      "ids": "restriction/pattern_or_three_letters_two_digits.ids",
       "ifc": "restriction/regex_patterns_work_in_OR",
       "description": "Regex patterns work in OR 3/3",
       "outcomes": [
@@ -4582,7 +4582,7 @@
     },
     {
       "id": "restriction/patterns_always_fail_on_any_number",
-      "ids": "restriction/invalid-patterns_always_fail_on_any_number.ids",
+      "ids": "restriction/optional_pattern_on_number.ids",
       "ifc": "attribute/numeric_values_are_checked_using_type_casting_2",
       "description": "Patterns always invalid on any number",
       "outcomes": [
@@ -4593,7 +4593,7 @@
     },
     {
       "id": "restriction/patterns_only_work_on_strings_and_nothing_else",
-      "ids": "restriction/invalid-patterns_only_work_on_strings_and_nothing_else.ids",
+      "ids": "restriction/pattern_on_number.ids",
       "ifc": "attribute/numeric_values_are_checked_using_type_casting_2",
       "description": "Patterns only work on strings and nothing else",
       "outcomes": [
@@ -4604,7 +4604,7 @@
     },
     {
       "id": "restriction/a_bound_can_be_exclusive_2_3",
-      "ids": "restriction/fail-a_bound_can_be_exclusive_1_3.ids",
+      "ids": "restriction/bounds_exclusive_0_to_10.ids",
       "ifc": "restriction/a_bound_can_be_exclusive_3",
       "description": "A bound can be exclusive 2/3",
       "outcomes": [
@@ -4615,7 +4615,7 @@
     },
     {
       "id": "restriction/a_bound_can_be_inclusive_1_4",
-      "ids": "restriction/fail-a_bound_can_be_inclusive_4_4.ids",
+      "ids": "restriction/bounds_inclusive_0_to_10.ids",
       "ifc": "restriction/a_bound_can_be_exclusive",
       "description": "A bound can be inclusive 1/4",
       "outcomes": [
@@ -4626,7 +4626,7 @@
     },
     {
       "id": "restriction/a_bound_can_be_inclusive_2_4",
-      "ids": "restriction/fail-a_bound_can_be_inclusive_4_4.ids",
+      "ids": "restriction/bounds_inclusive_0_to_10.ids",
       "ifc": "restriction/a_bound_can_be_exclusive_3",
       "description": "A bound can be inclusive 2/4",
       "outcomes": [
@@ -4637,7 +4637,7 @@
     },
     {
       "id": "restriction/a_bound_can_be_inclusive_3_4",
-      "ids": "restriction/fail-a_bound_can_be_inclusive_4_4.ids",
+      "ids": "restriction/bounds_inclusive_0_to_10.ids",
       "ifc": "restriction/a_bound_can_be_exclusive_2",
       "description": "A bound can be inclusive 3/4",
       "outcomes": [
@@ -4648,7 +4648,7 @@
     },
     {
       "id": "restriction/an_enumeration_matches_case_sensitively_1_3",
-      "ids": "attribute/fail-value_restrictions_may_be_used_3_3.ids",
+      "ids": "attribute/name_enumeration_foo_bar.ids",
       "ifc": "attribute/name_restrictions_will_match_any_result_2",
       "description": "An enumeration matches case sensitively 1/3",
       "outcomes": [
@@ -4659,7 +4659,7 @@
     },
     {
       "id": "restriction/an_enumeration_matches_case_sensitively_2_3",
-      "ids": "attribute/fail-value_restrictions_may_be_used_3_3.ids",
+      "ids": "attribute/name_enumeration_foo_bar.ids",
       "ifc": "attribute/value_restrictions_may_be_used",
       "description": "An enumeration matches case sensitively 2/3",
       "outcomes": [
@@ -4670,7 +4670,7 @@
     },
     {
       "id": "restriction/length_checks_can_be_used_2_2",
-      "ids": "restriction/fail-length_checks_can_be_used_1_2.ids",
+      "ids": "restriction/length_equals_2.ids",
       "ifc": "restriction/length_checks_can_be_used_2",
       "description": "Length checks can be used 2/2",
       "outcomes": [
@@ -4681,7 +4681,7 @@
     },
     {
       "id": "restriction/max_and_min_length_checks_can_be_used_2_3",
-      "ids": "restriction/fail-max_and_min_length_checks_can_be_used_1_3.ids",
+      "ids": "restriction/length_min_2_max_3.ids",
       "ifc": "restriction/length_checks_can_be_used_2",
       "description": "Max and min length checks can be used 2/3",
       "outcomes": [
@@ -4692,7 +4692,7 @@
     },
     {
       "id": "restriction/max_and_min_length_checks_can_be_used_3_3",
-      "ids": "restriction/fail-max_and_min_length_checks_can_be_used_1_3.ids",
+      "ids": "restriction/length_min_2_max_3.ids",
       "ifc": "restriction/length_checks_can_be_used",
       "description": "Max and min length checks can be used 3/3",
       "outcomes": [
@@ -4703,7 +4703,7 @@
     },
     {
       "id": "restriction/regex_patterns_can_be_used_1_3",
-      "ids": "restriction/fail-regex_patterns_can_be_used_3_3.ids",
+      "ids": "restriction/pattern_two_upper_two_digits.ids",
       "ifc": "restriction/regex_patterns_can_be_used_2",
       "description": "Regex patterns can be used 1/3",
       "outcomes": [
@@ -4714,7 +4714,7 @@
     },
     {
       "id": "restriction/regex_patterns_can_be_used_2_3",
-      "ids": "restriction/fail-regex_patterns_can_be_used_3_3.ids",
+      "ids": "restriction/pattern_two_upper_two_digits.ids",
       "ifc": "restriction/regex_patterns_work_in_OR",
       "description": "Regex patterns can be used 2/3",
       "outcomes": [
@@ -4725,7 +4725,7 @@
     },
     {
       "id": "restriction/regex_patterns_work_in_OR_1_3",
-      "ids": "restriction/pass-regex_patterns_work_in_OR_1_3.ids",
+      "ids": "restriction/pattern_or_upper_then_lower.ids",
       "ifc": "restriction/regex_patterns_work_in_OR",
       "description": "Regex patterns work in OR 1/3",
       "outcomes": [
@@ -4736,7 +4736,7 @@
     },
     {
       "id": "restriction/regex_patterns_work_in_OR_2_3",
-      "ids": "restriction/pass-regex_patterns_work_in_OR_2_3.ids",
+      "ids": "restriction/pattern_or_lower_then_upper.ids",
       "ifc": "restriction/regex_patterns_work_in_OR",
       "description": "Regex patterns work in OR 2/3",
       "outcomes": [
@@ -4747,7 +4747,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_negative_high_number_lower_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_negative_high_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_negative_high_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_negative_high_number_lower_bound",
       "description": "Comparison tolerance for floating point negative high number lower bound fail",
       "outcomes": [
@@ -4758,7 +4758,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_negative_high_number_upper_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_negative_high_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_negative_high_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_negative_high_number_upper_bound",
       "description": "Comparison tolerance for floating point negative high number upper bound fail",
       "outcomes": [
@@ -4769,7 +4769,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_negative_low_number_lower_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_negative_low_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_negative_low_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_negative_low_number_lower_bound",
       "description": "Comparison tolerance for floating point negative low number lower bound fail",
       "outcomes": [
@@ -4780,7 +4780,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_negative_low_number_upper_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_negative_low_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_negative_low_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_negative_low_number_upper_bound",
       "description": "Comparison tolerance for floating point negative low number upper bound fail",
       "outcomes": [
@@ -4791,7 +4791,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_negative_one_lower_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_negative_one_lower_bound.ids",
+      "ids": "tolerance/floating_point_negative_one.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_negative_one_lower_bound",
       "description": "Comparison tolerance for floating point negative one lower bound fail",
       "outcomes": [
@@ -4802,7 +4802,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_negative_one_upper_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_negative_one_lower_bound.ids",
+      "ids": "tolerance/floating_point_negative_one.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_negative_one_upper_bound",
       "description": "Comparison tolerance for floating point negative one upper bound fail",
       "outcomes": [
@@ -4813,7 +4813,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_one_lower_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_one_lower_bound.ids",
+      "ids": "tolerance/floating_point_one.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_one_lower_bound",
       "description": "Comparison tolerance for floating point one lower bound fail",
       "outcomes": [
@@ -4824,7 +4824,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_one_upper_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_one_lower_bound.ids",
+      "ids": "tolerance/floating_point_one.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_one_upper_bound",
       "description": "Comparison tolerance for floating point one upper bound fail",
       "outcomes": [
@@ -4835,7 +4835,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_positive_high_number_lower_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_positive_high_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_positive_high_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_positive_high_number_lower_bound",
       "description": "Comparison tolerance for floating point positive high number lower bound fail",
       "outcomes": [
@@ -4846,7 +4846,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_positive_high_number_upper_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_positive_high_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_positive_high_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_positive_high_number_upper_bound",
       "description": "Comparison tolerance for floating point positive high number upper bound fail",
       "outcomes": [
@@ -4857,7 +4857,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_positive_low_number_lower_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_positive_low_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_positive_low_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_positive_low_number_lower_bound",
       "description": "Comparison tolerance for floating point positive low number lower bound fail",
       "outcomes": [
@@ -4868,7 +4868,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_positive_low_number_upper_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_positive_low_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_positive_low_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_positive_low_number_upper_bound",
       "description": "Comparison tolerance for floating point positive low number upper bound fail",
       "outcomes": [
@@ -4879,7 +4879,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_range_greater_than_zero_exclusive",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_range_greater_than_zero_exclusive.ids",
+      "ids": "tolerance/floating_point_range_greater_than_zero_exclusive.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_range_greater_than_zero_exclusive",
       "description": "Comparison tolerance for floating point range greater than zero exclusive fail",
       "outcomes": [
@@ -4890,7 +4890,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_range_greater_than_zero_inclusive",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_range_greater_than_zero_inclusive.ids",
+      "ids": "tolerance/floating_point_range_greater_than_zero_inclusive.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_range_greater_than_zero_inclusive",
       "description": "Comparison tolerance for floating point range greater than zero inclusive fail",
       "outcomes": [
@@ -4901,7 +4901,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_range_lower_than_zero_exclusive",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_range_lower_than_zero_exclusive.ids",
+      "ids": "tolerance/floating_point_range_lower_than_zero_exclusive.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_range_greater_than_zero_exclusive",
       "description": "Comparison tolerance for floating point range lower than zero exclusive fail",
       "outcomes": [
@@ -4912,7 +4912,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_range_lower_than_zero_inclusive",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_range_lower_than_zero_inclusive.ids",
+      "ids": "tolerance/floating_point_range_lower_than_zero_inclusive.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_range_lower_than_zero_inclusive",
       "description": "Comparison tolerance for floating point range lower than zero inclusive fail",
       "outcomes": [
@@ -4923,7 +4923,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_zero_lower_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_zero_lower_bound.ids",
+      "ids": "tolerance/floating_point_zero.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_zero_lower_bound",
       "description": "Comparison tolerance for floating point zero lower bound fail",
       "outcomes": [
@@ -4934,7 +4934,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_zero_upper_bound",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_zero_lower_bound.ids",
+      "ids": "tolerance/floating_point_zero.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_zero_upper_bound",
       "description": "Comparison tolerance for floating point zero upper bound fail",
       "outcomes": [
@@ -4945,7 +4945,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_negative_high_number_lower_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_negative_high_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_negative_high_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_negative_high_number_lower_bound_2",
       "description": "Comparison tolerance for floating point negative high number lower bound pass",
       "outcomes": [
@@ -4956,7 +4956,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_negative_high_number_upper_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_negative_high_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_negative_high_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_negative_high_number_upper_bound_2",
       "description": "Comparison tolerance for floating point negative high number upper bound pass",
       "outcomes": [
@@ -4967,7 +4967,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_negative_low_number_lower_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_negative_low_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_negative_low_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_negative_low_number_lower_bound_2",
       "description": "Comparison tolerance for floating point negative low number lower bound pass",
       "outcomes": [
@@ -4978,7 +4978,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_negative_low_number_upper_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_negative_low_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_negative_low_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_negative_low_number_upper_bound_2",
       "description": "Comparison tolerance for floating point negative low number upper bound pass",
       "outcomes": [
@@ -4989,7 +4989,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_negative_one_lower_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_negative_one_lower_bound.ids",
+      "ids": "tolerance/floating_point_negative_one.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_negative_one_lower_bound_2",
       "description": "Comparison tolerance for floating point negative one lower bound pass",
       "outcomes": [
@@ -5000,7 +5000,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_negative_one_upper_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_negative_one_lower_bound.ids",
+      "ids": "tolerance/floating_point_negative_one.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_negative_one_upper_bound_2",
       "description": "Comparison tolerance for floating point negative one upper bound pass",
       "outcomes": [
@@ -5011,7 +5011,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_one_lower_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_one_lower_bound.ids",
+      "ids": "tolerance/floating_point_one.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_one_lower_bound_2",
       "description": "Comparison tolerance for floating point one lower bound pass",
       "outcomes": [
@@ -5022,7 +5022,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_one_upper_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_one_lower_bound.ids",
+      "ids": "tolerance/floating_point_one.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_one_upper_bound_2",
       "description": "Comparison tolerance for floating point one upper bound pass",
       "outcomes": [
@@ -5033,7 +5033,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_positive_high_number_lower_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_positive_high_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_positive_high_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_positive_high_number_lower_bound_2",
       "description": "Comparison tolerance for floating point positive high number lower bound pass",
       "outcomes": [
@@ -5044,7 +5044,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_positive_high_number_upper_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_positive_high_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_positive_high_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_positive_high_number_upper_bound_2",
       "description": "Comparison tolerance for floating point positive high number upper bound pass",
       "outcomes": [
@@ -5055,7 +5055,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_positive_low_number_lower_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_positive_low_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_positive_low_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_positive_low_number_lower_bound_2",
       "description": "Comparison tolerance for floating point positive low number lower bound pass",
       "outcomes": [
@@ -5066,7 +5066,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_positive_low_number_upper_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_positive_low_number_lower_bound.ids",
+      "ids": "tolerance/floating_point_positive_low_number.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_positive_low_number_upper_bound_2",
       "description": "Comparison tolerance for floating point positive low number upper bound pass",
       "outcomes": [
@@ -5077,7 +5077,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_range_greater_than_zero_exclusive_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_range_greater_than_zero_exclusive.ids",
+      "ids": "tolerance/floating_point_range_greater_than_zero_exclusive.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_range_greater_than_zero_exclusive_2",
       "description": "Comparison tolerance for floating point range greater than zero exclusive pass",
       "outcomes": [
@@ -5088,7 +5088,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_range_greater_than_zero_inclusive_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_range_greater_than_zero_inclusive.ids",
+      "ids": "tolerance/floating_point_range_greater_than_zero_inclusive.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_range_greater_than_zero_exclusive",
       "description": "Comparison tolerance for floating point range greater than zero inclusive pass",
       "outcomes": [
@@ -5099,7 +5099,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_range_lower_than_zero_exclusive_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_range_lower_than_zero_exclusive.ids",
+      "ids": "tolerance/floating_point_range_lower_than_zero_exclusive.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_range_greater_than_zero_inclusive",
       "description": "Comparison tolerance for floating point range lower than zero exclusive pass",
       "outcomes": [
@@ -5110,7 +5110,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_range_lower_than_zero_inclusive_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_range_lower_than_zero_inclusive.ids",
+      "ids": "tolerance/floating_point_range_lower_than_zero_inclusive.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_range_greater_than_zero_exclusive",
       "description": "Comparison tolerance for floating point range lower than zero inclusive pass",
       "outcomes": [
@@ -5121,7 +5121,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_zero_lower_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_zero_lower_bound.ids",
+      "ids": "tolerance/floating_point_zero.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_zero_lower_bound_2",
       "description": "Comparison tolerance for floating point zero lower bound pass",
       "outcomes": [
@@ -5132,7 +5132,7 @@
     },
     {
       "id": "tolerance/comparison_tolerance_for_floating_point_zero_upper_bound_2",
-      "ids": "tolerance/fail-comparison_tolerance_for_floating_point_zero_lower_bound.ids",
+      "ids": "tolerance/floating_point_zero.ids",
       "ifc": "tolerance/comparison_tolerance_for_floating_point_zero_upper_bound_2",
       "description": "Comparison tolerance for floating point zero upper bound pass",
       "outcomes": [
