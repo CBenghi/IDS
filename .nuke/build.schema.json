@@ -31,7 +31,8 @@
         "CompileSchemaProject",
         "CreateTestCases",
         "CreateTestCasesRenameSingleIfc",
-        "TestAccurateInvalid"
+        "TestAccurateInvalid",
+        "ValidateTestSuite"
       ]
     },
     "Verbosity": {
