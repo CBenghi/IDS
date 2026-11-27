@@ -19,7 +19,6 @@ namespace IfcGenerator.Fixtures
         {
             yield return new WallNameFoobarFixture();
             yield return new WallLabelFooBarFixture();
-            yield return new WallNameWaldoFixture();
         }
 
         private sealed class WallNameFoobarFixture : IIfcFixture
@@ -33,6 +32,7 @@ namespace IfcGenerator.Fixtures
                 {
                     var storey = model.CreateMinimalSpatialStructure();
                     factory.Wall(w => w.Name = "Foobar")
+                        .WithDefaultPredefinedType(ctx)
                         .ContainedIn(storey, factory);
                 });
             }
@@ -49,24 +49,9 @@ namespace IfcGenerator.Fixtures
                 {
                     var storey = model.CreateMinimalSpatialStructure();
                     factory.Wall(w => w.Name = "Test Wall")
+                        .WithDefaultPredefinedType(ctx)
                         .ContainedIn(storey, factory)
                         .WithVariantPropertySingle(ctx, "Foo_Bar", "Foo", new IfcLabel("Bar"));
-                });
-            }
-        }
-
-        private sealed class WallNameWaldoFixture : IIfcFixture
-        {
-            public string ModelId => "ids/wall_name_waldo";
-            public IReadOnlyList<string> TargetSchemas => AllSchemas;
-
-            public void Build(FixtureBuildContext ctx)
-            {
-                ctx.Builder.CreateEntities((factory, model) =>
-                {
-                    var storey = model.CreateMinimalSpatialStructure();
-                    factory.Wall(w => w.Name = "Waldo")
-                        .ContainedIn(storey, factory);
                 });
             }
         }

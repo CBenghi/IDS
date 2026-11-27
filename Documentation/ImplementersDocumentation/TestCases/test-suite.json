@@ -404,24 +404,30 @@
       ]
     },
     "ids/slab_name_waldo": {
-      "source": "static",
+      "source": "generated",
       "path": "ids/slab_name_waldo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "ids/two_walls_both_waldo": {
-      "source": "static",
+      "source": "generated",
       "path": "ids/two_walls_both_waldo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "ids/two_walls_one_waldo": {
-      "source": "static",
+      "source": "generated",
       "path": "ids/two_walls_one_waldo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "ids/wall_name_waldo": {
@@ -434,10 +440,12 @@
       ]
     },
     "ids/wall_name_waldo_desc_foobar": {
-      "source": "static",
+      "source": "generated",
       "path": "ids/wall_name_waldo_desc_foobar.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_constituent_cat_foo": {
@@ -1129,94 +1137,120 @@
       ]
     },
     "restriction/refraction_index_0": {
-      "source": "static",
+      "source": "generated",
       "path": "restriction/refraction_index_0.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "restriction/refraction_index_10": {
-      "source": "static",
+      "source": "generated",
       "path": "restriction/refraction_index_10.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "restriction/refraction_index_100": {
-      "source": "static",
+      "source": "generated",
       "path": "restriction/refraction_index_100.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "restriction/refraction_index_5": {
-      "source": "static",
+      "source": "generated",
       "path": "restriction/refraction_index_5.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "restriction/wall_name_a": {
-      "source": "static",
+      "source": "generated",
       "path": "restriction/wall_name_a.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "restriction/wall_name_a5": {
-      "source": "static",
+      "source": "generated",
       "path": "restriction/wall_name_a5.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "restriction/wall_name_ab": {
-      "source": "static",
+      "source": "generated",
       "path": "restriction/wall_name_ab.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "restriction/wall_name_abc": {
-      "source": "static",
+      "source": "generated",
       "path": "restriction/wall_name_abc.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "restriction/wall_name_abcd": {
-      "source": "static",
+      "source": "generated",
       "path": "restriction/wall_name_abcd.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "restriction/wall_name_baz": {
-      "source": "static",
+      "source": "generated",
       "path": "restriction/wall_name_baz.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "restriction/wall_name_uppercase_bar": {
-      "source": "static",
+      "source": "generated",
       "path": "restriction/wall_name_uppercase_bar.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "restriction/wall_name_wt01": {
-      "source": "static",
+      "source": "generated",
       "path": "restriction/wall_name_wt01.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "restriction/wall_name_xy99": {
-      "source": "static",
+      "source": "generated",
       "path": "restriction/wall_name_xy99.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "shared/refraction_index_42": {

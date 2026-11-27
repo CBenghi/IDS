@@ -76,6 +76,7 @@ namespace IfcGenerator.Fixtures
                 {
                     var storey = model.CreateMinimalSpatialStructure();
                     factory.Wall(w => w.Name = "Test Wall")
+                        .WithDefaultPredefinedType(ctx)
                         .ContainedIn(storey, factory)
                         .WithVariantRealProperty(ctx, "Foo_Bar", "Foo", _exactLiteral);
                 });
