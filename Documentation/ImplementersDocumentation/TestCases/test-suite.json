@@ -455,171 +455,205 @@
       ]
     },
     "material/wall_constituent_cat_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_constituent_cat_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_constituent_name_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_constituent_name_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_constituent_set_empty": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_constituent_set_empty.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_constituent_set_mat_cat_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_constituent_set_mat_cat_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_constituent_set_mat_name_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_constituent_set_mat_name_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_inherits_type_material_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_inherits_type_material_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_layer_cat_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_layer_cat_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_layer_name_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_layer_name_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_layer_set_bar_layer_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_layer_set_bar_layer_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_layer_set_mat_cat_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_layer_set_mat_cat_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_layer_set_mat_name_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_layer_set_mat_name_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_material_bar_cat_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_material_bar_cat_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_material_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_material_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_material_list_cat_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_material_list_cat_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_material_list_concrete": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_material_list_concrete.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_material_list_name_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_material_list_name_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_material_no_match": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_material_no_match.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_material_unnamed": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_material_unnamed.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_material_unnamed_2": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_material_unnamed_2.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_overrides_type_material_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_overrides_type_material_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_profile_cat_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_profile_cat_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_profile_name_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_profile_name_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_profile_set_mat_cat_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_profile_set_mat_cat_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "material/wall_profile_set_mat_name_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "material/wall_profile_set_mat_name_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/accessory_nested_in_furniture": {

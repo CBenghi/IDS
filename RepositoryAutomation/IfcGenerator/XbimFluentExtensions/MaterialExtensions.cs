@@ -38,7 +38,7 @@ namespace IfcGenerator.XbimFluentExtensions
             var material = factory.Material(m =>
             {
                 m.Name = name;
-                if (category is not null)
+                if (category is not null && m.Model.SchemaVersion != XbimSchemaVersion.Ifc2X3)
                     m.Category = category;
             });
             return target.WithMaterial(material, factory);
@@ -60,7 +60,7 @@ namespace IfcGenerator.XbimFluentExtensions
                     ml.Materials.Add(factory.Material(m =>
                     {
                         m.Name = name;
-                        if (category is not null)
+                        if (category is not null && m.Model.SchemaVersion != XbimSchemaVersion.Ifc2X3)
                             m.Category = category;
                     }));
                 }
@@ -78,7 +78,37 @@ namespace IfcGenerator.XbimFluentExtensions
             params (string MaterialName, string? MaterialCategory, double Thickness, string? LayerName, string? LayerCategory)[] layers)
             where T : IIfcDefinitionSelect
         {
-            var layerSet = factory.MaterialLayerSet(ls =>
+            var layerSet = CreateMaterialLayerSet(layerSetName, factory, layers);
+            return target.WithMaterial(layerSet, factory);
+        }
+
+        /// <summary>
+        /// Creates an IfcMaterialLayerSet wrapped in an IfcMaterialLayerSetUsage and associates it with an occurrence.
+        /// </summary>
+        public static T WithMaterialLayerSetUsage<T>(
+            this T target,
+            string? layerSetName,
+            EntityCreator factory,
+            params (string MaterialName, string? MaterialCategory, double Thickness, string? LayerName, string? LayerCategory)[] layers)
+            where T : IIfcDefinitionSelect
+        {
+            var layerSet = CreateMaterialLayerSet(layerSetName, factory, layers);
+            var usage = factory.MaterialLayerSetUsage(u =>
+            {
+                u.ForLayerSet = layerSet;
+                u.LayerSetDirection = IfcLayerSetDirectionEnum.AXIS2;
+                u.DirectionSense = IfcDirectionSenseEnum.POSITIVE;
+                u.OffsetFromReferenceLine = 0.0;
+            });
+            return target.WithMaterial(usage, factory);
+        }
+
+        private static IIfcMaterialLayerSet CreateMaterialLayerSet(
+            string? layerSetName,
+            EntityCreator factory,
+            (string MaterialName, string? MaterialCategory, double Thickness, string? LayerName, string? LayerCategory)[] layers)
+        {
+            return factory.MaterialLayerSet(ls =>
             {
                 if (layerSetName is not null)
                     ls.LayerSetName = layerSetName;
@@ -88,21 +118,23 @@ namespace IfcGenerator.XbimFluentExtensions
                     var mat = factory.Material(m =>
                     {
                         m.Name = matName;
-                        if (matCat is not null)
+                        if (matCat is not null && m.Model.SchemaVersion != XbimSchemaVersion.Ifc2X3)
                             m.Category = matCat;
                     });
                     ls.MaterialLayers.Add(factory.MaterialLayer(l =>
                     {
                         l.Material = mat;
                         l.LayerThickness = thickness;
-                        if (layerName is not null)
-                            l.Name = layerName;
-                        if (layerCat is not null)
-                            l.Category = layerCat;
+                        if (l.Model.SchemaVersion != XbimSchemaVersion.Ifc2X3)
+                        {
+                            if (layerName is not null)
+                                l.Name = layerName;
+                            if (layerCat is not null)
+                                l.Category = layerCat;
+                        }
                     }));
                 }
             });
-            return target.WithMaterial(layerSet, factory);
         }
 
         /// <summary>
@@ -171,7 +203,45 @@ namespace IfcGenerator.XbimFluentExtensions
             params (string ProfileName, string? ProfileCategory, string MaterialName, string? MaterialCategory, double CircleRadius)[] profiles)
             where T : IIfcDefinitionSelect
         {
-            IIfcMaterialSelect set = model.SchemaVersion switch
+            var set = CreateMaterialProfileSet(setName, model, profiles);
+            return target.WithMaterial(set, factory);
+        }
+
+        /// <summary>
+        /// Creates an IfcMaterialProfileSet wrapped in an IfcMaterialProfileSetUsage (IFC4 / IFC4X3)
+        /// and associates it with an occurrence.
+        /// </summary>
+        public static T WithMaterialProfileSetUsage<T>(
+            this T target,
+            string? setName,
+            IModel model,
+            EntityCreator factory,
+            params (string ProfileName, string? ProfileCategory, string MaterialName, string? MaterialCategory, double CircleRadius)[] profiles)
+            where T : IIfcDefinitionSelect
+        {
+            var set = CreateMaterialProfileSet(setName, model, profiles);
+            IIfcMaterialSelect usage = model.SchemaVersion switch
+            {
+                XbimSchemaVersion.Ifc4 => model.Instances.New<Xbim.Ifc4.MaterialResource.IfcMaterialProfileSetUsage>(u =>
+                {
+                    u.ForProfileSet = (Xbim.Ifc4.MaterialResource.IfcMaterialProfileSet)set;
+                }),
+                XbimSchemaVersion.Ifc4x3 => model.Instances.New<Xbim.Ifc4x3.MaterialResource.IfcMaterialProfileSetUsage>(u =>
+                {
+                    u.ForProfileSet = (Xbim.Ifc4x3.MaterialResource.IfcMaterialProfileSet)set;
+                }),
+                _ => throw new NotSupportedException($"IfcMaterialProfileSetUsage is not supported in {model.SchemaVersion}.")
+            };
+
+            return target.WithMaterial(usage, factory);
+        }
+
+        private static IIfcMaterialSelect CreateMaterialProfileSet(
+            string? setName,
+            IModel model,
+            (string ProfileName, string? ProfileCategory, string MaterialName, string? MaterialCategory, double CircleRadius)[] profiles)
+        {
+            return model.SchemaVersion switch
             {
                 XbimSchemaVersion.Ifc4 => model.Instances.New<Xbim.Ifc4.MaterialResource.IfcMaterialProfileSet>(ps =>
                 {
@@ -223,8 +293,6 @@ namespace IfcGenerator.XbimFluentExtensions
                 }),
                 _ => throw new NotSupportedException($"IfcMaterialProfileSet is not supported in {model.SchemaVersion}.")
             };
-
-            return target.WithMaterial(set, factory);
         }
     }
 }

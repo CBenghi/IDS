@@ -34,6 +34,7 @@ namespace IfcGenerator
             ProofOfPrincipleFixtures.GetAll()
                 .Concat(ClassificationFixtures.GetAll())
                 .Concat(IdsFixtures.GetAll())
+                .Concat(MaterialFixtures.GetAll())
                 .Concat(RestrictionFixtures.GetAll())
                 .Concat(SharedFixtures.GetAll())
                 .Concat(ToleranceFixtures.GetAll());
