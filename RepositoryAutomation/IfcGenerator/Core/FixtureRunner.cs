@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using Xbim.Common.Enumerations;
 using Xbim.Common.Step21;
 using Xbim.Ifc;
@@ -86,9 +87,12 @@ namespace IfcGenerator.Core
                             fileBuilder.Model.Header.FileName.Name = Path.GetFileName(outputPath);
                             fileBuilder.Model.Header.FileName.TimeStamp = StableTimestamp.ToString("yyyy-MM-ddTHH:mm:ss");
 
-                            using (var fs = File.Create(outputPath))
+                            using (var ms = new MemoryStream())
                             {
-                                fileBuilder.Model.SaveAsIfc(fs);
+                                fileBuilder.Model.SaveAsIfc(ms);
+                                var content = Encoding.UTF8.GetString(ms.ToArray());
+                                content = ctx.ApplyStep21Transforms(content);
+                                File.WriteAllText(outputPath, content, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
                             }
 
                             Console.WriteLine($"Generated: {fixture.ModelId}{variationSegment}.{schemaName}.ifc");

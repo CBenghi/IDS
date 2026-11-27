@@ -15,6 +15,7 @@ namespace IfcGenerator.Core
         private readonly bool _expandVariations;
         private readonly List<int> _discoveredOptionCounts = new();
         private readonly List<string> _chosenLabels = new();
+        private readonly List<Func<string, string>> _postWriteTransforms = new();
         private int _cursor;
 
         public FixtureBuildContext(
@@ -60,6 +61,26 @@ namespace IfcGenerator.Core
 
             _chosenLabels.Add(options[selectedIdx].Label);
             return options[selectedIdx].Value;
+        }
+
+        /// <summary>
+        /// Registers a post-serialization STEP21 text transform applied only to the current variation pass.
+        /// </summary>
+        public void AddStep21Transform(Func<string, string> transform)
+        {
+            if (transform is null) throw new ArgumentNullException(nameof(transform));
+            _postWriteTransforms.Add(transform);
+        }
+
+        /// <summary>
+        /// Applies all registered post-serialization STEP21 transforms in registration order.
+        /// </summary>
+        public string ApplyStep21Transforms(string step21Content)
+        {
+            var result = step21Content;
+            foreach (var transform in _postWriteTransforms)
+                result = transform(result);
+            return result;
         }
 
         /// <summary>

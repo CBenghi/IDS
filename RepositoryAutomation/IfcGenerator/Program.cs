@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using IfcGenerator.Core;
 using IfcGenerator.Fixtures;
 using Xbim.Common.Configuration;
@@ -21,10 +23,16 @@ namespace IfcGenerator
 
             var expandVariations = Array.Exists(args, a => a.Equals("--expand-variations", StringComparison.OrdinalIgnoreCase));
             Console.WriteLine($"IFC fixture generation started in: {testCasesFolder.FullName} (expandVariations={expandVariations})");
-            var count = FixtureRunner.GenerateAll(testCasesFolder, ProofOfPrincipleFixtures.GetAll(), expandVariations);
+
+            var fixtures = GetAllFixtures();
+            var count = FixtureRunner.GenerateAll(testCasesFolder, fixtures, expandVariations);
             Console.WriteLine($"Generated {count} IFC file(s).");
             return 0;
         }
+
+        private static IEnumerable<IIfcFixture> GetAllFixtures() =>
+            ProofOfPrincipleFixtures.GetAll()
+                .Concat(ToleranceFixtures.GetAll());
 
         private static DirectoryInfo? FindTestCasesFolder()
         {

@@ -1248,227 +1248,291 @@
       ]
     },
     "tolerance/real_neg_1e_7": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_neg_1e_7.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_neg_high_at_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_neg_high_at_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_neg_high_at_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_neg_high_at_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_neg_high_outside_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_neg_high_outside_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_neg_high_outside_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_neg_high_outside_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_neg_low_at_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_neg_low_at_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_neg_low_at_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_neg_low_at_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_neg_low_outside_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_neg_low_outside_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_neg_low_outside_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_neg_low_outside_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_neg_one_at_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_neg_one_at_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_neg_one_at_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_neg_one_at_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_neg_one_outside_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_neg_one_outside_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_neg_one_outside_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_neg_one_outside_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_one_at_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_one_at_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_one_at_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_one_at_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_one_outside_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_one_outside_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_one_outside_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_one_outside_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_pos_1e_7": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_pos_1e_7.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_pos_1e_8": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_pos_1e_8.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_pos_high_at_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_pos_high_at_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_pos_high_at_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_pos_high_at_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_pos_high_outside_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_pos_high_outside_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_pos_high_outside_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_pos_high_outside_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_pos_low_at_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_pos_low_at_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_pos_low_at_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_pos_low_at_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_pos_low_outside_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_pos_low_outside_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_pos_low_outside_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_pos_low_outside_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_zero_at_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_zero_at_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_zero_at_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_zero_at_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_zero_exact": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_zero_exact.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_zero_outside_lower": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_zero_outside_lower.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_zero_outside_upper": {
-      "source": "static",
+      "source": "generated",
       "path": "tolerance/real_zero_outside_upper.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     }
   },
