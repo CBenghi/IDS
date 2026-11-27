@@ -107,7 +107,7 @@ namespace IfcGenerator.Fixtures
             });
 
             yield return SpatialFixture("attribute/stairflight_42_risers", Ifc4PlusSchemas, (ctx, f, m, s) =>
-                f.StairFlight(sf => sf.NumberOfRisers = 42).ContainedIn(s, f));
+                f.StairFlight(sf => sf.NumberOfRisers = 42).WithDefaultPredefinedType(ctx).ContainedIn(s, f));
 
             yield return ProjectFixture("attribute/surface_style_diffuse_colour_ratio", AllSchemas, (ctx, f, m) =>
             {
@@ -139,13 +139,13 @@ namespace IfcGenerator.Fixtures
                     t.IsMilestone = false;
                     if (m.SchemaVersion == XbimSchemaVersion.Ifc2X3)
                         ((Xbim.Ifc2x3.ProcessExtension.IfcTask)t).TaskId = "T1";
-                }));
+                }).WithDefaultPredefinedType(ctx));
 
             yield return ProjectFixture("attribute/task_with_tasktime_milestone_false", Ifc4PlusSchemas, (ctx, f, m) =>
-                CreateTaskWithTaskTime(m, isMilestone: false));
+                CreateTaskWithTaskTime(ctx, m, isMilestone: false));
 
             yield return ProjectFixture("attribute/task_with_tasktime_milestone_true", Ifc4PlusSchemas, (ctx, f, m) =>
-                CreateTaskWithTaskTime(m, isMilestone: true));
+                CreateTaskWithTaskTime(ctx, m, isMilestone: true));
 
             yield return ProjectFixture("attribute/tasktime_duration_p0d", Ifc4PlusSchemas, (ctx, f, m) =>
                 CreateTaskTime(m, name: null, scheduleDuration: "P0D", isCritical: null));
@@ -216,12 +216,13 @@ namespace IfcGenerator.Fixtures
             }
         }
 
-        private static void CreateTaskWithTaskTime(IModel model, bool isMilestone)
+        private static void CreateTaskWithTaskTime(FixtureBuildContext ctx, IModel model, bool isMilestone)
         {
+            IIfcTask task;
             if (model.SchemaVersion == XbimSchemaVersion.Ifc4)
             {
                 var tt = model.Instances.New<Xbim.Ifc4.DateTimeResource.IfcTaskTime>();
-                model.Instances.New<Xbim.Ifc4.ProcessExtension.IfcTask>(t =>
+                task = model.Instances.New<Xbim.Ifc4.ProcessExtension.IfcTask>(t =>
                 {
                     t.IsMilestone = isMilestone;
                     t.TaskTime = tt;
@@ -230,12 +231,13 @@ namespace IfcGenerator.Fixtures
             else
             {
                 var tt = model.Instances.New<Xbim.Ifc4x3.DateTimeResource.IfcTaskTime>();
-                model.Instances.New<Xbim.Ifc4x3.ProcessExtension.IfcTask>(t =>
+                task = model.Instances.New<Xbim.Ifc4x3.ProcessExtension.IfcTask>(t =>
                 {
                     t.IsMilestone = isMilestone;
                     t.TaskTime = tt;
                 });
             }
+            task.WithDefaultPredefinedType(ctx);
         }
 
         private static void CreateTaskTime(IModel model, string? name, string? scheduleDuration, bool? isCritical)

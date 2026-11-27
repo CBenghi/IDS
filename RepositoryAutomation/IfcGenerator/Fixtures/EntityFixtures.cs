@@ -27,13 +27,13 @@ namespace IfcGenerator.Fixtures
         public static IEnumerable<IIfcFixture> GetAll()
         {
             // IFC2X3 occurrence-type mapping table tests
-            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_air_01", "AIR-01", IfcAirTerminalTypeEnum.NOTDEFINED);
-            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_diffuser", null, IfcAirTerminalTypeEnum.DIFFUSER);
-            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_diffuser_2", null, IfcAirTerminalTypeEnum.DIFFUSER);
-            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_grille", null, IfcAirTerminalTypeEnum.GRILLE);
-            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_unset", null, IfcAirTerminalTypeEnum.NOTDEFINED);
-            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_userdefined", null, IfcAirTerminalTypeEnum.USERDEFINED, elementType: "CUSTOM-VENT");
-            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_term_01", "TERM-01", IfcAirTerminalTypeEnum.NOTDEFINED);
+            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_air_01", "AIR-01", Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum.NOTDEFINED);
+            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_diffuser", null, Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum.DIFFUSER);
+            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_diffuser_2", null, Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum.DIFFUSER);
+            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_grille", null, Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum.GRILLE);
+            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_unset", null, Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum.NOTDEFINED);
+            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_userdefined", null, Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum.USERDEFINED, elementType: "CUSTOM-VENT");
+            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_term_01", "TERM-01", Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum.NOTDEFINED);
             yield return SimpleFixture("entity/ifc2x3_wall_minimal", Ifc2x3Only, (ctx, f, m, s) =>
                 f.Wall().WithDefaultPredefinedType(ctx).ContainedIn(s, f));
 
@@ -47,7 +47,7 @@ namespace IfcGenerator.Fixtures
                 IIfcWallStandardCase wsc = m.SchemaVersion == XbimSchemaVersion.Ifc2X3
                     ? m.Instances.New<Xbim.Ifc2x3.SharedBldgElements.IfcWallStandardCase>()
                     : m.Instances.New<Xbim.Ifc4.SharedBldgElements.IfcWallStandardCase>();
-                wsc.ContainedIn(s, f);
+                wsc.WithDefaultPredefinedType(ctx).ContainedIn(s, f);
             });
 
             // Type entities
@@ -157,13 +157,13 @@ namespace IfcGenerator.Fixtures
         private sealed class Ifc2x3AirTerminalFixture : IIfcFixture
         {
             private readonly string? _name;
-            private readonly IfcAirTerminalTypeEnum _predefinedType;
+            private readonly Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum _predefinedType;
             private readonly string? _elementType;
 
             public Ifc2x3AirTerminalFixture(
                 string modelId,
                 string? name,
-                IfcAirTerminalTypeEnum predefinedType,
+                Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum predefinedType,
                 string? elementType = null)
             {
                 ModelId = modelId;
@@ -182,7 +182,7 @@ namespace IfcGenerator.Fixtures
                     var storey = model.CreateMinimalSpatialStructure();
                     var type = model.Model.Instances.New<Xbim.Ifc2x3.HVACDomain.IfcAirTerminalType>(t =>
                     {
-                        t.PredefinedType = (Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum)(int)_predefinedType;
+                        t.PredefinedType = _predefinedType;
                         if (_elementType is not null)
                             t.ElementType = _elementType;
                     });

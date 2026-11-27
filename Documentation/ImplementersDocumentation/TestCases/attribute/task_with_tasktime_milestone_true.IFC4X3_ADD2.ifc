@@ -18,6 +18,6 @@ DATA;
 #11=IFCSIUNIT(*,.TIMEUNIT.,$,.SECOND.);
 #12=IFCPROJECT('0H4H4H8Y8pCm000000000C',#6,'IDS Test Project',$,$,$,$,$,#7);
 #13=IFCTASKTIME($,$,$,$,$,$,$,$,$,$,$,$,$,$,$,$,$,$,$,$);
-#14=IFCTASK('0H4H4H8Y8pCm000000000E',#6,$,$,$,$,$,$,$,.T.,$,#13,.NOTDEFINED.);
+#14=IFCTASK('0H4H4H8Y8pCm000000000E',#6,$,$,$,$,$,$,$,.T.,$,#13,$);
 ENDSEC;
 END-ISO-10303-21;

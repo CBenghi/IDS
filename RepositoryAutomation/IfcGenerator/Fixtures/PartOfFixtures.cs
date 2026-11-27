@@ -27,21 +27,21 @@ namespace IfcGenerator.Fixtures
             // Nesting (IfcFurniture is IFC4+ only)
             yield return Fixture("partof/accessory_nested_in_furniture", Ifc4PlusSchemas, (ctx, f, m, p) =>
             {
-                var furniture = CreateFurniture(m);
-                var accessory = f.DiscreteAccessory();
+                var furniture = CreateFurniture(ctx, m);
+                var accessory = f.DiscreteAccessory().WithDefaultPredefinedType(ctx);
                 accessory.NestedIn(furniture, f);
             });
             yield return Fixture("partof/accessory_nested_in_furniture_waterbottle", Ifc4PlusSchemas, (ctx, f, m, p) =>
             {
-                var furniture = CreateFurniture(m, objectType: "WATERBOTTLE", userDefined: true);
-                var accessory = f.DiscreteAccessory();
+                var furniture = CreateFurniture(ctx, m, objectType: "WATERBOTTLE", userDefined: true);
+                var accessory = f.DiscreteAccessory().WithDefaultPredefinedType(ctx);
                 accessory.NestedIn(furniture, f);
             });
             yield return Fixture("partof/fastener_in_accessory_in_furniture", Ifc4PlusSchemas, (ctx, f, m, p) =>
             {
-                var furniture = CreateFurniture(m);
-                var accessory = f.DiscreteAccessory();
-                var fastener = f.MechanicalFastener();
+                var furniture = CreateFurniture(ctx, m);
+                var accessory = f.DiscreteAccessory().WithDefaultPredefinedType(ctx);
+                var fastener = f.MechanicalFastener().WithDefaultPredefinedType(ctx);
                 accessory.NestedIn(furniture, f);
                 fastener.NestedIn(accessory, f);
             });
@@ -49,30 +49,30 @@ namespace IfcGenerator.Fixtures
             // Unrelated negative tests (must NOT have extra spatial/group/aggregate links)
             yield return Fixture("partof/assembly_and_group_unrelated", AllSchemas, (ctx, f, m, p) =>
             {
-                CreateElementAssembly(f, m);
+                CreateElementAssembly(ctx, f);
                 f.Group(g => { g.Name = "Unnamed"; g.Description = ""; });
             });
             yield return Fixture("partof/assembly_and_space_unrelated", AllSchemas, (ctx, f, m, p) =>
             {
-                CreateElementAssembly(f, m);
-                CreateSpace(f, m);
+                CreateElementAssembly(ctx, f);
+                CreateSpace(ctx, f, m);
             });
             yield return Fixture("partof/assembly_and_wall_unrelated", AllSchemas, (ctx, f, m, p) =>
             {
-                CreateElementAssembly(f, m);
+                CreateElementAssembly(ctx, f);
                 f.Wall().WithDefaultPredefinedType(ctx);
             });
 
             // Containment in Space
             yield return Fixture("partof/assembly_contained_in_space", AllSchemas, (ctx, f, m, p) =>
             {
-                var assembly = CreateElementAssembly(f, m);
-                var space = CreateSpace(f, m);
+                var assembly = CreateElementAssembly(ctx, f);
+                var space = CreateSpace(ctx, f, m);
                 assembly.ContainedIn(space, f);
             });
             yield return Fixture("partof/assembly_contained_in_space_burrow", Ifc4PlusSchemas, (ctx, f, m, p) =>
             {
-                var assembly = CreateElementAssembly(f, m);
+                var assembly = CreateElementAssembly(ctx, f);
                 var space = f.Space(s =>
                 {
                     s.ObjectType = "BURROW";
@@ -82,7 +82,7 @@ namespace IfcGenerator.Fixtures
             });
             yield return Fixture("partof/assembly_contained_in_space_burrow_12args", Ifc4PlusSchemas, (ctx, f, m, p) =>
             {
-                var assembly = CreateElementAssembly(f, m);
+                var assembly = CreateElementAssembly(ctx, f);
                 var space = f.Space(s =>
                 {
                     s.ObjectType = "BURROW";
@@ -94,19 +94,19 @@ namespace IfcGenerator.Fixtures
             // Grouping
             yield return Fixture("partof/assembly_grouped_in_group", AllSchemas, (ctx, f, m, p) =>
             {
-                var assembly = CreateElementAssembly(f, m);
+                var assembly = CreateElementAssembly(ctx, f);
                 var group = f.Group(g => { g.Name = "Unnamed"; g.Description = ""; });
                 assembly.AssignedToGroup(group, f);
             });
             yield return Fixture("partof/assembly_grouped_in_inventory", Ifc4PlusSchemas, (ctx, f, m, p) =>
             {
-                var assembly = CreateElementAssembly(f, m);
-                var inventory = f.Inventory();
+                var assembly = CreateElementAssembly(ctx, f);
+                var inventory = f.Inventory().WithDefaultPredefinedType(ctx);
                 assembly.AssignedToGroup(inventory, f);
             });
             yield return Fixture("partof/assembly_grouped_in_inventory_bunny", Ifc4PlusSchemas, (ctx, f, m, p) =>
             {
-                var assembly = CreateElementAssembly(f, m);
+                var assembly = CreateElementAssembly(ctx, f);
                 var inventory = f.Inventory(inv =>
                 {
                     inv.ObjectType = "BUNNY";
@@ -131,7 +131,7 @@ namespace IfcGenerator.Fixtures
             yield return Fixture("partof/beam_aggregated_in_space", AllSchemas, (ctx, f, m, p) =>
             {
                 p.Name = "TestProject";
-                var space = CreateSpace(f, m);
+                var space = CreateSpace(ctx, f, m);
                 var beam = f.Beam().WithDefaultPredefinedType(ctx);
                 space.AggregatedIn(p, f);
                 beam.AggregatedIn(space, f);
@@ -140,7 +140,7 @@ namespace IfcGenerator.Fixtures
             {
                 p.Name = "TestProject";
                 var building = CreateBuilding(f, m);
-                var space = CreateSpace(f, m);
+                var space = CreateSpace(ctx, f, m);
                 var beam = f.Beam().WithDefaultPredefinedType(ctx);
                 building.AggregatedIn(p, f);
                 space.AggregatedIn(building, f);
@@ -149,7 +149,7 @@ namespace IfcGenerator.Fixtures
             yield return Fixture("partof/beam_contained_in_space", AllSchemas, (ctx, f, m, p) =>
             {
                 p.Name = "TestProject";
-                var space = CreateSpace(f, m);
+                var space = CreateSpace(ctx, f, m);
                 var beam = f.Beam().WithDefaultPredefinedType(ctx);
                 space.AggregatedIn(p, f);
                 beam.ContainedIn(space, f);
@@ -158,7 +158,7 @@ namespace IfcGenerator.Fixtures
             {
                 p.Name = "TestProject";
                 var building = CreateBuilding(f, m);
-                var space = CreateSpace(f, m);
+                var space = CreateSpace(ctx, f, m);
                 var beam = f.Beam().WithDefaultPredefinedType(ctx);
                 building.AggregatedIn(p, f);
                 space.AggregatedIn(building, f);
@@ -166,7 +166,7 @@ namespace IfcGenerator.Fixtures
             });
             yield return Fixture("partof/beam_in_slab_in_assembly", AllSchemas, (ctx, f, m, p) =>
             {
-                var assembly = CreateElementAssembly(f, m);
+                var assembly = CreateElementAssembly(ctx, f);
                 var slab = f.Slab().WithDefaultPredefinedType(ctx);
                 var beam = f.Beam().WithDefaultPredefinedType(ctx);
                 slab.AggregatedIn(assembly, f);
@@ -174,23 +174,16 @@ namespace IfcGenerator.Fixtures
             });
             yield return Fixture("partof/wall_aggregated_in_assembly", AllSchemas, (ctx, f, m, p) =>
             {
-                var assembly = CreateElementAssembly(f, m);
+                var assembly = CreateElementAssembly(ctx, f);
                 var wall = f.Wall().WithDefaultPredefinedType(ctx);
                 wall.AggregatedIn(assembly, f);
             });
         }
 
-        private static IIfcElementAssembly CreateElementAssembly(EntityCreator factory, IModel model)
-        {
-            return factory.ElementAssembly(a =>
-            {
-                // PredefinedType is mandatory on IfcElementAssembly in IFC2X3
-                if (model.SchemaVersion == XbimSchemaVersion.Ifc2X3)
-                    a.PredefinedType = IfcElementAssemblyTypeEnum.NOTDEFINED;
-            });
-        }
+        private static IIfcElementAssembly CreateElementAssembly(FixtureBuildContext ctx, EntityCreator factory) =>
+            factory.ElementAssembly().WithDefaultPredefinedType(ctx);
 
-        private static IIfcSpace CreateSpace(EntityCreator factory, IModel model)
+        private static IIfcSpace CreateSpace(FixtureBuildContext ctx, EntityCreator factory, IModel model)
         {
             return factory.Space(s =>
             {
@@ -200,7 +193,7 @@ namespace IfcGenerator.Fixtures
                     ((Xbim.Ifc2x3.ProductExtension.IfcSpace)s).InteriorOrExteriorSpace =
                         Xbim.Ifc2x3.ProductExtension.IfcInternalOrExternalEnum.NOTDEFINED;
                 }
-            });
+            }).WithDefaultPredefinedType(ctx);
         }
 
         private static IIfcBuilding CreateBuilding(EntityCreator factory, IModel model)
@@ -212,19 +205,25 @@ namespace IfcGenerator.Fixtures
             });
         }
 
-        private static IIfcObjectDefinition CreateFurniture(IModel model, string? objectType = null, bool userDefined = false)
+        private static IIfcObjectDefinition CreateFurniture(FixtureBuildContext ctx, IModel model, string? objectType = null, bool userDefined = false)
         {
             return model.SchemaVersion switch
             {
                 XbimSchemaVersion.Ifc4 => model.Instances.New<Xbim.Ifc4.SharedFacilitiesElements.IfcFurniture>(fu =>
                 {
                     if (objectType is not null) fu.ObjectType = objectType;
-                    if (userDefined) fu.PredefinedType = IfcFurnitureTypeEnum.USERDEFINED;
+                    fu.PredefinedType = userDefined
+                        ? IfcFurnitureTypeEnum.USERDEFINED
+                        : ctx.Choose<IfcFurnitureTypeEnum?>(("unset", null), ("notdefined", IfcFurnitureTypeEnum.NOTDEFINED));
                 }),
                 XbimSchemaVersion.Ifc4x3 => model.Instances.New<Xbim.Ifc4x3.SharedFacilitiesElements.IfcFurniture>(fu =>
                 {
                     if (objectType is not null) fu.ObjectType = objectType;
-                    if (userDefined) fu.PredefinedType = Xbim.Ifc4x3.SharedFacilitiesElements.IfcFurnitureTypeEnum.USERDEFINED;
+                    fu.PredefinedType = userDefined
+                        ? Xbim.Ifc4x3.SharedFacilitiesElements.IfcFurnitureTypeEnum.USERDEFINED
+                        : ctx.Choose<Xbim.Ifc4x3.SharedFacilitiesElements.IfcFurnitureTypeEnum?>(
+                            ("unset", null),
+                            ("notdefined", Xbim.Ifc4x3.SharedFacilitiesElements.IfcFurnitureTypeEnum.NOTDEFINED));
                 }),
                 _ => throw new NotSupportedException($"IfcFurniture is not supported in {model.SchemaVersion}.")
             };
