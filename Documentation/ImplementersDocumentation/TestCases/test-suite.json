@@ -3,178 +3,217 @@
   "version": "2.0",
   "models": {
     "attribute/cartesian_point_origin": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/cartesian_point_origin.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/classification_date_2022_01_01": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/classification_date_2022_01_01.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/classification_date_with_tz": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/classification_date_with_tz.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/material_layer_set_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/material_layer_set_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/person_and_organization": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/person_and_organization.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/person_id_255_chars": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/person_id_255_chars.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/presentation_layer_empty_styles": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/presentation_layer_empty_styles.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/presentation_layer_unknown_on": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/presentation_layer_unknown_on.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/quantity_count_zero": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/quantity_count_zero.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/refraction_index_1234_5": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/refraction_index_1234_5.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/refraction_index_42_3": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/refraction_index_42_3.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/rel_connects_path_empty_priorities": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/rel_connects_path_empty_priorities.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/stairflight_42_risers": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/stairflight_42_risers.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/surface_style_diffuse_colour_ratio": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/surface_style_diffuse_colour_ratio.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/surface_style_diffuse_colour_rgb": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/surface_style_diffuse_colour_rgb.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/task_is_milestone_false": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/task_is_milestone_false.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/task_with_tasktime_milestone_false": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/task_with_tasktime_milestone_false.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/task_with_tasktime_milestone_true": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/task_with_tasktime_milestone_true.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/tasktime_duration_p0d": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/tasktime_duration_p0d.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/tasktime_duration_p2d": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/tasktime_duration_p2d.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/tasktime_duration_pt16h": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/tasktime_duration_pt16h.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/tasktime_is_critical_false": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/tasktime_is_critical_false.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/tasktime_is_critical_true": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/tasktime_is_critical_true.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/wall_description_bar": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/wall_description_bar.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/wall_name_empty": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/wall_name_empty.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/wall_name_foobar": {
@@ -187,24 +226,30 @@
       ]
     },
     "attribute/wall_name_lowercase_foobar": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/wall_name_lowercase_foobar.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/wall_name_non_ascii": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/wall_name_non_ascii.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/wall_with_walltype_description_foobar": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/wall_with_walltype_description_foobar.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "classification/multi_entity_classifications": {

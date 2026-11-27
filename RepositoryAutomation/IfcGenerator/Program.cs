@@ -32,6 +32,7 @@ namespace IfcGenerator
 
         private static IEnumerable<IIfcFixture> GetAllFixtures() =>
             ProofOfPrincipleFixtures.GetAll()
+                .Concat(AttributeFixtures.GetAll())
                 .Concat(ClassificationFixtures.GetAll())
                 .Concat(EntityFixtures.GetAll())
                 .Concat(IdsFixtures.GetAll())
