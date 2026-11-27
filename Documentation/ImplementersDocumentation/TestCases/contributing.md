@@ -1,25 +1,26 @@
 # Contributing test cases
 
-Test cases in this folder can be generated programmatically from a scripting language, designed to minimize the maintainers effort.
+Test cases in this folder are decoupled into three parts, linked together by [test-suite.json](test-suite.json) (validated against [test-suite.schema.json](test-suite.schema.json)):
 
-If possible, contributions to the test suite should come as Pull request.
+1. **IDS specifications** — generated programmatically from [scripts.md](scripts.md) into semantic, prefix-free `.ids` files (e.g. `attribute/required_name.ids`).
+2. **IFC test models** — generated programmatically across valid IFC schemas (`IFC2X3`, `IFC4`, `IFC4X3_ADD2`) by the fluent IFC generator in `RepositoryAutomation/IfcGenerator/` into semantic, prefix-free `.ifc` files (e.g. `shared/wall_minimal.IFC4.ifc`).
+3. **Expected outcomes** — declared in [test-suite.json](test-suite.json), pairing an IDS file with an IFC model and expected outcome (`pass`, `fail`, `not_applicable`, or `invalid_ids`), optionally scoped per IFC schema.
 
-Each test should be composed of two parts:
+If possible, contributions to the test suite should come as a Pull Request.
 
-1. An entry in the relevant [documentation file](scripts.md).
-1. A minimised IFC file that should be verified agains the resulting IDS.
+---
 
-## Documentation script
+## 1. Authoring IDS specifications (`scripts.md`)
 
-A documentation script snippet looks something like the following:
+A documentation script snippet looks like the following:
 
 ```` text
-### Test case title
+### Logical attribute LayerOn
 
 An optional (but welcome) description of the rationale of the test.
 
-``` ids attribute/<pass/fail/invalid>-<Test file name>.ids
-Test case title
+``` ids attribute/logical_attribute_layer_on.ids
+Logical attribute LayerOn
 IFC4
 Entity: ''IFCPRESENTATIONLAYERWITHSTYLE''
 Requirements:
@@ -27,71 +28,98 @@ Attribute: ''LayerOn''
 ```
 ````
 
-Each code block commencing with the ` ids ` sequence, followed by a local file name will be converted into an IDS.
+> **Naming convention**: `.ids` and `.ifc` filenames must use semantic, outcome-free names (no `pass-`, `fail-`, or `invalid-` prefixes). Expected outcomes live in [test-suite.json](test-suite.json), allowing a single IDS specification or IFC model to be reused across multiple pass/fail/not-applicable tests.
 
-The syntax of the script within the [triple backticks](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-and-highlighting-code-blocks#fenced-code-blocks) is as follows:
+Each code block commencing with ```` ``` ids ```` followed by a relative `.ids` path will be converted into an IDS XML file. The syntax within the [fenced code block](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-and-highlighting-code-blocks#fenced-code-blocks) is:
 
 ### Title
-
-The first line is always interpreted as the title of the IDS and the name of the specification included, this is a required line
+The first line is always interpreted as the title of the IDS and the name of the specification included. This is a required line.
 
 ### Schemas
-
-If the following line is a sequence of `IFC2X3`, `IFC4`, and `IFC4X3_ADD2` tokens, in any order, it defines schemas for the specification.
-This line is optional, when the schema is omitted, the default schemas of the IDS are `IFC2X3 IFC4`. Note that the capitalization of this line matters.
+If the following line is a sequence of `IFC2X3`, `IFC4`, and `IFC4X3_ADD2` tokens, in any order, it defines the `ifcVersion` schemas for the specification.
+This line is optional; when omitted, the default schemas of the IDS are `IFC2X3 IFC4`. Note that capitalization matters.
 
 ### Applicability cardinality
-
-If the following line is one of the tokes `Optional`, `Required`, or `Prohibited`, it defines the cardinality for the applicability of the IDS.
-This line is optional, when omitted, the default cardinality is set to `Required`. Note that the capitalization of this line matters.
+If the following line is one of `Optional`, `Required`, or `Prohibited`, it defines the cardinality for the applicability of the IDS.
+This line is optional; when omitted, the default cardinality is `Required`. Capitalization matters.
 
 ### Applicability facets
-
-Each subsequent line is interpreted as applicability facets, until the `Requirements:` token is encountered
+Each subsequent line is interpreted as an applicability facet until the `Requirements:` token is encountered.
 
 ### Requirements facets
+Once `Requirements:` has been found, each subsequent line is interpreted as a requirement facet.
 
-Once the `Requirements:` token has been found, each subsequent line is interpreted as a requirement facets.
+---
 
-## Automation
+## 2. Authoring IFC test models (`RepositoryAutomation/IfcGenerator`)
 
-It is possible to automate the conversion of an existing IDS to the scripting language.
+All canonical IFC models are generated deterministically from C# fixtures built on `Xbim.Essentials` (`Xbim.Ifc.Fluent` + `MemoryModel`) with stable GUIDs, fixed timestamps, portable `FILE_NAME` headers, and built-in `AssertValid` checks.
 
-To do so, you can write an IDS file in a subdirectory of the `testcases` folder and execute a script on your computer by launching one of the build targets.
+### Project layout
+- `RepositoryAutomation/IfcGenerator/Fixtures/` — Theme-organized fixture classes (`AttributeFixtures.cs`, `ClassificationFixtures.cs`, `EntityFixtures.cs`, `IdsFixtures.cs`, `MaterialFixtures.cs`, `PartOfFixtures.cs`, `PropertyFixtures.cs`, `RestrictionFixtures.cs`, `SharedFixtures.cs`, `ToleranceFixtures.cs`), registered in `Program.cs`.
+- `RepositoryAutomation/IfcGenerator/XbimFluentExtensions/` — Pure, schema-aware fluent extensions (`SpatialExtensions`, `RelationshipExtensions`, `PropertyExtensions`, `MaterialExtensions`, `ClassificationExtensions`) with no test-harness dependencies.
+- `RepositoryAutomation/IfcGenerator/VariantExtensions/` — Choice-point helpers (`VariantEntityExtensions`, `VariantPropertyExtensions`, `VariantMaterialExtensions`, `VariantClassificationExtensions`) that preserve exact 1:1 defaults when `ExpandVariations = false` and expand combinatorial IFC variations (e.g. `direct` vs `via_type`, `unset` vs `notdefined` `PredefinedType`, IFC2X3 vs IFC4+ classification/material structures, `*Usage` wrappers, multi-item sets, STEP21 real-literal and non-ASCII encodings) when `--expand-variations` is enabled.
 
-The script execution requires the .NET 6.0 SDK installed on your computer, which is avaliable for Windows, MacOS and Linux.
+### Minimal IFC context & conventions
+- Use `model.CreateMinimalSpatialStructure()` for standard element fixtures (creates `IfcProject` → `IfcSite` → `IfcBuilding` → `IfcBuildingStorey` with minimal SI units and no 3D geometric representation context).
+- Use `model.CreateMinimalProject()` when a test explicitly controls spatial containment, aggregation, nesting, or grouping (such as `partof/` negative tests).
+- Use `.WithDefaultPredefinedType(ctx)` on entities with optional `PredefinedType` so the default output preserves `$` and expands `.NOTDEFINED.` under `--expand-variations`.
+- Only target schemas where the tested IFC entities/attributes exist (`IFC2X3`, `IFC4`, `IFC4X3_ADD2`). Generated files are written as `<theme>/<stem>.<schema>.ifc` (or `<theme>/<stem>.<variation>.<schema>.ifc` when variations are expanded).
 
-Depending on your system you then launch the appropriate command in the `RepositoryAutomation` folder of the repository:
+---
 
-1. On windows power shell: `./build.ps1 CreateTestCases`
-1. On windows command prompt: `build CreateTestCases`
-1. On Mac terminal: `./build.sh CreateTestCases`
-1. On linux terminal: `./build.sh CreateTestCases`
+## 3. Registering tests in `test-suite.json`
 
-The resulting output should contain a section like the following:
+Every `.ids` and `.ifc` file in `Documentation/ImplementersDocumentation/TestCases/` must be referenced in [test-suite.json](test-suite.json) — uncovered files or broken references are treated as hard validation errors.
 
-``` text
-╬════════════════════
-║ CreateTestCases
-╬═══════════
+1. Add or reuse an entry under `"models"` with `"source": "generated"`, `"path": "<theme>/<stem>.ifc"`, and `"schemas": [...]`.
+2. Add an entry under `"tests"` with a unique `"id"`, `"ids"` path, `"ifc"` model ID, optional `"description"`, and `"outcomes"` array (`expected`: `pass` | `fail` | `not_applicable` | `invalid_ids`, with optional `"ifcSchema"` if outcomes differ by schema).
 
-17:33:55 [INF] > "C:\Program Files\dotnet\dotnet.exe" run --configuration Release --project C:\Data\Dev\BuildingSmart\IDS\SchemaProject\SchemaProject.csproj
-17:33:57 [DBG] Hello IDS!
-17:33:57 [DBG] Process started in: C:\Data\Dev\BuildingSmart\IDS
-17:33:57 [DBG] Testcase generation started in: C:\Data\Dev\BuildingSmart\IDS\Documentation\testcases
-17:33:57 [DBG] Extra IDS report generated: C:\Data\Dev\BuildingSmart\IDS\Documentation\testcases\library\sample1.html
-17:33:57 [DBG] Extra IDS report generated: C:\Data\Dev\BuildingSmart\IDS\Documentation\testcases\library\sample2.html
-17:33:57 [DBG] Extra IFC: - C:\Data\Dev\BuildingSmart\IDS\Documentation\testcases\entity\fail-a_predefined_type_must_always_specify_a_meaningful_type__not_userdefined_itself.ifc
-17:33:57 [DBG] Extra IFC: - C:\Data\Dev\BuildingSmart\IDS\Documentation\testcases\library\sample1.ifc
-17:33:57 [DBG] Extra IFC: - C:\Data\Dev\BuildingSmart\IDS\Documentation\testcases\library\sample2.ifc
-17:33:57 [DBG] All scripting IFC files found
-17:33:57 [DBG]
-17:33:57 [DBG] Done
+---
+
+## 4. Build & validation automation
+
+Running the build targets requires the **.NET 8.0 and .NET 9.0 SDKs** (available for Windows, macOS, and Linux).
+
+Run the NUKE build wrapper from the repository root (or inside `RepositoryAutomation/`):
+
+- **Windows PowerShell**: `.\RepositoryAutomation\build.ps1 <Target>`
+- **Windows Command Prompt**: `RepositoryAutomation\build.cmd <Target>`
+- **macOS / Linux**: `./RepositoryAutomation/build.sh <Target>`
+
+### Common targets
+
+| Target | Purpose |
+| --- | --- |
+| `CreateTestCases` | Generates `.ids` files from `scripts.md` and reports any extra/unscripted `.ids` files as HTML diffs. |
+| `GenerateIfcModels` | Generates all `.ifc` models across their target schemas and runs xBIM `AssertValid` on every file. Pass `--expand-variations` to generate all combinatorial variations. |
+| `ValidateTestSuite` | Validates `test-suite.json` against `test-suite.schema.json` and enforces that every `.ids` and `.ifc` file on disk is covered and valid. |
+| `AuditAllIdsFiles` | Runs `ValidateTestSuite`, IDS XML auditing, and invalid-IDS verification (also executed on every PR by `.github/workflows/check-test-cases.yml`). |
+
+Example full local workflow after adding or editing a test case:
+
+```powershell
+.\RepositoryAutomation\build.ps1 CreateTestCases
+.\RepositoryAutomation\build.ps1 GenerateIfcModels
+.\RepositoryAutomation\build.ps1 AuditAllIdsFiles
 ```
 
-The  `Extra IDS report generated:` text will indicate an HTML report containing:
+### Converting an existing `.ids` file to `scripts.md` syntax
+If you drop an unscripted `.ids` file into a theme subfolder and run `CreateTestCases`, the output prints an `Extra IDS report generated:` HTML file containing the converted scripting syntax and any diff against your original `.ids`, which you can paste into [scripts.md](scripts.md).
 
-1. the syntax of the converted scripting IDS
-2. a differences between your original IDS and the one generated by the script
+---
 
-This information should help you produce a good PR. Adjust the script as needed and add it to the documentation following the advice above.
+## 5. On-demand buildingSMART IFC validation (`ifc-gherkin-rules`)
+
+In addition to xBIM's built-in `AssertValid`, generated `.ifc` files can be validated against the official [buildingSMART/ifc-gherkin-rules](https://github.com/buildingSMART/ifc-gherkin-rules) (used by `validate.buildingsmart.org`):
+
+- **On GitHub Actions**: Manually trigger the **validate-ifc-bsi** workflow (`.github/workflows/validate-ifc-bsi.yml`) from the **Actions** tab, choosing a `theme` (or `all`), `schema`, `rule_type`, and optional `expand_variations`. A grouped Markdown report with clickable links to each bSI rule definition is published to the workflow summary and uploaded as an artifact.
+- **Locally** (requires [`uv`](https://docs.astral.sh/uv/)):
+  ```powershell
+  git clone --depth 1 --recurse-submodules https://github.com/buildingSMART/ifc-gherkin-rules.git /tmp/ifc-gherkin-rules
+  uv run --python 3.12 --with-requirements /tmp/ifc-gherkin-rules/requirements.txt --with ifcopenshell `
+    python RepositoryAutomation/scripts/validate_bsi_ifc.py `
+      --rules-dir /tmp/ifc-gherkin-rules `
+      --filter "classification/*" `
+      --output-md bsi-validation-report.md
+  ```
