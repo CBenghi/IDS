@@ -36,6 +36,7 @@ namespace IfcGenerator
                 .Concat(EntityFixtures.GetAll())
                 .Concat(IdsFixtures.GetAll())
                 .Concat(MaterialFixtures.GetAll())
+                .Concat(PartOfFixtures.GetAll())
                 .Concat(PropertyFixtures.GetAll())
                 .Concat(RestrictionFixtures.GetAll())
                 .Concat(SharedFixtures.GetAll())

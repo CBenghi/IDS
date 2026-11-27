@@ -684,143 +684,176 @@
       ]
     },
     "partof/accessory_nested_in_furniture": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/accessory_nested_in_furniture.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/accessory_nested_in_furniture_waterbottle": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/accessory_nested_in_furniture_waterbottle.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/assembly_and_group_unrelated": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/assembly_and_group_unrelated.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/assembly_and_space_unrelated": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/assembly_and_space_unrelated.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/assembly_and_wall_unrelated": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/assembly_and_wall_unrelated.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/assembly_contained_in_space": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/assembly_contained_in_space.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/assembly_contained_in_space_burrow": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/assembly_contained_in_space_burrow.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/assembly_contained_in_space_burrow_12args": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/assembly_contained_in_space_burrow_12args.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/assembly_grouped_in_group": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/assembly_grouped_in_group.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/assembly_grouped_in_inventory": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/assembly_grouped_in_inventory.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/assembly_grouped_in_inventory_bunny": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/assembly_grouped_in_inventory_bunny.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/beam_aggregated_in_baseslab": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/beam_aggregated_in_baseslab.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/beam_aggregated_in_slab": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/beam_aggregated_in_slab.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/beam_aggregated_in_space": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/beam_aggregated_in_space.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/beam_aggregated_in_space_in_building": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/beam_aggregated_in_space_in_building.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/beam_contained_in_space": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/beam_contained_in_space.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/beam_contained_in_space_in_building": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/beam_contained_in_space_in_building.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/beam_in_slab_in_assembly": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/beam_in_slab_in_assembly.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/fastener_in_accessory_in_furniture": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/fastener_in_accessory_in_furniture.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "partof/wall_aggregated_in_assembly": {
-      "source": "static",
+      "source": "generated",
       "path": "partof/wall_aggregated_in_assembly.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/door_panel_operation_swinging": {

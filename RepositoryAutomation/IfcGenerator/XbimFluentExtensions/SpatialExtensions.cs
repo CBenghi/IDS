@@ -13,15 +13,12 @@ namespace IfcGenerator.XbimFluentExtensions
     public static class SpatialExtensions
     {
         /// <summary>
-        /// Creates a minimal valid spatial hierarchy (IfcProject -> IfcSite -> IfcBuilding -> IfcBuildingStorey)
-        /// with minimal SI units (no geometric representation context) and returns the storey.
+        /// Creates only an IfcProject with minimal SI units (no site/building/storey),
+        /// useful when tests explicitly control spatial containment and aggregation relationships.
         /// </summary>
-        public static IIfcBuildingStorey CreateMinimalSpatialStructure(
+        public static IIfcProject CreateMinimalProject(
             this IModelInstanceBuilder builder,
-            string projectName = "IDS Test Project",
-            string siteName = "Default Site",
-            string buildingName = "Default Building",
-            string storeyName = "Ground Floor")
+            string projectName = "IDS Test Project")
         {
             var factory = builder.Factory;
 
@@ -33,11 +30,26 @@ namespace IfcGenerator.XbimFluentExtensions
                 ua.Units.Add(factory.SIUnit(u => { u.UnitType = IfcUnitEnum.TIMEUNIT; u.Name = IfcSIUnitName.SECOND; }));
             });
 
-            var project = factory.Project(p =>
+            return factory.Project(p =>
             {
                 p.Name = projectName;
                 p.UnitsInContext = units;
             });
+        }
+
+        /// <summary>
+        /// Creates a minimal valid spatial hierarchy (IfcProject -> IfcSite -> IfcBuilding -> IfcBuildingStorey)
+        /// with minimal SI units (no geometric representation context) and returns the storey.
+        /// </summary>
+        public static IIfcBuildingStorey CreateMinimalSpatialStructure(
+            this IModelInstanceBuilder builder,
+            string projectName = "IDS Test Project",
+            string siteName = "Default Site",
+            string buildingName = "Default Building",
+            string storeyName = "Ground Floor")
+        {
+            var factory = builder.Factory;
+            var project = builder.CreateMinimalProject(projectName);
 
             var site = factory.Site(s =>
             {
