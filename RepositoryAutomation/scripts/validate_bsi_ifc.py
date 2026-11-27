@@ -16,8 +16,10 @@ import argparse
 import base64
 import concurrent.futures
 import fnmatch
+import html
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -165,7 +167,37 @@ def validate_single_file(
                 pass
 
 
-def build_markdown_report(results: list[dict[str, Any]], args: argparse.Namespace) -> str:
+def index_fixture_locations(fixtures_dir: Path, repo_root: Path) -> dict[str, tuple[str, int]]:
+    """Map model IDs (e.g. 'classification/wall_overrides_type_classification') to (rel_cs_path, line_no)."""
+    index: dict[str, tuple[str, int]] = {}
+    if not fixtures_dir.is_dir():
+        return index
+
+    pattern = re.compile(r'"([a-z]+/[a-z0-9_]+)"')
+    for cs_file in sorted(fixtures_dir.glob("*.cs")):
+        rel_cs = cs_file.resolve().relative_to(repo_root.resolve()).as_posix()
+        for line_no, line in enumerate(cs_file.read_text(encoding="utf-8").splitlines(), start=1):
+            for match in pattern.finditer(line):
+                model_id = match.group(1)
+                index.setdefault(model_id, (rel_cs, line_no))
+    return index
+
+
+def extract_model_id(rel_ifc_path: str) -> str:
+    """Convert 'theme/stem[.variation].SCHEMA.ifc' -> 'theme/stem'."""
+    parts = rel_ifc_path.split("/")
+    if len(parts) < 2:
+        return rel_ifc_path
+    theme = parts[0]
+    stem = parts[-1].split(".")[0]
+    return f"{theme}/{stem}"
+
+
+def build_markdown_report(
+    results: list[dict[str, Any]],
+    args: argparse.Namespace,
+    fixture_index: dict[str, tuple[str, int]],
+) -> str:
     lines: list[str] = []
     lines.append("# buildingSMART IFC Validation Report (`ifc-gherkin-rules`)")
     lines.append("")
@@ -205,8 +237,24 @@ def build_markdown_report(results: list[dict[str, Any]], args: argparse.Namespac
     def format_rule_link(name: str) -> str:
         loc = rule_locations.get(name, "")
         if loc:
-            return f"[`{name}`](https://github.com/buildingSMART/ifc-gherkin-rules/blob/main/{loc})"
+            url = f"https://github.com/buildingSMART/ifc-gherkin-rules/blob/main/{loc}"
+            return f'<a href="{url}" target="_blank" rel="noopener noreferrer"><code>{html.escape(name)}</code></a>'
         return f"`{name}`"
+
+    gh_server = os.environ.get("GITHUB_SERVER_URL", "https://github.com").rstrip("/")
+    gh_repo = os.environ.get("GITHUB_REPOSITORY", "")
+    gh_ref = os.environ.get("GITHUB_REF_NAME") or os.environ.get("GITHUB_SHA") or ""
+    repo_blob_base = f"{gh_server}/{gh_repo}/blob/{gh_ref}" if (gh_repo and gh_ref) else ""
+
+    def format_model_link(rel_ifc: str) -> str:
+        if repo_blob_base:
+            model_id = extract_model_id(rel_ifc)
+            loc = fixture_index.get(model_id)
+            if loc:
+                rel_cs, line_no = loc
+                url = f"{repo_blob_base}/{rel_cs}#L{line_no}"
+                return f'<a href="{url}" target="_blank" rel="noopener noreferrer"><code>{html.escape(rel_ifc)}</code></a>'
+        return f"`{rel_ifc}`"
 
     failing_rules = [(n, s) for n, s in sorted(by_rule.items()) if s["fail"]]
     warning_rules = [(n, s) for n, s in sorted(by_rule.items()) if not s["fail"] and s["warning"]]
@@ -227,7 +275,7 @@ def build_markdown_report(results: list[dict[str, Any]], args: argparse.Namespac
         lines.append("| --- | ---: | ---: | ---: | --- | --- |")
         for name, stats in sorted(failing_rules, key=lambda x: -len(x[1]["fail"])):
             affected = stats["fail"]
-            sample = ", ".join(f"`{m}`" for m in affected[:3])
+            sample = ", ".join(format_model_link(m) for m in affected[:3])
             if len(affected) > 3:
                 sample += f" *(+{len(affected) - 3} more)*"
             detail = sample_messages.get(name, "")
@@ -242,7 +290,7 @@ def build_markdown_report(results: list[dict[str, Any]], args: argparse.Namespac
         lines.append("| Rule | Warning | Pass | N/A | Sample Detail | Sample Models (up to 3) |")
         lines.append("| --- | ---: | ---: | ---: | --- | --- |")
         for name, stats in warning_rules:
-            sample = ", ".join(f"`{m}`" for m in stats["warning"][:3])
+            sample = ", ".join(format_model_link(m) for m in stats["warning"][:3])
             if len(stats["warning"]) > 3:
                 sample += f" *(+{len(stats['warning']) - 3} more)*"
             detail = sample_messages.get(name, "")
@@ -342,7 +390,9 @@ def main() -> int:
             print(f"[{completed}/{len(matched)}] {res['file']} -> status={res['status']}, failing_rules={fail_cnt}")
 
     results.sort(key=lambda r: r["file"])
-    md = build_markdown_report(results, args)
+    repo_root = Path.cwd()
+    fixture_index = index_fixture_locations(repo_root / "RepositoryAutomation" / "IfcGenerator" / "Fixtures", repo_root)
+    md = build_markdown_report(results, args, fixture_index)
 
     if args.output_md:
         args.output_md.parent.mkdir(parents=True, exist_ok=True)

@@ -55,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout IDS repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Generate expanded IFC variations (optional)
         if: ${{ inputs.expand_variations }}
@@ -65,7 +65,9 @@ jobs:
         run: git clone --depth 1 --recurse-submodules https://github.com/buildingSMART/ifc-gherkin-rules.git /tmp/ifc-gherkin-rules
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
 
       - name: Run buildingSMART ifc-gherkin-rules validation
         run: |
@@ -90,7 +92,7 @@ jobs:
 
       - name: Upload validation report artifacts
         if: always() && hashFiles('bsi-validation-report.md') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bsi-ifc-validation-report-${{ inputs.theme }}-${{ inputs.schema }}
           path: |
