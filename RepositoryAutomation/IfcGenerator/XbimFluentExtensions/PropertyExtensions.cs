@@ -16,6 +16,177 @@ namespace IfcGenerator.XbimFluentExtensions
     public static class PropertyExtensions
     {
         /// <summary>
+        /// Attaches a single-value property via IfcPropertySet + IfcRelDefinesByProperties directly
+        /// to any IIfcObjectDefinition (including IfcProject / IfcContext in IFC4+).
+        /// </summary>
+        public static T WithDirectPropertySingle<T>(
+            this T target,
+            string psetName,
+            string propName,
+            IIfcValue value,
+            EntityCreator factory)
+            where T : IIfcObjectDefinition
+        {
+            var prop = factory.PropertySingleValue(p =>
+            {
+                p.Name = propName;
+                p.NominalValue = value;
+            });
+            var pset = factory.PropertySet(ps =>
+            {
+                ps.Name = psetName;
+                ps.HasProperties.Add(prop);
+            });
+            factory.RelDefinesByProperties(rel =>
+            {
+                rel.RelatingPropertyDefinition = pset;
+                rel.RelatedObjects.Add(target);
+            });
+            return target;
+        }
+
+        /// <summary>
+        /// Adds an IfcPropertySingleValue with a null NominalValue to a PropertySet.
+        /// </summary>
+        public static T WithNullPropertySingle<T>(
+            this T target,
+            string psetName,
+            string propName,
+            EntityCreator factory)
+            where T : IIfcObjectDefinition
+        {
+            var pset = GetOrCreatePropertySet(target, psetName);
+            pset.HasProperties.Add(factory.PropertySingleValue(p => p.Name = propName));
+            return target;
+        }
+
+        /// <summary>
+        /// Adds an IfcPropertyReferenceValue to a PropertySet.
+        /// Defaults PropertyReference to an IfcMaterial when omitted (PropertyReference is mandatory in IFC2X3).
+        /// </summary>
+        public static T WithReferenceProperty<T>(
+            this T target,
+            string psetName,
+            string propName,
+            EntityCreator factory,
+            IIfcObjectReferenceSelect? reference = null)
+            where T : IIfcObjectDefinition
+        {
+            var pset = GetOrCreatePropertySet(target, psetName);
+            var propRef = reference ?? factory.Material(m => m.Name = "RefMaterial");
+            pset.HasProperties.Add(factory.PropertyReferenceValue(p =>
+            {
+                p.Name = propName;
+                p.PropertyReference = propRef;
+            }));
+            return target;
+        }
+
+        /// <summary>
+        /// Adds an IfcPropertyEnumeratedValue backed by an IfcPropertyEnumeration to a PropertySet.
+        /// </summary>
+        public static T WithEnumeratedProperty<T>(
+            this T target,
+            string psetName,
+            string propName,
+            string enumerationName,
+            IEnumerable<IIfcValue> enumerationValues,
+            IEnumerable<IIfcValue> selectedValues,
+            EntityCreator factory)
+            where T : IIfcObjectDefinition
+        {
+            var pset = GetOrCreatePropertySet(target, psetName);
+            var propEnum = factory.PropertyEnumeration(e =>
+            {
+                e.Name = enumerationName;
+                foreach (var v in enumerationValues)
+                    e.EnumerationValues.Add(v);
+            });
+            pset.HasProperties.Add(factory.PropertyEnumeratedValue(p =>
+            {
+                p.Name = propName;
+                p.EnumerationReference = propEnum;
+                foreach (var v in selectedValues)
+                    p.EnumerationValues.Add(v);
+            }));
+            return target;
+        }
+
+        /// <summary>
+        /// Adds an IfcElementQuantity containing an IfcPhysicalComplexQuantity with a single IfcQuantityLength.
+        /// </summary>
+        public static T WithComplexQuantityLength<T>(
+            this T target,
+            string qsetName,
+            string complexName,
+            string discrimination,
+            string subQuantityName,
+            double lengthValue,
+            EntityCreator factory)
+            where T : IIfcObject
+        {
+            var subQty = factory.QuantityLength(q =>
+            {
+                q.Name = subQuantityName;
+                q.LengthValue = lengthValue;
+            });
+            var complexQty = factory.PhysicalComplexQuantity(cq =>
+            {
+                cq.Name = complexName;
+                cq.Discrimination = discrimination;
+                cq.HasQuantities.Add(subQty);
+            });
+            var elemQty = factory.ElementQuantity(eq =>
+            {
+                eq.Name = qsetName;
+                eq.Quantities.Add(complexQty);
+            });
+            factory.RelDefinesByProperties(rel =>
+            {
+                rel.RelatingPropertyDefinition = elemQty;
+                rel.RelatedObjects.Add(target);
+            });
+            return target;
+        }
+
+        /// <summary>
+        /// Attaches an IfcDoorPanelProperties predefined property set to a door via IfcRelDefinesByProperties.
+        /// </summary>
+        public static T WithDoorPanelProperties<T>(
+            this T door,
+            string psetName,
+            IfcDoorPanelOperationEnum panelOperation,
+            IfcDoorPanelPositionEnum panelPosition,
+            EntityCreator factory)
+            where T : IIfcDoor
+        {
+            var panelProps = factory.DoorPanelProperties(dp =>
+            {
+                dp.Name = psetName;
+                dp.PanelOperation = panelOperation;
+                dp.PanelPosition = panelPosition;
+            });
+            factory.RelDefinesByProperties(rel =>
+            {
+                rel.RelatingPropertyDefinition = panelProps;
+                rel.RelatedObjects.Add(door);
+            });
+            return door;
+        }
+
+        private static IIfcPropertySet GetOrCreatePropertySet(IIfcObjectDefinition target, string psetName)
+        {
+            var pset = target.GetPropertySet(psetName);
+            if (pset is null)
+            {
+                target.WithPropertySet(psetName);
+                pset = target.GetPropertySet(psetName)
+                    ?? throw new InvalidOperationException($"Failed to create PropertySet '{psetName}'.");
+            }
+            return pset;
+        }
+
+        /// <summary>
         /// Adds an IfcPropertyTableValue to a PropertySet on the target object or type.
         /// </summary>
         public static T WithTableProperty<T>(
@@ -30,13 +201,7 @@ namespace IfcGenerator.XbimFluentExtensions
             if (target is null) throw new ArgumentNullException(nameof(target));
             if (factory is null) throw new ArgumentNullException(nameof(factory));
 
-            var pset = target.GetPropertySet(psetName);
-            if (pset is null)
-            {
-                target.WithPropertySet(psetName);
-                pset = target.GetPropertySet(psetName)
-                    ?? throw new InvalidOperationException($"Failed to create PropertySet '{psetName}'.");
-            }
+            var pset = GetOrCreatePropertySet(target, psetName);
 
             var tableProp = factory.PropertyTableValue(p =>
             {

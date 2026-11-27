@@ -47,6 +47,57 @@ namespace IfcGenerator.VariantExtensions
         }
 
         /// <summary>
+        /// Runs a batch of property-set operations on the same chosen target (direct occurrence or via type)
+        /// so multi-property / multi-pset fixtures expand attachment as a single choice point.
+        /// </summary>
+        public static T WithVariantProperties<T>(
+            this T occurrence,
+            FixtureBuildContext ctx,
+            Action<IIfcObjectDefinition> configureTarget)
+            where T : IIfcObject
+        {
+            configureTarget(ResolveTarget(occurrence, ctx));
+            return occurrence;
+        }
+
+        public static T WithVariantNullPropertySingle<T>(
+            this T occurrence,
+            FixtureBuildContext ctx,
+            string psetName,
+            string propName)
+            where T : IIfcObject
+        {
+            ResolveTarget(occurrence, ctx).WithNullPropertySingle(psetName, propName, ctx.Builder.Factory);
+            return occurrence;
+        }
+
+        public static T WithVariantReferenceProperty<T>(
+            this T occurrence,
+            FixtureBuildContext ctx,
+            string psetName,
+            string propName)
+            where T : IIfcObject
+        {
+            ResolveTarget(occurrence, ctx).WithReferenceProperty(psetName, propName, ctx.Builder.Factory);
+            return occurrence;
+        }
+
+        public static T WithVariantEnumeratedProperty<T>(
+            this T occurrence,
+            FixtureBuildContext ctx,
+            string psetName,
+            string propName,
+            string enumerationName,
+            IEnumerable<IIfcValue> enumerationValues,
+            IEnumerable<IIfcValue> selectedValues)
+            where T : IIfcObject
+        {
+            ResolveTarget(occurrence, ctx).WithEnumeratedProperty(
+                psetName, propName, enumerationName, enumerationValues, selectedValues, ctx.Builder.Factory);
+            return occurrence;
+        }
+
+        /// <summary>
         /// Attaches an IFCREAL single-value property preserving the exact STEP21 literal by default,
         /// and optionally expanding into scientific notation as an additional variation when
         /// xbim's native STEP21 representation differs from the exact decimal literal.
@@ -75,6 +126,28 @@ namespace IfcGenerator.VariantExtensions
                 ctx.AddStep21Transform(step => pattern.Replace(step, m => $"{m.Groups[1].Value}{exactStepLiteral}{m.Groups[3].Value}"));
             }
 
+            return occurrence;
+        }
+
+        /// <summary>
+        /// Attaches an IFCREAL single-value property and expands across explicit STEP21 real-literal
+        /// representations (e.g. "42.", "42.0", "4.2E+01") via AddStep21Transform.
+        /// </summary>
+        public static T WithVariantRealLiterals<T>(
+            this T occurrence,
+            FixtureBuildContext ctx,
+            string psetName,
+            string propName,
+            double value,
+            params (string Key, string Literal)[] formats)
+            where T : IIfcObject
+        {
+            occurrence.WithVariantPropertySingle(ctx, psetName, propName, new IfcReal(value));
+
+            var literal = ctx.Choose(formats);
+            var escapedName = Regex.Escape(propName);
+            var pattern = new Regex($@"(IFCPROPERTYSINGLEVALUE\('{escapedName}',\$,IFCREAL\()([^)]+)(\),\$\))");
+            ctx.AddStep21Transform(step => pattern.Replace(step, m => $"{m.Groups[1].Value}{literal}{m.Groups[3].Value}"));
             return occurrence;
         }
 

@@ -64,5 +64,19 @@ namespace IfcGenerator.VariantExtensions
                 ("notdefined", IfcColumnTypeEnum.NOTDEFINED));
             return column;
         }
+
+        public static IIfcDoor WithDefaultPredefinedType(this IIfcDoor door, FixtureBuildContext ctx)
+        {
+            if (door is null) throw new ArgumentNullException(nameof(door));
+            if (ctx is null) throw new ArgumentNullException(nameof(ctx));
+
+            if (ctx.Schema == XbimSchemaVersion.Ifc2X3)
+                return door;
+
+            door.PredefinedType = ctx.Choose<IfcDoorTypeEnum?>(
+                ("unset", null),
+                ("notdefined", IfcDoorTypeEnum.NOTDEFINED));
+            return door;
+        }
     }
 }

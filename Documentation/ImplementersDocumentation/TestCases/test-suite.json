@@ -797,171 +797,201 @@
       ]
     },
     "property/door_panel_operation_swinging": {
-      "source": "static",
+      "source": "generated",
       "path": "property/door_panel_operation_swinging.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/four_walltypes_fire_rating": {
-      "source": "static",
+      "source": "generated",
       "path": "property/four_walltypes_fire_rating.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/ifc2x3_material_with_custom_pset": {
-      "source": "static",
+      "source": "generated",
       "path": "property/ifc2x3_material_with_custom_pset.ifc",
       "schemas": [
         "IFC2X3"
       ]
     },
     "property/ifc2x3_material_without_pset": {
-      "source": "static",
+      "source": "generated",
       "path": "property/ifc2x3_material_without_pset.ifc",
       "schemas": [
         "IFC2X3"
       ]
     },
     "property/ifc2x3_project_with_custom_pset": {
-      "source": "static",
+      "source": "generated",
       "path": "property/ifc2x3_project_with_custom_pset.ifc",
       "schemas": [
         "IFC2X3"
       ]
     },
     "property/ifc2x3_project_without_pset": {
-      "source": "static",
+      "source": "generated",
       "path": "property/ifc2x3_project_without_pset.ifc",
       "schemas": [
         "IFC2X3"
       ]
     },
     "property/ifc4_material_with_custom_pset": {
-      "source": "static",
+      "source": "generated",
       "path": "property/ifc4_material_with_custom_pset.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/ifc4_material_without_pset": {
-      "source": "static",
+      "source": "generated",
       "path": "property/ifc4_material_without_pset.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/ifc4_project_with_custom_pset": {
-      "source": "static",
+      "source": "generated",
       "path": "property/ifc4_project_with_custom_pset.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/ifc4_project_without_pset": {
-      "source": "static",
+      "source": "generated",
       "path": "property/ifc4_project_without_pset.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_boolean_foo_false": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_boolean_foo_false.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_boolean_foo_true": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_boolean_foo_true.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_bounded_length_1000_3000_5000": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_bounded_length_1000_3000_5000.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_common_status_existing_demolish": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_common_status_existing_demolish.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_complex_quantity_mylength_42": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_complex_quantity_mylength_42.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_date_foo_2022_01_01": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_date_foo_2022_01_01.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_date_foo_with_tz": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_date_foo_with_tz.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_duration_foo_p0d": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_duration_foo_p0d.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_duration_foo_p2d": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_duration_foo_p2d.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_duration_foo_pt16h": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_duration_foo_pt16h.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_identifier_255_chars": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_identifier_255_chars.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_inherits_type_prop_foo_bar": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_inherits_type_prop_foo_bar.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_integer_foo_42": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_integer_foo_42.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_label_foo_1": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_label_foo_1.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_label_foo_bar": {
@@ -974,206 +1004,264 @@
       ]
     },
     "property/wall_label_foo_bar_2": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_label_foo_bar_2.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_label_foo_bar_and_null_prop": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_label_foo_bar_and_null_prop.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_label_foo_bar_single_pset": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_label_foo_bar_single_pset.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_label_foo_baz": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_label_foo_baz.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_label_foo_empty": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_label_foo_empty.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_label_foo_lowercase_bar": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_label_foo_lowercase_bar.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_label_foo_non_ascii": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_label_foo_non_ascii.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_length_foo_2000mm": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_length_foo_2000mm.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_length_foo_2mm": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_length_foo_2mm.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_list_label_x_y": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_list_label_x_y.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_logical_foo_unknown": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_logical_foo_unknown.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_mass_measure_foo_2": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_mass_measure_foo_2.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_no_properties": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_no_properties.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_overrides_type_prop_foo_bar": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_overrides_type_prop_foo_bar.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_prop_foobar_x": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_prop_foobar_x.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_props_foobar_x_foobaz_x": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_props_foobar_x_foobaz_x.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_props_foobar_x_foobaz_y": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_props_foobar_x_foobaz_y.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_props_foobar_x_foobaz_z": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_props_foobar_x_foobaz_z.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_pset_null_prop": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_pset_null_prop.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_pset_without_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_pset_without_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_quantity_length_foo_42": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_quantity_length_foo_42.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_real_foo_1234_5": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_real_foo_1234_5.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_real_foo_42": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_real_foo_42.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_real_foo_42_3": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_real_foo_42_3.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_reference_prop_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_reference_prop_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_table_x_1000": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_table_x_1000.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_time_measure_foo_2": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_time_measure_foo_2.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_two_psets_both_have_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_two_psets_both_have_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_two_psets_one_missing_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_two_psets_one_missing_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "restriction/refraction_index_0": {
