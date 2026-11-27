@@ -28,6 +28,42 @@ namespace IfcGenerator.XbimFluentExtensions
         }
 
         /// <summary>
+        /// Nests a part under a whole via IfcRelNests.
+        /// </summary>
+        public static T NestedIn<T>(this T part, IIfcObjectDefinition whole, EntityCreator factory)
+            where T : IIfcObjectDefinition
+        {
+            if (part is null) throw new ArgumentNullException(nameof(part));
+            if (whole is null) throw new ArgumentNullException(nameof(whole));
+            if (factory is null) throw new ArgumentNullException(nameof(factory));
+
+            factory.RelNests(rel =>
+            {
+                rel.RelatingObject = whole;
+                rel.RelatedObjects.Add(part);
+            });
+            return part;
+        }
+
+        /// <summary>
+        /// Assigns an object definition to an IfcGroup (or subtype such as IfcInventory) via IfcRelAssignsToGroup.
+        /// </summary>
+        public static T AssignedToGroup<T>(this T member, IIfcGroup group, EntityCreator factory)
+            where T : IIfcObjectDefinition
+        {
+            if (member is null) throw new ArgumentNullException(nameof(member));
+            if (group is null) throw new ArgumentNullException(nameof(group));
+            if (factory is null) throw new ArgumentNullException(nameof(factory));
+
+            factory.RelAssignsToGroup(rel =>
+            {
+                rel.RelatingGroup = group;
+                rel.RelatedObjects.Add(member);
+            });
+            return member;
+        }
+
+        /// <summary>
         /// Returns the existing defining type object for an occurrence, or creates and links
         /// a matching schema-valid type object (e.g. IfcWall -> IfcWallType).
         /// </summary>

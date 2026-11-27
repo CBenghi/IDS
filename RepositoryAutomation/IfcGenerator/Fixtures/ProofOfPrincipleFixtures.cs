@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using IfcGenerator.Core;
+using IfcGenerator.VariantExtensions;
 using IfcGenerator.XbimFluentExtensions;
 using Xbim.Ifc.Fluent;
 using Xbim.Ifc4.MeasureResource;
