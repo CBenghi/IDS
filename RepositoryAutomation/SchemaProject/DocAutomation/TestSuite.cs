@@ -25,7 +25,7 @@ namespace SchemaProject.DocAutomation
             "IFC4X3_ADD2"
         };
 
-        private static readonly Regex FileSchemaRegex = new(@"FILE_SCHEMA\(\('([^']+)'\)\)", RegexOptions.Compiled);
+        private static readonly Regex FileSchemaRegex = new(@"FILE_SCHEMA\s*\(\('([^']+)'\)\)", RegexOptions.Compiled);
 
         [JsonPropertyName("version")]
         public string Version { get; set; } = "";

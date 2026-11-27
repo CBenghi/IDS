@@ -24,6 +24,7 @@ class Build : NukeBuild
 
 	static AbsolutePath SchemaProjectFolder { get; } = RepositoryRootDirectory / "RepositoryAutomation" / "SchemaProject";
 	static AbsolutePath SchemaProjectFileName { get; } = SchemaProjectFolder / "SchemaProject.csproj";
+	static AbsolutePath IfcGeneratorProjectFileName { get; } = RepositoryRootDirectory / "RepositoryAutomation" / "IfcGenerator" / "IfcGenerator.csproj";
 
 	static AbsolutePath RepositoryRootDirectory
 	{
@@ -295,6 +296,19 @@ class Build : NukeBuild
 				if (!failedAsExpected)
 					throw new Exception($"Expected audit failure (exit code 16) for invalid IDS '{relPath}', but ids-tool succeeded.");
 			}
+		});
+
+	/// <summary>
+	/// Generates deterministic multi-schema IFC test fixtures via IfcGenerator (Xbim.Essentials FluentModelBuilder).
+	/// </summary>
+	Target GenerateIfcModels => _ => _
+		.Executes(() =>
+		{
+			DotNetTasks.DotNetRun(s => s
+				.SetProjectFile(IfcGeneratorProjectFileName)
+				.SetConfiguration("Release")
+				.EnableNoLaunchProfile()
+			);
 		});
 
 	/// <summary>

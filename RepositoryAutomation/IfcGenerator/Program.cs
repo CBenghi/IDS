@@ -1,0 +1,41 @@
+using System;
+using System.IO;
+using IfcGenerator.Core;
+using IfcGenerator.Fixtures;
+using Xbim.Common.Configuration;
+
+namespace IfcGenerator
+{
+    public static class Program
+    {
+        public static int Main(string[] args)
+        {
+            XbimServices.Current.ConfigureServices(s => s.AddXbimToolkit(c => c.AddMemoryModel()));
+
+            var testCasesFolder = FindTestCasesFolder();
+            if (testCasesFolder is null)
+            {
+                Console.Error.WriteLine("Directory of Test Cases not found. Execution cancelled.");
+                return 1;
+            }
+
+            Console.WriteLine($"IFC fixture generation started in: {testCasesFolder.FullName}");
+            var count = FixtureRunner.GenerateAll(testCasesFolder, ProofOfPrincipleFixtures.GetAll());
+            Console.WriteLine($"Generated {count} IFC file(s).");
+            return 0;
+        }
+
+        private static DirectoryInfo? FindTestCasesFolder()
+        {
+            var dir = new DirectoryInfo(".");
+            while (dir is not null)
+            {
+                var candidate = new DirectoryInfo(Path.Combine(dir.FullName, "Documentation", "ImplementersDocumentation", "TestCases"));
+                if (candidate.Exists)
+                    return candidate;
+                dir = dir.Parent;
+            }
+            return null;
+        }
+    }
+}

@@ -178,10 +178,12 @@
       ]
     },
     "attribute/wall_name_foobar": {
-      "source": "static",
+      "source": "generated",
       "path": "attribute/wall_name_foobar.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "attribute/wall_name_lowercase_foobar": {
@@ -423,10 +425,12 @@
       ]
     },
     "ids/wall_name_waldo": {
-      "source": "static",
+      "source": "generated",
       "path": "ids/wall_name_waldo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "ids/wall_name_waldo_desc_foobar": {
@@ -913,10 +917,12 @@
       ]
     },
     "property/wall_label_foo_bar": {
-      "source": "static",
+      "source": "generated",
       "path": "property/wall_label_foo_bar.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "property/wall_label_foo_bar_2": {
