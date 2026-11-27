@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using Xbim.Common.Step21;
-using Xbim.Ifc.Fluent;
 
 namespace IfcGenerator.Core
 {
@@ -17,8 +15,9 @@ namespace IfcGenerator.Core
         IReadOnlyList<string> TargetSchemas { get; }
 
         /// <summary>
-        /// Populates the model using Xbim.Ifc.Fluent.
+        /// Populates the model using Xbim.Ifc.Fluent. Any choice points registered on
+        /// <paramref name="ctx"/> are automatically expanded into separate variation files.
         /// </summary>
-        void Build(IModelFileBuilder builder, XbimSchemaVersion schema);
+        void Build(FixtureBuildContext ctx);
     }
 }

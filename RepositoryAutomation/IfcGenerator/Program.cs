@@ -19,8 +19,9 @@ namespace IfcGenerator
                 return 1;
             }
 
-            Console.WriteLine($"IFC fixture generation started in: {testCasesFolder.FullName}");
-            var count = FixtureRunner.GenerateAll(testCasesFolder, ProofOfPrincipleFixtures.GetAll());
+            var expandVariations = Array.Exists(args, a => a.Equals("--expand-variations", StringComparison.OrdinalIgnoreCase));
+            Console.WriteLine($"IFC fixture generation started in: {testCasesFolder.FullName} (expandVariations={expandVariations})");
+            var count = FixtureRunner.GenerateAll(testCasesFolder, ProofOfPrincipleFixtures.GetAll(), expandVariations);
             Console.WriteLine($"Generated {count} IFC file(s).");
             return 0;
         }

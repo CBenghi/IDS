@@ -18,6 +18,9 @@ class Build : NukeBuild
 	[Parameter("Configuration to build - Default is 'Debug' (local) or 'Release' (server)")]
 	private readonly Configuration Configuration = IsLocalBuild ? Configuration.Debug : Configuration.Release;
 
+	[Parameter("Expand combinatorial IFC modeling variations - Default is false")]
+	private readonly bool ExpandVariations = false;
+
 	private Tool IdsTool => ToolResolver.GetNuGetTool("ids-tool.CommandLine", "tools/net8.0/any/ids-tool.dll");
 
 	private Tool SchemaTool => ToolResolver.GetNuGetTool("dotnet-xscgen", "tools/net8.0/any/xscgen.dll");
@@ -304,11 +307,14 @@ class Build : NukeBuild
 	Target GenerateIfcModels => _ => _
 		.Executes(() =>
 		{
-			DotNetTasks.DotNetRun(s => s
-				.SetProjectFile(IfcGeneratorProjectFileName)
-				.SetConfiguration("Release")
-				.EnableNoLaunchProfile()
-			);
+			DotNetTasks.DotNetRun(s =>
+			{
+				var cfg = s
+					.SetProjectFile(IfcGeneratorProjectFileName)
+					.SetConfiguration("Release")
+					.EnableNoLaunchProfile();
+				return ExpandVariations ? cfg.SetApplicationArguments("--expand-variations") : cfg;
+			});
 		});
 
 	/// <summary>

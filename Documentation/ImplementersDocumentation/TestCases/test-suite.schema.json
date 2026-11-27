@@ -28,7 +28,7 @@
           },
           "path": {
             "type": "string",
-            "description": "Relative path to the IFC file (for static models) or canonical base path before schema suffix (for generated models)."
+            "description": "Relative path to the IFC file (for static models) or canonical base path (for generated models, resolving to <stem>.<schema>.ifc or <stem>.<variation>.<schema>.ifc on disk)."
           },
           "schemas": {
             "type": "array",

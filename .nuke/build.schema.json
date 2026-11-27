@@ -114,6 +114,10 @@
             "Debug",
             "Release"
           ]
+        },
+        "ExpandVariations": {
+          "type": "boolean",
+          "description": "Expand combinatorial IFC modeling variations - Default is false"
         }
       }
     },

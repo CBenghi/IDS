@@ -33,7 +33,7 @@ namespace IfcGenerator.Core
             _ => throw new ArgumentException($"Unsupported IFC schema '{schema}'.", nameof(schema))
         };
 
-        public static int GenerateAll(DirectoryInfo testCasesFolder, IEnumerable<IIfcFixture> fixtures)
+        public static int GenerateAll(DirectoryInfo testCasesFolder, IEnumerable<IIfcFixture> fixtures, bool expandVariations = false)
         {
             var generatedCount = 0;
 
@@ -43,55 +43,92 @@ namespace IfcGenerator.Core
                 {
                     var schemaVersion = ParseSchema(schemaName);
                     var relBase = fixture.ModelId.Replace('/', Path.DirectorySeparatorChar);
-                    var outputPath = Path.Combine(testCasesFolder.FullName, $"{relBase}.{schemaName}.ifc");
-                    var dir = Path.GetDirectoryName(outputPath);
-                    if (!string.IsNullOrEmpty(dir))
-                        Directory.CreateDirectory(dir);
+                    CleanExistingOutputs(testCasesFolder, relBase, schemaName);
 
-                    // Create a fresh FluentModelBuilder per file so stable GUIDs are deterministic per file
-                    var fluent = new FluentModelBuilder()
-                        .AssignEditor(DefaultEditor)
-                        .UseStableGuids(StableSeed)
-                        .UseStableDateTime(StableTimestamp);
+                    var selection = new List<int>();
+                    IReadOnlyList<int> optionCounts;
 
-                    var fileBuilder = fluent.CreateModel(schemaVersion);
-                    try
+                    do
                     {
-                        fileBuilder.SetOwnerHistory(DefaultEditor);
-                        fileBuilder.SetHeaders(
-                            fn =>
-                            {
-                                fn.Name = Path.GetFileName(outputPath);
-                                fn.AuthorName.Add("buildingSMART IDS Test Suite");
-                                fn.Organization.Add("buildingSMART International");
-                                fn.OriginatingSystem = "Xbim.Essentials FluentModelBuilder";
-                                fn.PreprocessorVersion = "Xbim.Ifc";
-                            },
-                            null);
+                        var fluent = new FluentModelBuilder()
+                            .AssignEditor(DefaultEditor)
+                            .UseStableGuids(StableSeed)
+                            .UseStableDateTime(StableTimestamp);
 
-                        fixture.Build(fileBuilder, schemaVersion);
-                        fileBuilder.AssertValid(ValidationFlags.Properties);
-                        fileBuilder.Transaction?.Commit();
-
-                        // Ensure deterministic portable header (no local machine path or wall-clock timestamp)
-                        fileBuilder.Model.Header.FileName.Name = Path.GetFileName(outputPath);
-                        fileBuilder.Model.Header.FileName.TimeStamp = StableTimestamp.ToString("yyyy-MM-ddTHH:mm:ss");
-
-                        using (var fs = File.Create(outputPath))
+                        var fileBuilder = fluent.CreateModel(schemaVersion);
+                        try
                         {
-                            fileBuilder.Model.SaveAsIfc(fs);
+                            fileBuilder.SetOwnerHistory(DefaultEditor);
+                            fileBuilder.SetHeaders(
+                                fn =>
+                                {
+                                    fn.AuthorName.Add("buildingSMART IDS Test Suite");
+                                    fn.Organization.Add("buildingSMART International");
+                                    fn.OriginatingSystem = "Xbim.Essentials FluentModelBuilder";
+                                    fn.PreprocessorVersion = "Xbim.Ifc";
+                                },
+                                null);
+
+                            var ctx = new FixtureBuildContext(fileBuilder, schemaVersion, selection, expandVariations);
+                            fixture.Build(ctx);
+                            optionCounts = ctx.DiscoveredOptionCounts;
+
+                            var variationSegment = string.IsNullOrWhiteSpace(ctx.VariationId) ? "" : $".{ctx.VariationId}";
+                            var outputPath = Path.Combine(testCasesFolder.FullName, $"{relBase}{variationSegment}.{schemaName}.ifc");
+                            var dir = Path.GetDirectoryName(outputPath);
+                            if (!string.IsNullOrEmpty(dir))
+                                Directory.CreateDirectory(dir);
+
+                            fileBuilder.AssertValid(ValidationFlags.Properties);
+                            fileBuilder.Transaction?.Commit();
+
+                            // Ensure deterministic portable header (no local machine path or wall-clock timestamp)
+                            fileBuilder.Model.Header.FileName.Name = Path.GetFileName(outputPath);
+                            fileBuilder.Model.Header.FileName.TimeStamp = StableTimestamp.ToString("yyyy-MM-ddTHH:mm:ss");
+
+                            using (var fs = File.Create(outputPath))
+                            {
+                                fileBuilder.Model.SaveAsIfc(fs);
+                            }
+
+                            Console.WriteLine($"Generated: {fixture.ModelId}{variationSegment}.{schemaName}.ifc");
+                            generatedCount++;
                         }
-                        Console.WriteLine($"Generated: {fixture.ModelId}.{schemaName}.ifc");
-                        generatedCount++;
-                    }
-                    finally
-                    {
-                        fileBuilder.Discard();
-                    }
+                        finally
+                        {
+                            fileBuilder.Discard();
+                        }
+                    } while (FixtureBuildContext.TryAdvance(selection, optionCounts));
                 }
             }
 
             return generatedCount;
+        }
+
+        private static void CleanExistingOutputs(DirectoryInfo testCasesFolder, string relBase, string schemaName)
+        {
+            var exactPath = Path.Combine(testCasesFolder.FullName, $"{relBase}.{schemaName}.ifc");
+            if (File.Exists(exactPath))
+                File.Delete(exactPath);
+
+            var dir = Path.GetDirectoryName(exactPath);
+            var stem = Path.GetFileName(relBase);
+            if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir))
+                return;
+
+            var prefix = $"{stem}.";
+            var suffix = $".{schemaName}.ifc";
+            foreach (var candidate in Directory.GetFiles(dir, $"{stem}.*.{schemaName}.ifc"))
+            {
+                var fileName = Path.GetFileName(candidate);
+                if (!fileName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
+                    !fileName.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                var variation = fileName.Substring(prefix.Length, fileName.Length - prefix.Length - suffix.Length);
+                if (variation.Length > 0 && !variation.Contains('.'))
+                    File.Delete(candidate);
+            }
         }
     }
 }

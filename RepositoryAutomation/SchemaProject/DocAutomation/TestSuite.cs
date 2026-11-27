@@ -59,8 +59,41 @@ namespace SchemaProject.DocAutomation
             var ext = Path.GetExtension(baseFullPath);
             foreach (var schema in model.Schemas)
             {
-                var schemaPath = Path.Combine(dir, $"{stem}.{schema}{ext}");
-                yield return (schema, schemaPath);
+                var exactPath = Path.Combine(dir, $"{stem}.{schema}{ext}");
+                var foundAny = false;
+
+                if (File.Exists(exactPath))
+                {
+                    yield return (schema, exactPath);
+                    foundAny = true;
+                }
+
+                if (Directory.Exists(dir))
+                {
+                    // Discover filesystem variations: <stem>.<variation>.<schema>.ifc (single dot-free variation segment)
+                    var suffix = $".{schema}{ext}";
+                    var prefix = $"{stem}.";
+                    foreach (var candidate in Directory.GetFiles(dir, $"{stem}.*.{schema}{ext}").OrderBy(p => p, StringComparer.OrdinalIgnoreCase))
+                    {
+                        var fileName = Path.GetFileName(candidate);
+                        if (!fileName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
+                            !fileName.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                            continue;
+
+                        var variation = fileName.Substring(prefix.Length, fileName.Length - prefix.Length - suffix.Length);
+                        if (variation.Length > 0 && !variation.Contains('.'))
+                        {
+                            yield return (schema, Path.GetFullPath(candidate));
+                            foundAny = true;
+                        }
+                    }
+                }
+
+                // If neither exact nor varied file exists, yield expected path so validation reports it as missing
+                if (!foundAny)
+                {
+                    yield return (schema, exactPath);
+                }
             }
         }
 
