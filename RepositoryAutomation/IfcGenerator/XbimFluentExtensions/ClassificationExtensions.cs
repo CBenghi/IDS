@@ -101,5 +101,54 @@ namespace IfcGenerator.XbimFluentExtensions
 
             return resource;
         }
+
+        /// <summary>
+        /// Associates a classification using IFC2X3's IfcClassificationNotation / IfcClassificationNotationFacet /
+        /// IfcClassificationItem pattern via IfcRelAssociatesClassification.
+        /// </summary>
+        public static T WithClassificationNotation<T>(
+            this T target,
+            string notationValue,
+            IIfcClassification classification,
+            IModel model,
+            string? title = null)
+            where T : IIfcDefinitionSelect
+        {
+            if (target is null) throw new ArgumentNullException(nameof(target));
+            if (notationValue is null) throw new ArgumentNullException(nameof(notationValue));
+            if (classification is null) throw new ArgumentNullException(nameof(classification));
+            if (model is null) throw new ArgumentNullException(nameof(model));
+
+            if (model.SchemaVersion != XbimSchemaVersion.Ifc2X3)
+                throw new NotSupportedException($"IfcClassificationNotation is only supported in IFC2X3 (got {model.SchemaVersion}).");
+
+            var ifc2x3Classification = (Xbim.Ifc2x3.ExternalReferenceResource.IfcClassification)classification;
+            var ifc2x3Target = (Xbim.Ifc2x3.Kernel.IfcRoot)(object)target;
+
+            var facet = model.Instances.New<Xbim.Ifc2x3.ExternalReferenceResource.IfcClassificationNotationFacet>(f =>
+            {
+                f.NotationValue = notationValue;
+            });
+
+            var notation = model.Instances.New<Xbim.Ifc2x3.ExternalReferenceResource.IfcClassificationNotation>(n =>
+            {
+                n.NotationFacets.Add(facet);
+            });
+
+            model.Instances.New<Xbim.Ifc2x3.ExternalReferenceResource.IfcClassificationItem>(item =>
+            {
+                item.Notation = facet;
+                item.ItemOf = ifc2x3Classification;
+                item.Title = title ?? notationValue;
+            });
+
+            model.Instances.New<Xbim.Ifc2x3.Kernel.IfcRelAssociatesClassification>(rel =>
+            {
+                rel.RelatingClassification = notation;
+                rel.RelatedObjects.Add(ifc2x3Target);
+            });
+
+            return target;
+        }
     }
 }

@@ -208,38 +208,44 @@
       ]
     },
     "classification/multi_entity_classifications": {
-      "source": "static",
+      "source": "generated",
       "path": "classification/multi_entity_classifications.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "classification/project_classification_expected_value": {
-      "source": "static",
+      "source": "generated",
       "path": "classification/project_classification_expected_value.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "classification/project_classification_null_name": {
-      "source": "static",
+      "source": "generated",
       "path": "classification/project_classification_null_name.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "classification/wall_classification_empty_name": {
-      "source": "static",
+      "source": "generated",
       "path": "classification/wall_classification_empty_name.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "classification/wall_overrides_type_classification": {
-      "source": "static",
+      "source": "generated",
       "path": "classification/wall_overrides_type_classification.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/beam_minimal": {
