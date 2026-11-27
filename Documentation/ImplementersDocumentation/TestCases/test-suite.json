@@ -1260,31 +1260,39 @@
       ]
     },
     "shared/refraction_index_42": {
-      "source": "static",
+      "source": "generated",
       "path": "shared/refraction_index_42.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "shared/wall_minimal": {
-      "source": "static",
+      "source": "generated",
       "path": "shared/wall_minimal.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "shared/wall_name_bar": {
-      "source": "static",
+      "source": "generated",
       "path": "shared/wall_name_bar.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "shared/wall_name_foo": {
-      "source": "static",
+      "source": "generated",
       "path": "shared/wall_name_foo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "tolerance/real_neg_1e_7": {
