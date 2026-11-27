@@ -1,16 +1,98 @@
 using System;
 using IfcGenerator.Core;
+using IfcGenerator.XbimFluentExtensions;
 using Xbim.Common.Step21;
 using Xbim.Ifc4.Interfaces;
 
 namespace IfcGenerator.VariantExtensions
 {
     /// <summary>
-    /// Variation-aware entity defaults: preserves null ($) PredefinedType by default
-    /// (matching legacy test files) and expands into NOTDEFINED when --expand-variations is enabled.
+    /// Variation-aware entity defaults and schema-aware PredefinedType / USERDEFINED helpers.
     /// </summary>
     public static class VariantEntityExtensions
     {
+        /// <summary>
+        /// Sets a wall's PredefinedType using schema-appropriate attachment:
+        /// - IFC2X3: IfcWall has no PredefinedType, so attaches an IfcWallType with the PredefinedType.
+        /// - IFC4 / IFC4X3_ADD2: sets directly on IfcWall (default), or via IfcWallType when --expand-variations is enabled.
+        /// </summary>
+        public static IIfcWall WithVariantPredefinedType(this IIfcWall wall, FixtureBuildContext ctx, IfcWallTypeEnum predefinedType)
+        {
+            if (ctx.Schema == XbimSchemaVersion.Ifc2X3)
+            {
+                var wt = ctx.Builder.Factory.WallType(t => t.PredefinedType = predefinedType);
+                return wall.WithType(wt, ctx.Builder.Factory);
+            }
+
+            var mode = ctx.Choose(("direct", AttachmentMode.Direct), ("via_type", AttachmentMode.ViaType));
+            if (mode == AttachmentMode.Direct)
+            {
+                wall.PredefinedType = predefinedType;
+            }
+            else
+            {
+                wall.PredefinedType = null;
+                var wt = ctx.Builder.Factory.WallType(t => t.PredefinedType = predefinedType);
+                wall.WithType(wt, ctx.Builder.Factory);
+            }
+            return wall;
+        }
+
+        /// <summary>
+        /// Sets a wall's USERDEFINED PredefinedType + ObjectType/ElementType using schema-appropriate attachment:
+        /// - IFC2X3: attaches an IfcWallType(PredefinedType=USERDEFINED, ElementType=userDefinedType).
+        /// - IFC4 / IFC4X3_ADD2: sets directly on IfcWall (default), or via IfcWallType when --expand-variations is enabled.
+        /// </summary>
+        public static IIfcWall WithVariantUserDefinedType(this IIfcWall wall, FixtureBuildContext ctx, string userDefinedType)
+        {
+            if (ctx.Schema == XbimSchemaVersion.Ifc2X3)
+            {
+                var wt = ctx.Builder.Factory.WallType(t =>
+                {
+                    t.PredefinedType = IfcWallTypeEnum.USERDEFINED;
+                    t.ElementType = userDefinedType;
+                });
+                return wall.WithType(wt, ctx.Builder.Factory);
+            }
+
+            var mode = ctx.Choose(("direct", AttachmentMode.Direct), ("via_type", AttachmentMode.ViaType));
+            if (mode == AttachmentMode.Direct)
+            {
+                wall.PredefinedType = IfcWallTypeEnum.USERDEFINED;
+                wall.ObjectType = userDefinedType;
+            }
+            else
+            {
+                wall.PredefinedType = null;
+                var wt = ctx.Builder.Factory.WallType(t =>
+                {
+                    t.PredefinedType = IfcWallTypeEnum.USERDEFINED;
+                    t.ElementType = userDefinedType;
+                });
+                wall.WithType(wt, ctx.Builder.Factory);
+            }
+            return wall;
+        }
+
+        /// <summary>
+        /// Sets a slab's PredefinedType directly (default) or via IfcSlabType when --expand-variations is enabled.
+        /// </summary>
+        public static IIfcSlab WithVariantPredefinedType(this IIfcSlab slab, FixtureBuildContext ctx, IfcSlabTypeEnum predefinedType)
+        {
+            var mode = ctx.Choose(("direct", AttachmentMode.Direct), ("via_type", AttachmentMode.ViaType));
+            if (mode == AttachmentMode.Direct)
+            {
+                slab.PredefinedType = predefinedType;
+            }
+            else
+            {
+                slab.PredefinedType = null;
+                var st = ctx.Builder.Factory.SlabType(t => t.PredefinedType = predefinedType);
+                slab.WithType(st, ctx.Builder.Factory);
+            }
+            return slab;
+        }
+
         public static IIfcWall WithDefaultPredefinedType(this IIfcWall wall, FixtureBuildContext ctx)
         {
             if (wall is null) throw new ArgumentNullException(nameof(wall));

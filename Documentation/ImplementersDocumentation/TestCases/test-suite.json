@@ -249,164 +249,191 @@
       ]
     },
     "entity/beam_minimal": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/beam_minimal.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/ifc2x3_flowterminal_air_01": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/ifc2x3_flowterminal_air_01.ifc",
       "schemas": [
         "IFC2X3"
       ]
     },
     "entity/ifc2x3_flowterminal_airterminaltype_diffuser": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/ifc2x3_flowterminal_airterminaltype_diffuser.ifc",
       "schemas": [
         "IFC2X3"
       ]
     },
     "entity/ifc2x3_flowterminal_airterminaltype_diffuser_2": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/ifc2x3_flowterminal_airterminaltype_diffuser_2.ifc",
       "schemas": [
         "IFC2X3"
       ]
     },
     "entity/ifc2x3_flowterminal_airterminaltype_grille": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/ifc2x3_flowterminal_airterminaltype_grille.ifc",
       "schemas": [
         "IFC2X3"
       ]
     },
     "entity/ifc2x3_flowterminal_airterminaltype_unset": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/ifc2x3_flowterminal_airterminaltype_unset.ifc",
       "schemas": [
         "IFC2X3"
       ]
     },
     "entity/ifc2x3_flowterminal_airterminaltype_userdefined": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/ifc2x3_flowterminal_airterminaltype_userdefined.ifc",
       "schemas": [
         "IFC2X3"
       ]
     },
     "entity/ifc2x3_flowterminal_term_01": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/ifc2x3_flowterminal_term_01.ifc",
       "schemas": [
         "IFC2X3"
       ]
     },
     "entity/ifc2x3_wall_minimal": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/ifc2x3_wall_minimal.ifc",
       "schemas": [
         "IFC2X3"
       ]
     },
     "entity/slab_minimal": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/slab_minimal.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/tasktype_userdefined_tasky": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/tasktype_userdefined_tasky.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/wall_inherits_type_predefined_x": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/wall_inherits_type_predefined_x.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/wall_overrides_type_predefined_x": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/wall_overrides_type_predefined_x.ifc",
       "schemas": [
-        "IFC4"
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/wall_partitioning": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/wall_partitioning.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/wall_solidwall": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/wall_solidwall.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/wall_userdefined_bazfoo": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/wall_userdefined_bazfoo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/wall_userdefined_foobar": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/wall_userdefined_foobar.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/wall_userdefined_foobaz": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/wall_userdefined_foobaz.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/wall_userdefined_lowercase_waldo": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/wall_userdefined_lowercase_waldo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/wall_userdefined_waldo": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/wall_userdefined_waldo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/wallstandardcase_minimal": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/wallstandardcase_minimal.ifc",
       "schemas": [
+        "IFC2X3",
         "IFC4"
       ]
     },
     "entity/walltype_elementedwall": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/walltype_elementedwall.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "entity/walltype_userdefined_waldo": {
-      "source": "static",
+      "source": "generated",
       "path": "entity/walltype_userdefined_waldo.ifc",
       "schemas": [
-        "IFC4"
+        "IFC2X3",
+        "IFC4",
+        "IFC4X3_ADD2"
       ]
     },
     "ids/slab_name_waldo": {
