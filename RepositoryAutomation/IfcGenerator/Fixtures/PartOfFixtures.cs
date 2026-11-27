@@ -80,16 +80,6 @@ namespace IfcGenerator.Fixtures
                 });
                 assembly.ContainedIn(space, f);
             });
-            yield return Fixture("partof/assembly_contained_in_space_burrow_12args", Ifc4PlusSchemas, (ctx, f, m, p) =>
-            {
-                var assembly = CreateElementAssembly(ctx, f);
-                var space = f.Space(s =>
-                {
-                    s.ObjectType = "BURROW";
-                    s.PredefinedType = IfcSpaceTypeEnum.USERDEFINED;
-                });
-                assembly.ContainedIn(space, f);
-            });
 
             // Grouping
             yield return Fixture("partof/assembly_grouped_in_group", AllSchemas, (ctx, f, m, p) =>

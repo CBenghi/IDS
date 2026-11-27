@@ -73,8 +73,6 @@ namespace IfcGenerator.Fixtures
                 (w, ctx, f, m) => w.WithVariantMaterialStructure(ctx, "No match"));
             yield return WallFixture("material/wall_material_unnamed", AllSchemas,
                 (w, ctx, f, m) => w.WithVariantMaterialStructure(ctx, "Unnamed"));
-            yield return WallFixture("material/wall_material_unnamed_2", AllSchemas,
-                (w, ctx, f, m) => w.WithVariantMaterialStructure(ctx, "Unnamed"));
 
             // Type inheritance and override
             yield return new WallInheritsTypeMaterialFooFixture();

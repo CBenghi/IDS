@@ -316,13 +316,6 @@
         "IFC2X3"
       ]
     },
-    "entity/ifc2x3_flowterminal_airterminaltype_diffuser_2": {
-      "source": "generated",
-      "path": "entity/ifc2x3_flowterminal_airterminaltype_diffuser_2.ifc",
-      "schemas": [
-        "IFC2X3"
-      ]
-    },
     "entity/ifc2x3_flowterminal_airterminaltype_grille": {
       "source": "generated",
       "path": "entity/ifc2x3_flowterminal_airterminaltype_grille.ifc",
@@ -678,15 +671,6 @@
         "IFC4X3_ADD2"
       ]
     },
-    "material/wall_material_unnamed_2": {
-      "source": "generated",
-      "path": "material/wall_material_unnamed_2.ifc",
-      "schemas": [
-        "IFC2X3",
-        "IFC4",
-        "IFC4X3_ADD2"
-      ]
-    },
     "material/wall_overrides_type_material_foo": {
       "source": "generated",
       "path": "material/wall_overrides_type_material_foo.ifc",
@@ -783,14 +767,6 @@
     "partof/assembly_contained_in_space_burrow": {
       "source": "generated",
       "path": "partof/assembly_contained_in_space_burrow.ifc",
-      "schemas": [
-        "IFC4",
-        "IFC4X3_ADD2"
-      ]
-    },
-    "partof/assembly_contained_in_space_burrow_12args": {
-      "source": "generated",
-      "path": "partof/assembly_contained_in_space_burrow_12args.ifc",
       "schemas": [
         "IFC4",
         "IFC4X3_ADD2"
@@ -1108,27 +1084,9 @@
         "IFC4X3_ADD2"
       ]
     },
-    "property/wall_label_foo_bar_2": {
-      "source": "generated",
-      "path": "property/wall_label_foo_bar_2.ifc",
-      "schemas": [
-        "IFC2X3",
-        "IFC4",
-        "IFC4X3_ADD2"
-      ]
-    },
     "property/wall_label_foo_bar_and_null_prop": {
       "source": "generated",
       "path": "property/wall_label_foo_bar_and_null_prop.ifc",
-      "schemas": [
-        "IFC2X3",
-        "IFC4",
-        "IFC4X3_ADD2"
-      ]
-    },
-    "property/wall_label_foo_bar_single_pset": {
-      "source": "generated",
-      "path": "property/wall_label_foo_bar_single_pset.ifc",
       "schemas": [
         "IFC2X3",
         "IFC4",
@@ -3014,7 +2972,7 @@
     {
       "id": "entity/in_ifc2x3_an_airterminal_predefined_type_resolves_via_the_type_mapping_table_1_2",
       "ids": "entity/ifc2x3_airterminal_diffuser.ids",
-      "ifc": "entity/ifc2x3_flowterminal_airterminaltype_diffuser_2",
+      "ifc": "entity/ifc2x3_flowterminal_airterminaltype_diffuser",
       "description": "In IFC2X3 an AirTerminal predefined type resolves via the type mapping table 1/2",
       "outcomes": [
         {
@@ -3278,7 +3236,7 @@
     {
       "id": "material/material_with_no_data_will_fail_a_value_check",
       "ids": "material/wall_material_foo.ids",
-      "ifc": "material/wall_material_unnamed_2",
+      "ifc": "material/wall_material_unnamed",
       "description": "Material with no data will fail a value check",
       "outcomes": [
         {
@@ -3674,7 +3632,7 @@
     {
       "id": "partof/the_container_predefined_type_must_match_exactly_1_2",
       "ids": "partof/assembly_contained_in_space_warren.ids",
-      "ifc": "partof/assembly_contained_in_space_burrow_12args",
+      "ifc": "partof/assembly_contained_in_space_burrow",
       "description": "The container predefined type must match exactly 1/2",
       "outcomes": [
         {
@@ -4433,7 +4391,7 @@
     {
       "id": "property/all_matching_property_sets_must_satisfy_requirements_1_3",
       "ids": "property/wall_pset_pattern_foo_label.ids",
-      "ifc": "property/wall_label_foo_bar_single_pset",
+      "ifc": "property/wall_label_foo_bar",
       "description": "All matching property sets must satisfy requirements 1/3",
       "outcomes": [
         {
@@ -4796,7 +4754,7 @@
     {
       "id": "property/specifying_a_value_performs_a_case_sensitive_match_1_2",
       "ids": "property/wall_label_foo_equals_bar.ids",
-      "ifc": "property/wall_label_foo_bar_2",
+      "ifc": "property/wall_label_foo_bar",
       "description": "Specifying a value performs a case-sensitive match 1/2",
       "outcomes": [
         {

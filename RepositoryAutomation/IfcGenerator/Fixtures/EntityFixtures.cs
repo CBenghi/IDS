@@ -29,7 +29,6 @@ namespace IfcGenerator.Fixtures
             // IFC2X3 occurrence-type mapping table tests
             yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_air_01", "AIR-01", Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum.NOTDEFINED);
             yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_diffuser", null, Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum.DIFFUSER);
-            yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_diffuser_2", null, Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum.DIFFUSER);
             yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_grille", null, Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum.GRILLE);
             yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_unset", null, Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum.NOTDEFINED);
             yield return new Ifc2x3AirTerminalFixture("entity/ifc2x3_flowterminal_airterminaltype_userdefined", null, Xbim.Ifc2x3.HVACDomain.IfcAirTerminalTypeEnum.USERDEFINED, elementType: "CUSTOM-VENT");

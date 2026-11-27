@@ -431,24 +431,12 @@ Compares domain entities from commit `753845b` (manual) against the matching ent
 
 ### `entity/ifc2x3_flowterminal_airterminaltype_diffuser` (`IFC2X3`)
 - Legacy: `Documentation/ImplementersDocumentation/TestCases/entity/fail-in_ifc2x3_a_user_defined_airterminal_predefined_type_resolves_via_the_type_mapping_table_2_2.ifc`
+- Legacy: `Documentation/ImplementersDocumentation/TestCases/entity/pass-in_ifc2x3_an_airterminal_predefined_type_resolves_via_the_type_mapping_table_1_2.ifc`
 ```step
 /* ORIGINAL */
 #1=IFCFLOWTERMINAL('11C92urGj4PQaK1OBBiGCs',$,$,$,$,$,$,$);
 #2=IFCAIRTERMINALTYPE('2UBRzZtXT2PhMBe36A7LGN',$,$,$,$,$,$,$,$,.DIFFUSER.);
 #3=IFCRELDEFINESBYTYPE('2cocz3LlfB0wld0Eq66x$S',$,$,$,(#1),#2);
-/* GENERATED */
-#19=IFCAIRTERMINALTYPE('0H4H4H8Y8pCm000000000J',#6,$,$,$,$,$,$,$,.DIFFUSER.);
-#20=IFCFLOWTERMINAL('0H4H4H8Y8pCm000000000K',#6,$,$,$,$,$,$);
-#22=IFCRELDEFINESBYTYPE('0H4H4H8Y8pCm000000000M',#6,$,$,(#20),#19);
-```
-
-### `entity/ifc2x3_flowterminal_airterminaltype_diffuser_2` (`IFC2X3`)
-- Legacy: `Documentation/ImplementersDocumentation/TestCases/entity/pass-in_ifc2x3_an_airterminal_predefined_type_resolves_via_the_type_mapping_table_1_2.ifc`
-```step
-/* ORIGINAL */
-#1=IFCFLOWTERMINAL('3DfdUozX589eoywUhuqpni',$,$,$,$,$,$,$);
-#2=IFCAIRTERMINALTYPE('0CxV3poQjDqf1V11SKqYWT',$,$,$,$,$,$,$,$,.DIFFUSER.);
-#3=IFCRELDEFINESBYTYPE('1iA4ifE7v18vYAHPT$6r$_',$,$,$,(#1),#2);
 /* GENERATED */
 #19=IFCAIRTERMINALTYPE('0H4H4H8Y8pCm000000000J',#6,$,$,$,$,$,$,$,.DIFFUSER.);
 #20=IFCFLOWTERMINAL('0H4H4H8Y8pCm000000000K',#6,$,$,$,$,$,$);
@@ -974,22 +962,10 @@ Compares domain entities from commit `753845b` (manual) against the matching ent
 
 ### `material/wall_material_unnamed` (`IFC4`)
 - Legacy: `Documentation/ImplementersDocumentation/TestCases/material/fail-a_prohibited_facet_returns_the_opposite_of_a_required_facet.ifc`
-```step
-/* ORIGINAL */
-#1=IFCWALL('1hqIFTRjfV6AWq_bMtnZwI',$,$,$,$,$,$,$,$);
-#2=IFCMATERIAL('Unnamed',$,$);
-#3=IFCRELASSOCIATESMATERIAL('05rScmOVzMoQXOfbYdtLYj',$,$,$,(#1),#2);
-/* GENERATED */
-#19=IFCWALL('0H4H4H8Y8pCm000000000J',#6,$,$,$,$,$,$,$);
-#21=IFCMATERIAL('Unnamed',$,$);
-#22=IFCRELASSOCIATESMATERIAL('0H4H4H8Y8pCm000000000M',#6,$,$,(#19),#21);
-```
-
-### `material/wall_material_unnamed_2` (`IFC4`)
 - Legacy: `Documentation/ImplementersDocumentation/TestCases/material/fail-material_with_no_data_will_fail_a_value_check.ifc`
 ```step
 /* ORIGINAL */
-#1=IFCWALL('05rScmOVzMoQXOfbYdtLYj',$,$,$,$,$,$,$,$);
+#1=IFCWALL('1hqIFTRjfV6AWq_bMtnZwI',$,$,$,$,$,$,$,$);
 #2=IFCMATERIAL('Unnamed',$,$);
 #3=IFCRELASSOCIATESMATERIAL('05rScmOVzMoQXOfbYdtLYj',$,$,$,(#1),#2);
 /* GENERATED */
@@ -1171,24 +1147,12 @@ Compares domain entities from commit `753845b` (manual) against the matching ent
 ```
 
 ### `partof/assembly_contained_in_space_burrow` (`IFC4`)
+- Legacy: `Documentation/ImplementersDocumentation/TestCases/partof/fail-the_container_predefined_type_must_match_exactly_1_2.ifc`
 - Legacy: `Documentation/ImplementersDocumentation/TestCases/partof/pass-the_container_predefined_type_must_match_exactly_2_2.ifc`
 ```step
 /* ORIGINAL */
 #1=IFCELEMENTASSEMBLY('1hqIFTRjfV6AWq_bMtnZwI',$,$,$,$,$,$,$,$,$);
 #2=IFCSPACE('0eA6m4fELI9QBIhP3wiLAp',$,$,$,'BURROW',$,$,$,$,.USERDEFINED.,$);
-#3=IFCRELCONTAINEDINSPATIALSTRUCTURE('05rScmOVzMoQXOfbYdtLYj',$,$,$,(#1),#2);
-/* GENERATED */
-#13=IFCELEMENTASSEMBLY('0H4H4H8Y8pCm000000000D',#6,$,$,$,$,$,$,$,$);
-#14=IFCSPACE('0H4H4H8Y8pCm000000000E',#6,$,$,'BURROW',$,$,$,$,.USERDEFINED.,$);
-#15=IFCRELCONTAINEDINSPATIALSTRUCTURE('0H4H4H8Y8pCm000000000F',#6,$,$,(#13),#14);
-```
-
-### `partof/assembly_contained_in_space_burrow_12args` (`IFC4`)
-- Legacy: `Documentation/ImplementersDocumentation/TestCases/partof/fail-the_container_predefined_type_must_match_exactly_1_2.ifc`
-```step
-/* ORIGINAL */
-#1=IFCELEMENTASSEMBLY('1hqIFTRjfV6AWq_bMtnZwI',$,$,$,$,$,$,$,$,$);
-#2=IFCSPACE('0eA6m4fELI9QBIhP3wiLAp',$,$,$,'BURROW',$,$,$,$,.USERDEFINED.,$,$);
 #3=IFCRELCONTAINEDINSPATIALSTRUCTURE('05rScmOVzMoQXOfbYdtLYj',$,$,$,(#1),#2);
 /* GENERATED */
 #13=IFCELEMENTASSEMBLY('0H4H4H8Y8pCm000000000D',#6,$,$,$,$,$,$,$,$);
@@ -1766,20 +1730,7 @@ Compares domain entities from commit `753845b` (manual) against the matching ent
 
 ### `property/wall_label_foo_bar` (`IFC4`)
 - Legacy: `Documentation/ImplementersDocumentation/TestCases/property/fail-a_prohibited_facet_returns_the_opposite_of_a_required_facet.ifc`
-```step
-/* ORIGINAL */
-#7=IFCWALL('2nJrDaLQfJ1QPhdJR0o97J',$,$,$,$,$,$,$,$);
-#8=IFCPROPERTYSET('16MocU_IDOF8_x3Iqllz0d',$,'Foo_Bar',$,(#10));
-#9=IFCRELDEFINESBYPROPERTIES('1xdwj8qGXK4hzoNbvMdXJW',$,$,$,(#7),#8);
-#10=IFCPROPERTYSINGLEVALUE('Foo',$,IFCLABEL('Bar'),$);
-/* GENERATED */
-#19=IFCWALL('0H4H4H8Y8pCm000000000J',#6,'Test Wall',$,$,$,$,$,$);
-#21=IFCPROPERTYSET('0H4H4H8Y8pCm000000000L',#6,'Foo_Bar',$,(#23));
-#22=IFCRELDEFINESBYPROPERTIES('0H4H4H8Y8pCm000000000M',#6,$,$,(#19),#21);
-#23=IFCPROPERTYSINGLEVALUE('Foo',$,IFCLABEL('Bar'),$);
-```
-
-### `property/wall_label_foo_bar_2` (`IFC4`)
+- Legacy: `Documentation/ImplementersDocumentation/TestCases/property/pass-all_matching_property_sets_must_satisfy_requirements_1_3.ifc`
 - Legacy: `Documentation/ImplementersDocumentation/TestCases/property/pass-specifying_a_value_performs_a_case_sensitive_match_1_2.ifc`
 ```step
 /* ORIGINAL */
@@ -1788,7 +1739,7 @@ Compares domain entities from commit `753845b` (manual) against the matching ent
 #9=IFCRELDEFINESBYPROPERTIES('1xdwj8qGXK4hzoNbvMdXJW',$,$,$,(#7),#8);
 #10=IFCPROPERTYSINGLEVALUE('Foo',$,IFCLABEL('Bar'),$);
 /* GENERATED */
-#19=IFCWALL('0H4H4H8Y8pCm000000000J',#6,$,$,$,$,$,$,$);
+#19=IFCWALL('0H4H4H8Y8pCm000000000J',#6,'Test Wall',$,$,$,$,$,$);
 #21=IFCPROPERTYSET('0H4H4H8Y8pCm000000000L',#6,'Foo_Bar',$,(#23));
 #22=IFCRELDEFINESBYPROPERTIES('0H4H4H8Y8pCm000000000M',#6,$,$,(#19),#21);
 #23=IFCPROPERTYSINGLEVALUE('Foo',$,IFCLABEL('Bar'),$);
@@ -1809,21 +1760,6 @@ Compares domain entities from commit `753845b` (manual) against the matching ent
 #22=IFCRELDEFINESBYPROPERTIES('0H4H4H8Y8pCm000000000M',#6,$,$,(#19),#21);
 #23=IFCPROPERTYSINGLEVALUE('AnotherProperty',$,$,$);
 #24=IFCPROPERTYSINGLEVALUE('Foo',$,IFCLABEL('Bar'),$);
-```
-
-### `property/wall_label_foo_bar_single_pset` (`IFC4`)
-- Legacy: `Documentation/ImplementersDocumentation/TestCases/property/pass-all_matching_property_sets_must_satisfy_requirements_1_3.ifc`
-```step
-/* ORIGINAL */
-#7=IFCWALL('2nJrDaLQfJ1QPhdJR0o97J',$,$,$,$,$,$,$,$);
-#8=IFCPROPERTYSET('16MocU_IDOF8_x3Iqllz0d',$,'Foo_Bar',$,(#10));
-#9=IFCRELDEFINESBYPROPERTIES('1xdwj8qGXK4hzoNbvMdXJW',$,$,$,(#7),#8);
-#10=IFCPROPERTYSINGLEVALUE('Foo',$,IFCLABEL('Bar'),$);
-/* GENERATED */
-#19=IFCWALL('0H4H4H8Y8pCm000000000J',#6,$,$,$,$,$,$,$);
-#21=IFCPROPERTYSET('0H4H4H8Y8pCm000000000L',#6,'Foo_Bar',$,(#23));
-#22=IFCRELDEFINESBYPROPERTIES('0H4H4H8Y8pCm000000000M',#6,$,$,(#19),#21);
-#23=IFCPROPERTYSINGLEVALUE('Foo',$,IFCLABEL('Bar'),$);
 ```
 
 ### `property/wall_label_foo_baz` (`IFC4`)

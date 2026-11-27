@@ -169,6 +169,9 @@ namespace IfcGenerator.Fixtures
             yield return SpatialFixture("attribute/wall_name_empty", AllSchemas, (ctx, f, m, s) =>
                 f.Wall(w => w.Name = "").WithDefaultPredefinedType(ctx).ContainedIn(s, f));
 
+            yield return SpatialFixture("attribute/wall_name_foobar", AllSchemas, (ctx, f, m, s) =>
+                f.Wall(w => w.Name = "Foobar").WithDefaultPredefinedType(ctx).ContainedIn(s, f));
+
             yield return SpatialFixture("attribute/wall_name_lowercase_foobar", AllSchemas, (ctx, f, m, s) =>
                 f.Wall(w => w.Name = "foobar").WithDefaultPredefinedType(ctx).ContainedIn(s, f));
 

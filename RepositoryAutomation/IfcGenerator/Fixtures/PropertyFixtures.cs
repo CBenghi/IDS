@@ -104,16 +104,18 @@ namespace IfcGenerator.Fixtures
                 (w, ctx, f) => w.WithVariantPropertySingle(ctx, "Foo_Bar", "Foo", new IfcInteger(42)));
             yield return WallFixture("property/wall_label_foo_1", AllSchemas,
                 (w, ctx, f) => w.WithVariantPropertySingle(ctx, "Foo_Bar", "Foo", new IfcLabel("1")));
-            yield return WallFixture("property/wall_label_foo_bar_2", AllSchemas,
-                (w, ctx, f) => w.WithVariantPropertySingle(ctx, "Foo_Bar", "Foo", new IfcLabel("Bar")));
+            yield return WallFixture("property/wall_label_foo_bar", AllSchemas,
+                (w, ctx, f) =>
+                {
+                    w.Name = "Test Wall";
+                    w.WithVariantPropertySingle(ctx, "Foo_Bar", "Foo", new IfcLabel("Bar"));
+                });
             yield return WallFixture("property/wall_label_foo_bar_and_null_prop", AllSchemas,
                 (w, ctx, f) => w.WithVariantProperties(ctx, t =>
                 {
                     t.WithNullPropertySingle("Foo_Bar", "AnotherProperty", f);
                     t.WithPropertySingle("Foo_Bar", "Foo", new IfcLabel("Bar"));
                 }));
-            yield return WallFixture("property/wall_label_foo_bar_single_pset", AllSchemas,
-                (w, ctx, f) => w.WithVariantPropertySingle(ctx, "Foo_Bar", "Foo", new IfcLabel("Bar")));
             yield return WallFixture("property/wall_label_foo_baz", AllSchemas,
                 (w, ctx, f) => w.WithVariantPropertySingle(ctx, "Foo_Bar", "Foo", new IfcLabel("Baz")));
             yield return WallFixture("property/wall_label_foo_empty", AllSchemas,
