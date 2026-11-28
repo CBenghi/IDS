@@ -2,7 +2,7 @@
 
 Test cases in this folder are decoupled into three parts, linked together by [test-suite.json](test-suite.json) (validated against [test-suite.schema.json](test-suite.schema.json)):
 
-1. **IDS specifications** — generated programmatically from [scripts.md](scripts.md) into semantic, prefix-free `.ids` files (e.g. `attribute/required_name.ids`).
+1. **IDS specifications** — generated programmatically from [ids-definitions.md](ids-definitions.md) into semantic, prefix-free `.ids` files (e.g. `attribute/required_name.ids`).
 2. **IFC test models** — generated programmatically across valid IFC schemas (`IFC2X3`, `IFC4`, `IFC4X3_ADD2`) by the fluent IFC generator in `RepositoryAutomation/IfcGenerator/` into semantic, prefix-free `.ifc` files (e.g. `shared/wall_minimal.IFC4.ifc`).
 3. **Expected outcomes** — declared in [test-suite.json](test-suite.json), pairing an IDS file with an IFC model and expected outcome (`pass`, `fail`, `not_applicable`, or `invalid_ids`), optionally scoped per IFC schema.
 
@@ -12,7 +12,7 @@ If possible, contributions to the test suite should come as a Pull Request.
 
 ---
 
-## 1. Authoring IDS specifications (`scripts.md`)
+## 1. Authoring IDS specifications (`ids-definitions.md`)
 
 A documentation script snippet looks like the following:
 
@@ -101,7 +101,7 @@ Run the NUKE build wrapper from the repository root (or inside `RepositoryAutoma
 
 | Target | Purpose |
 | --- | --- |
-| `CreateTestCases` | Generates `.ids` files from `scripts.md` and reports any extra/unscripted `.ids` files as HTML diffs. |
+| `CreateTestCases` | Generates `.ids` files from `ids-definitions.md` and reports any extra/unscripted `.ids` files as HTML diffs. |
 | `GenerateIfcModels` | Generates `.ifc` models for each fixture's `TargetSchemas` intersected with its referencing `.ids` `ifcVersion` schemas, prunes stale out-of-scope `.ifc` files, and runs xBIM `AssertValid` on every file. Pass `--expand-variations` to generate all combinatorial variations. |
 | `ValidateTestSuite` | Validates `test-suite.json`, enforces that every `.ids` and `.ifc` file on disk is covered, rejects stale out-of-scope `.ifc` schema files, and ensures every executable test matches at least one `.ifc` file in its `.ids` `ifcVersion`. |
 | `AuditAllIdsFiles` | Runs `ValidateTestSuite`, IDS XML auditing, and invalid-IDS verification (also executed on every PR by `.github/workflows/check-test-cases.yml`). |
@@ -114,8 +114,8 @@ Example full local workflow after adding or editing a test case:
 .\RepositoryAutomation\build.ps1 AuditAllIdsFiles
 ```
 
-### Converting an existing `.ids` file to `scripts.md` syntax
-If you drop an unscripted `.ids` file into a theme subfolder and run `CreateTestCases`, the output prints an `Extra IDS report generated:` HTML file containing the converted scripting syntax and any diff against your original `.ids`, which you can paste into [scripts.md](scripts.md).
+### Converting an existing `.ids` file to `ids-definitions.md` syntax
+If you drop an unscripted `.ids` file into a theme subfolder and run `CreateTestCases`, the output prints an `Extra IDS report generated:` HTML file containing the converted scripting syntax and any diff against your original `.ids`, which you can paste into [ids-definitions.md](ids-definitions.md).
 
 ---
 

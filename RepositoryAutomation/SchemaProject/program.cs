@@ -82,7 +82,7 @@ class Program
 		if (testCasesFolder is null)
 			return false;
 		Console.WriteLine($"Testcase generation started in: {testCasesFolder.FullName}");
-		FileInfo scriptsFile = new FileInfo(Path.Combine(testCasesFolder.FullName, "scripts.md"));
+		FileInfo scriptsFile = new FileInfo(Path.Combine(testCasesFolder.FullName, "ids-definitions.md"));
 		if (!scriptsFile.Exists)
 		{
 			Message("Scripts file not found. Execution cancelled.", ConsoleColor.Red);
@@ -150,7 +150,7 @@ class Program
 			newIDSs.Count == 0 ? ConsoleColor.Red : ConsoleColor.Green
 			);
 
-		// extra IDSs not generated from scripts.md
+		// extra IDSs not generated from ids-definitions.md
 		if (!delete_ids_first)
 		{
 			foreach (var item in allIDSs.Except(newIDSs))
