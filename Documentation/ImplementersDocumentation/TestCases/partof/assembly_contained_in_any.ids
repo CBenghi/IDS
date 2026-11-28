@@ -5,7 +5,7 @@
     <description>Generated via code automation in the Ids Repository on github.</description>
   </info>
   <specifications>
-    <specification name="IfcElementAssembly contained in any spatial structure" ifcVersion="IFC2X3 IFC4">
+    <specification name="IfcElementAssembly contained in any spatial structure" ifcVersion="IFC2X3 IFC4 IFC4X3_ADD2">
       <applicability maxOccurs="unbounded">
         <entity>
           <name>

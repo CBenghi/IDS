@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using Xbim.Common.Enumerations;
 using Xbim.Common.Step21;
 using Xbim.Ifc;
@@ -12,6 +15,8 @@ namespace IfcGenerator.Core
 {
     public static class FixtureRunner
     {
+        private static readonly string[] AllKnownSchemas = { "IFC2X3", "IFC4", "IFC4X3_ADD2" };
+        private static readonly Regex IfcVersionAttrRegex = new(@"ifcVersion\s*=\s*""([^""]+)""", RegexOptions.Compiled);
         private static readonly Guid StableSeed = new("11111111-2222-3333-4444-555555555555");
         private static readonly DateTime StableTimestamp = new(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
@@ -37,14 +42,27 @@ namespace IfcGenerator.Core
         public static int GenerateAll(DirectoryInfo testCasesFolder, IEnumerable<IIfcFixture> fixtures, bool expandVariations = false)
         {
             var generatedCount = 0;
+            var allowedSchemasByModel = LoadAllowedSchemasByModel(testCasesFolder);
 
             foreach (var fixture in fixtures.OrderBy(f => f.ModelId, StringComparer.Ordinal))
             {
-                foreach (var schemaName in fixture.TargetSchemas)
+                var relBase = fixture.ModelId.Replace('/', Path.DirectorySeparatorChar);
+
+                // Clean all known schema outputs first so previously generated out-of-scope schemas are removed
+                foreach (var knownSchema in AllKnownSchemas)
+                    CleanExistingOutputs(testCasesFolder, relBase, knownSchema);
+
+                IReadOnlyList<string> targetSchemas = fixture.TargetSchemas;
+                if (allowedSchemasByModel.TryGetValue(fixture.ModelId, out var allowedSchemas))
+                {
+                    targetSchemas = fixture.TargetSchemas
+                        .Where(s => allowedSchemas.Contains(s))
+                        .ToList();
+                }
+
+                foreach (var schemaName in targetSchemas)
                 {
                     var schemaVersion = ParseSchema(schemaName);
-                    var relBase = fixture.ModelId.Replace('/', Path.DirectorySeparatorChar);
-                    CleanExistingOutputs(testCasesFolder, relBase, schemaName);
 
                     var selection = new List<int>();
                     IReadOnlyList<int> optionCounts;
@@ -133,6 +151,85 @@ namespace IfcGenerator.Core
                 if (variation.Length > 0 && !variation.Contains('.'))
                     File.Delete(candidate);
             }
+        }
+
+        /// <summary>
+        /// Reads test-suite.json and the referenced .ids files to compute, for each logical model ID,
+        /// the union of IFC schema versions declared in ifcVersion attributes across all associated IDS files.
+        /// </summary>
+        private static Dictionary<string, HashSet<string>> LoadAllowedSchemasByModel(DirectoryInfo testCasesFolder)
+        {
+            var result = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+            var suitePath = Path.Combine(testCasesFolder.FullName, "test-suite.json");
+            if (!File.Exists(suitePath))
+                return result;
+
+            var idsSchemaCache = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+
+            using var doc = JsonDocument.Parse(File.ReadAllText(suitePath));
+            if (!doc.RootElement.TryGetProperty("tests", out var testsEl) || testsEl.ValueKind != JsonValueKind.Array)
+                return result;
+
+            foreach (var testEl in testsEl.EnumerateArray())
+            {
+                if (!testEl.TryGetProperty("ifc", out var ifcEl) || !testEl.TryGetProperty("ids", out var idsEl))
+                    continue;
+
+                var modelId = ifcEl.GetString();
+                var idsRel = idsEl.GetString();
+                if (string.IsNullOrWhiteSpace(modelId) || string.IsNullOrWhiteSpace(idsRel))
+                    continue;
+
+                if (!idsSchemaCache.TryGetValue(idsRel, out var idsSchemas))
+                {
+                    var idsFullPath = Path.Combine(testCasesFolder.FullName, idsRel.Replace('/', Path.DirectorySeparatorChar));
+                    idsSchemas = ParseIdsIfcVersions(idsFullPath);
+                    idsSchemaCache[idsRel] = idsSchemas;
+                }
+
+                if (!result.TryGetValue(modelId, out var modelAllowed))
+                {
+                    modelAllowed = new HashSet<string>(StringComparer.Ordinal);
+                    result[modelId] = modelAllowed;
+                }
+
+                foreach (var schema in idsSchemas)
+                    modelAllowed.Add(schema);
+            }
+
+            return result;
+        }
+
+        private static HashSet<string> ParseIdsIfcVersions(string idsPath)
+        {
+            var schemas = new HashSet<string>(StringComparer.Ordinal);
+            if (!File.Exists(idsPath))
+                return schemas;
+
+            try
+            {
+                var xml = XDocument.Load(idsPath);
+                foreach (var spec in xml.Descendants().Where(e => e.Name.LocalName == "specification"))
+                {
+                    var attr = spec.Attribute("ifcVersion")?.Value;
+                    if (string.IsNullOrWhiteSpace(attr))
+                        continue;
+                    foreach (var token in attr.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+                        schemas.Add(token);
+                }
+            }
+            catch
+            {
+                // Fallback for intentionally malformed invalid_ids XML files
+                var raw = File.ReadAllText(idsPath);
+                foreach (Match match in IfcVersionAttrRegex.Matches(raw))
+                {
+                    foreach (var token in match.Groups[1].Value.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+                        schemas.Add(token);
+                }
+            }
+
+            return schemas;
         }
     }
 }

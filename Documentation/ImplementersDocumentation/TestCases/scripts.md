@@ -14,7 +14,7 @@ Run the `CreateTestCases` build target to regenerate all `.ids` files from this 
 
 ``` ids attribute/boolean_attribute_is_critical.ids
 Boolean attribute IsCritical on IfcTaskTime
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCTASKTIME''
 Requirements:
 Attribute: ''IsCritical''
@@ -51,7 +51,7 @@ Attribute: ''IsMilestone'',''FALSE''
 
 ``` ids attribute/date_edition_date.ids
 Date attribute EditionDate equals 2022-01-01
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCCLASSIFICATION''
 Requirements:
 Attribute: ''EditionDate'',''2022-01-01''
@@ -79,7 +79,7 @@ Attribute: ''Description'',''Foobar''
 
 ``` ids attribute/duration_attribute_schedule_duration.ids
 Duration attribute ScheduleDuration on IfcTaskTime
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCTASKTIME''
 Requirements:
 Attribute: ''ScheduleDuration''
@@ -89,7 +89,7 @@ Attribute: ''ScheduleDuration''
 
 ``` ids attribute/duration_schedule_duration_pt16h.ids
 Duration attribute ScheduleDuration equals PT16H
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCTASKTIME''
 Requirements:
 Attribute: ''ScheduleDuration'',''PT16H''
@@ -108,7 +108,7 @@ Attribute: ''GlobalId'',''1hqIFTRjfV6AWq_bMtnZwI''
 
 ``` ids attribute/identifier_string_over_255_chars.ids
 Identifier attribute exceeding 255 characters
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCPERSON''
 Requirements:
 Attribute: ''Identification'',''123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345_extra_characters''
@@ -118,7 +118,7 @@ Attribute: ''Identification'',''123456789012345678901234567890123456789012345678
 
 ``` ids attribute/integer_number_of_risers_42.ids
 Integer attribute NumberOfRisers equals 42
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCSTAIRFLIGHT''
 Requirements:
 Attribute: ''NumberOfRisers'',''42''
@@ -128,7 +128,7 @@ Attribute: ''NumberOfRisers'',''42''
 
 ``` ids attribute/integer_number_of_risers_float_42_0.ids
 Integer attribute NumberOfRisers with decimal 42.0 (invalid)
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCSTAIRFLIGHT''
 Requirements:
 Attribute: ''NumberOfRisers'',''42.0''
@@ -138,7 +138,7 @@ Attribute: ''NumberOfRisers'',''42.0''
 
 ``` ids attribute/integer_pattern_float_42_3.ids
 Integer attribute matched by pattern with float 42.3 (invalid)
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCSTAIRFLIGHT''
 Requirements:
 Attribute: Pattern(''NumberOfRiser(s)?''),''42.3''
@@ -328,7 +328,7 @@ Attribute: ''RefractionIndex'',''1.2345E3''
 
 ``` ids attribute/object_attribute_task_time.ids
 Object reference attribute TaskTime on IfcTask
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCTASK''
 Requirements:
 Attribute: ''TaskTime''
@@ -338,7 +338,7 @@ Attribute: ''TaskTime''
 
 ``` ids attribute/object_attribute_value_check.ids
 Value check on object reference attribute TaskTime (invalid)
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCTASK''
 Requirements:
 Attribute: ''TaskTime'',''Foobar''
@@ -459,7 +459,7 @@ Classification: Pattern(''\w+''),Pattern(''1.*'')
 
 ``` ids classification/material_any_system_value_1.ids
 IfcMaterial requires classification value 1
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCMATERIAL''
 Requirements:
 Classification: Pattern(''\w+''),''1''
@@ -698,7 +698,7 @@ Entity: ''IFCWALL''
 
 ``` ids entity/tasktype_predefined_type_tasky.ids
 IfcTaskType with user-defined predefined type TASKY
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCTASKTYPE''
 Requirements:
 Entity: ''IFCTASKTYPE'',''TASKY''
@@ -735,7 +735,7 @@ Entity: ''IfcWall''
 
 ``` ids entity/wall_predefined_type_lowercase_solidwall.ids
 IfcWall with lowercase predefined type solidwall
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALL''
 Requirements:
 Entity: ''IFCWALL'',''solidwall''
@@ -745,7 +745,7 @@ Entity: ''IFCWALL'',''solidwall''
 
 ``` ids entity/wall_predefined_type_pattern_foo.ids
 IfcWall predefined type matching FOO.*
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALL''
 Requirements:
 Entity: ''IFCWALL'',Pattern(''FOO.*'')
@@ -755,7 +755,7 @@ Entity: ''IFCWALL'',Pattern(''FOO.*'')
 
 ``` ids entity/wall_predefined_type_solidwall.ids
 IfcWall with SOLIDWALL predefined type
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALL''
 Requirements:
 Entity: ''IFCWALL'',''SOLIDWALL''
@@ -765,7 +765,7 @@ Entity: ''IFCWALL'',''SOLIDWALL''
 
 ``` ids entity/wall_predefined_type_waldo.ids
 IfcWall with user-defined predefined type WALDO
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALL''
 Requirements:
 Entity: ''IFCWALL'',''WALDO''
@@ -775,7 +775,7 @@ Entity: ''IFCWALL'',''WALDO''
 
 ``` ids entity/wall_predefined_type_x.ids
 IfcWall with predefined type X
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALL''
 Requirements:
 Entity: ''IFCWALL'',''X''
@@ -832,7 +832,7 @@ Entity: ''IFCWALLTYPE'',''WALDO''
 
 ``` ids ids/minimal_optional_wall_name_waldo_ifc4.ids
 Optional IfcWall Name equals Waldo (IFC4)
-IFC4
+IFC4 IFC4X3_ADD2
 Optional
 Entity: ''IFCWALL''
 Requirements:
@@ -1002,7 +1002,7 @@ PartOf: ''IFCSPACE'',IFCRELCONTAINEDINSPATIALSTRUCTURE
 
 ``` ids partof/assembly_contained_in_space_burrow.ids
 IfcElementAssembly contained in IfcSpace predefined type BURROW
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCELEMENTASSEMBLY''
 Requirements:
 PartOf: ''IFCSPACE'',''BURROW'',IFCRELCONTAINEDINSPATIALSTRUCTURE
@@ -1012,7 +1012,7 @@ PartOf: ''IFCSPACE'',''BURROW'',IFCRELCONTAINEDINSPATIALSTRUCTURE
 
 ``` ids partof/assembly_contained_in_space_warren.ids
 IfcElementAssembly contained in IfcSpace predefined type WARREN
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCELEMENTASSEMBLY''
 Requirements:
 PartOf: ''IFCSPACE'',''WARREN'',IFCRELCONTAINEDINSPATIALSTRUCTURE
@@ -1058,7 +1058,7 @@ PartOf: ''IFCINVENTORY'',''BUNNARY'',IFCRELASSIGNSTOGROUP
 
 ``` ids partof/assembly_grouped_in_inventory_bunny.ids
 IfcElementAssembly grouped in IfcInventory predefined type BUNNY
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCELEMENTASSEMBLY''
 Requirements:
 PartOf: ''IFCINVENTORY'',''BUNNY'',IFCRELASSIGNSTOGROUP
@@ -1149,7 +1149,7 @@ PartOf: ''IFCBEAM'',IFCRELNESTS
 
 ``` ids partof/discrete_accessory_nested_in_furniture.ids
 IfcDiscreteAccessory nested in IfcFurniture
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCDISCRETEACCESSORY''
 Requirements:
 PartOf: ''IFCFURNITURE'',IFCRELNESTS
@@ -1159,7 +1159,7 @@ PartOf: ''IFCFURNITURE'',IFCRELNESTS
 
 ``` ids partof/discrete_accessory_nested_in_furniture_litterbox.ids
 IfcDiscreteAccessory nested in IfcFurniture predefined type LITTERBOX
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCDISCRETEACCESSORY''
 Requirements:
 PartOf: ''IFCFURNITURE'',''LITTERBOX'',IFCRELNESTS
@@ -1169,7 +1169,7 @@ PartOf: ''IFCFURNITURE'',''LITTERBOX'',IFCRELNESTS
 
 ``` ids partof/discrete_accessory_nested_in_furniture_waterbottle.ids
 IfcDiscreteAccessory nested in IfcFurniture predefined type WATERBOTTLE
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCDISCRETEACCESSORY''
 Requirements:
 PartOf: ''IFCFURNITURE'',''WATERBOTTLE'',IFCRELNESTS
@@ -1179,7 +1179,7 @@ PartOf: ''IFCFURNITURE'',''WATERBOTTLE'',IFCRELNESTS
 
 ``` ids partof/furniture_nested_in_any.ids
 IfcFurniture nested in any entity
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCFURNITURE''
 Requirements:
 PartOf: Pattern(''.*''),IFCRELNESTS
@@ -1189,7 +1189,7 @@ PartOf: Pattern(''.*''),IFCRELNESTS
 
 ``` ids partof/mechanical_fastener_nested_in_furniture.ids
 IfcMechanicalFastener nested in IfcFurniture
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCMECHANICALFASTENER''
 Requirements:
 PartOf: ''IFCFURNITURE'',IFCRELNESTS
@@ -1256,7 +1256,7 @@ Property: ''Custom_Pset'',''Foo'',IFCLABEL
 
 ``` ids property/material_custom_pset_foo_ifc4.ids
 IfcMaterial requires Custom_Pset Foo (IFC4)
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCMATERIAL''
 Requirements:
 Property: ''Custom_Pset'',''Foo'',IFCLABEL
@@ -1276,7 +1276,7 @@ Property: ''Custom_Pset'',''Foo'',IFCLABEL
 
 ``` ids property/project_custom_pset_foo_ifc4.ids
 IfcProject requires Custom_Pset Foo (IFC4)
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCPROJECT''
 Requirements:
 Property: ''Custom_Pset'',''Foo'',IFCLABEL
@@ -1331,7 +1331,7 @@ Property: ''Foo_Bar'',''Foo'',IFCBOOLEAN,''FALSE''
 
 ``` ids property/wall_common_status_demolish.ids
 IfcWall Pset_WallCommon Status equals DEMOLISH
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALL''
 Requirements:
 Property: ''Pset_WallCommon'',''Status'',IFCLABEL,''DEMOLISH''
@@ -1341,7 +1341,7 @@ Property: ''Pset_WallCommon'',''Status'',IFCLABEL,''DEMOLISH''
 
 ``` ids property/wall_common_status_existing.ids
 IfcWall Pset_WallCommon Status equals EXISTING
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALL''
 Requirements:
 Property: ''Pset_WallCommon'',''Status'',IFCLABEL,''EXISTING''
@@ -1351,7 +1351,7 @@ Property: ''Pset_WallCommon'',''Status'',IFCLABEL,''EXISTING''
 
 ``` ids property/wall_common_status_new.ids
 IfcWall Pset_WallCommon Status equals NEW
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALL''
 Requirements:
 Property: ''Pset_WallCommon'',''Status'',IFCLABEL,''NEW''
@@ -1361,7 +1361,7 @@ Property: ''Pset_WallCommon'',''Status'',IFCLABEL,''NEW''
 
 ``` ids property/wall_date_foo_2022_01_01.ids
 IfcWall requires IFCDATE property Foo equals 2022-01-01
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALL''
 Requirements:
 Property: ''Foo_Bar'',''Foo'',IFCDATE,''2022-01-01''
@@ -1371,7 +1371,7 @@ Property: ''Foo_Bar'',''Foo'',IFCDATE,''2022-01-01''
 
 ``` ids property/wall_duration_foo.ids
 IfcWall requires IFCDURATION property Foo
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALL''
 Requirements:
 Property: ''Foo_Bar'',''Foo'',IFCDURATION
@@ -1381,7 +1381,7 @@ Property: ''Foo_Bar'',''Foo'',IFCDURATION
 
 ``` ids property/wall_duration_foo_pt16h.ids
 IfcWall requires IFCDURATION property Foo equals PT16H
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALL''
 Requirements:
 Property: ''Foo_Bar'',''Foo'',IFCDURATION,''PT16H''
@@ -1391,7 +1391,7 @@ Property: ''Foo_Bar'',''Foo'',IFCDURATION,''PT16H''
 
 ``` ids property/wall_identifier_over_255_chars.ids
 IfcWall IFCIDENTIFIER property exceeding 255 characters
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALL''
 Requirements:
 Property: ''Foo_Bar'',''Foo'',IFCIDENTIFIER,''123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345_extra_characters''
@@ -1554,7 +1554,7 @@ Property: ''Foo'',''MyLength'',IFCLENGTHMEASURE
 
 ``` ids property/wall_logical_foo.ids
 IfcWall requires IFCLOGICAL property Foo
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALL''
 Requirements:
 Property: ''Foo_Bar'',''Foo'',IFCLOGICAL
@@ -1709,7 +1709,7 @@ Property: ''Foo_Bar'',''Foo'',IFCLABEL,''Bar''
 ``` ids property/walltype_optional_fire_rating_pattern.ids
 Optional IfcWallType Pset_WallCommon FireRating pattern
 Optional
-IFC4
+IFC4 IFC4X3_ADD2
 Entity: ''IFCWALLTYPE''
 Requirements:
 Property: ''Pset_WallCommon'',''FireRating'',IFCLABEL,Pattern(''(-|[0-9]{2,3})\/(-|[0-9]{2,3})\/(-|[0-9]{2,3})'')

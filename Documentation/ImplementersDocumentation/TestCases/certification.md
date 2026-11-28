@@ -17,16 +17,15 @@ The IDS Implementers Documentation test suite is designed to be **machine-readab
 ## Resolution & Execution Contract
 
 ### 1. Base directory
-All relative paths in [test-suite.json](test-suite.json) (`tests[].ids` and `models.<id>.path`) are resolved relative to the directory containing `test-suite.json` (`Documentation/ImplementersDocumentation/TestCases/`).
+All relative paths and logical model stems in [test-suite.json](test-suite.json) (`tests[].ids` and `tests[].ifc`) are resolved relative to the directory containing `test-suite.json` (`Documentation/ImplementersDocumentation/TestCases/`).
 
 ### 2. Resolving IFC files on disk
-For a test's referenced model `model = suite.models[test.ifc]`:
-- If `model.source == "static"`: the file is `<baseDir>/<model.path>`.
-- If `model.source == "generated"`: strip the `.ifc` extension from `model.path` to obtain `<stem>` (e.g. `material/wall_material_foo`). For each `schema` in `model.schemas`, discover all matching files on disk:
+For a test's referenced logical model stem `stem = test.ifc` (e.g. `material/wall_material_foo`) and each candidate `schema`:
+- Discover all matching files on disk:
   1. `<baseDir>/<stem>.<schema>.ifc` (default 1:1 baseline file), and/or
   2. `<baseDir>/<stem>.<variation>.<schema>.ifc`, where `<variation>` is a non-empty single segment containing **no `.` characters** (produced when `--expand-variations` is enabled).
 
-Every discovered file for `(model, schema)` is an independent test execution and **must** satisfy the resolved expected outcome for `schema`.
+If a model legitimately does not support a given schema (e.g. an `IFC4+`-only construct such as `IfcMaterialConstituentSet` or `IfcDate`), no file exists on disk for that schema and it is skipped; every test must still resolve to at least one `.ifc` file overall. Every discovered file for `(stem, schema)` is an independent test execution and **must** satisfy the resolved expected outcome for `schema`.
 
 ### 3. `ifcVersion` schema scoping
 For each test, inspect the `ifcVersion` attribute(s) on `<specification>` in the `.ids` file (space-separated tokens from `{IFC2X3, IFC4, IFC4X3_ADD2}`).
@@ -58,7 +57,7 @@ suite = json.loads((base_dir / "test-suite.json").read_text(encoding="utf-8"))
 
 for test in suite["tests"]:
     ids_path = base_dir / test["ids"]
-    model = suite["models"][test["ifc"]]
+    model_stem = test["ifc"]  # e.g. "material/wall_material_foo"
 
     # 1. Handle intentionally invalid IDS files first
     if any(o["expected"] == "invalid_ids" for o in test["outcomes"]):
@@ -67,13 +66,11 @@ for test in suite["tests"]:
 
     # 2. Valid IDS: read declared ifcVersion schemas from <specification ifcVersion="...">
     assert validate_ids(ids_path) is True, f"{test['id']}: expected valid IDS"
-    ids_schemas = parse_ids_ifc_versions(ids_path)  # e.g. {"IFC2X3", "IFC4"}
+    ids_schemas = parse_ids_ifc_versions(ids_path)  # e.g. ["IFC2X3", "IFC4", "IFC4X3_ADD2"]
 
-    # 3. Only test schemas present in BOTH the model and the IDS ifcVersion
-    schemas_to_test = [s for s in model["schemas"] if s in ids_schemas]
-
-    for schema in schemas_to_test:
-        # 4. Resolve expected outcome (schema-specific entry overrides default fallback)
+    tested_any = False
+    for schema in ids_schemas:
+        # 3. Resolve expected outcome (schema-specific entry overrides default fallback)
         outcome = (
             find_outcome(test["outcomes"], ifc_schema=schema)
             or find_outcome(test["outcomes"], ifc_schema=None)
@@ -82,23 +79,24 @@ for test in suite["tests"]:
             continue
         expected = outcome["expected"]  # "pass" | "fail"
 
-        # 5. Discover all IFC files for (model, schema), including expanded variations
-        ifc_files = resolve_model_files(base_dir, model, schema)
-        assert len(ifc_files) >= 1, f"No IFC files found for {test['ifc']} ({schema})"
+        # 4. Discover all IFC files for (model_stem, schema), including expanded variations
+        ifc_files = resolve_model_files(base_dir, model_stem, schema)
+        if not ifc_files:
+            continue  # fixture does not apply to this schema (e.g. IFC4+-only construct)
 
-        # 6. Execute IDS check against every discovered file (baseline and all variations)
+        # 5. Execute IDS check against every discovered file (baseline and all variations)
         for ifc_path in ifc_files:
+            tested_any = True
             actual = run_ids_checker(ids_path, ifc_path)  # -> "pass" | "fail"
             assert actual == expected, (
                 f"{test['id']} [{schema}] ({ifc_path.name}): expected {expected}, got {actual}"
             )
 
+    assert tested_any, f"No IFC files executed for {test['id']} ({model_stem})"
 
-def resolve_model_files(base_dir: Path, model: dict, schema: str) -> list[Path]:
-    if model["source"] == "static":
-        return [base_dir / model["path"]]
 
-    stem_path = (base_dir / model["path"]).with_suffix("")  # strip ".ifc"
+def resolve_model_files(base_dir: Path, model_stem: str, schema: str) -> list[Path]:
+    stem_path = base_dir / model_stem
     folder = stem_path.parent
     stem = stem_path.name
     files = []

@@ -39,7 +39,7 @@ The first line is always interpreted as the title of the IDS and the name of the
 
 ### Schemas
 If the following line is a sequence of `IFC2X3`, `IFC4`, and `IFC4X3_ADD2` tokens, in any order, it defines the `ifcVersion` schemas for the specification.
-This line is optional; when omitted, the default schemas of the IDS are `IFC2X3 IFC4`. Note that capitalization matters.
+This line is optional; when omitted, the default schemas of the IDS are `IFC2X3 IFC4 IFC4X3_ADD2`. Note that capitalization matters.
 
 ### Applicability cardinality
 If the following line is one of `Optional`, `Required`, or `Prohibited`, it defines the cardinality for the applicability of the IDS.
@@ -72,10 +72,16 @@ All canonical IFC models are generated deterministically from C# fixtures built 
 
 ## 3. Registering tests in `test-suite.json`
 
-Every `.ids` and `.ifc` file in `Documentation/ImplementersDocumentation/TestCases/` must be referenced in [test-suite.json](test-suite.json) — uncovered files or broken references are treated as hard validation errors.
+Every `.ids` and `.ifc` file in `Documentation/ImplementersDocumentation/TestCases/` must be referenced by an entry in [test-suite.json](test-suite.json) — uncovered files or broken references are treated as hard validation errors.
 
-1. Add or reuse an entry under `"models"` with `"source": "generated"`, `"path": "<theme>/<stem>.ifc"`, and `"schemas": [...]`.
-2. Add an entry under `"tests"` with a unique `"id"`, `"ids"` path, `"ifc"` model ID, optional `"description"`, and `"outcomes"` array (`expected`: `pass` | `fail` | `not_applicable` | `invalid_ids`, with optional `"ifcSchema"` if outcomes differ by schema).
+Add an entry under `"tests"` with:
+- a unique `"id"`,
+- `"ids"` — relative `.ids` path,
+- `"ifc"` — logical model stem matching the fixture's `ModelId` (e.g. `"shared/wall_minimal"`, which resolves on disk to `<ifc>.<schema>.ifc` or `<ifc>.<variation>.<schema>.ifc`),
+- optional `"description"`, and
+- `"outcomes"` — array of `{ "expected": "pass" | "fail" | "not_applicable" | "invalid_ids", "ifcSchema"?: ... }`.
+
+`GenerateIfcModels` automatically intersects each fixture's `TargetSchemas` with the `ifcVersion` schemas declared in its associated `.ids` files, so no separate `"models"` table needs to be maintained in `test-suite.json`.
 
 ---
 
@@ -94,7 +100,7 @@ Run the NUKE build wrapper from the repository root (or inside `RepositoryAutoma
 | Target | Purpose |
 | --- | --- |
 | `CreateTestCases` | Generates `.ids` files from `scripts.md` and reports any extra/unscripted `.ids` files as HTML diffs. |
-| `GenerateIfcModels` | Generates all `.ifc` models across their target schemas and runs xBIM `AssertValid` on every file. Pass `--expand-variations` to generate all combinatorial variations. |
+| `GenerateIfcModels` | Generates `.ifc` models for each fixture's `TargetSchemas` intersected with its referencing `.ids` `ifcVersion` schemas, prunes stale out-of-scope `.ifc` files, and runs xBIM `AssertValid` on every file. Pass `--expand-variations` to generate all combinatorial variations. |
 | `ValidateTestSuite` | Validates `test-suite.json` against `test-suite.schema.json` and enforces that every `.ids` and `.ifc` file on disk is covered and valid. |
 | `AuditAllIdsFiles` | Runs `ValidateTestSuite`, IDS XML auditing, and invalid-IDS verification (also executed on every PR by `.github/workflows/check-test-cases.yml`). |
 

@@ -18,20 +18,19 @@ namespace SchemaProject.DocAutomation
             "invalid_ids"
         };
 
-        private static readonly HashSet<string> ValidSchemas = new(StringComparer.Ordinal)
+        private static readonly string[] ValidSchemasOrdered =
         {
             "IFC2X3",
             "IFC4",
             "IFC4X3_ADD2"
         };
 
+        private static readonly HashSet<string> ValidSchemas = new(ValidSchemasOrdered, StringComparer.Ordinal);
+
         private static readonly Regex FileSchemaRegex = new(@"FILE_SCHEMA\s*\(\('([^']+)'\)\)", RegexOptions.Compiled);
 
         [JsonPropertyName("version")]
         public string Version { get; set; } = "";
-
-        [JsonPropertyName("models")]
-        public Dictionary<string, IfcModelEntry> Models { get; set; } = new();
 
         [JsonPropertyName("tests")]
         public List<TestCaseEntry> Tests { get; set; } = new();
@@ -45,54 +44,37 @@ namespace SchemaProject.DocAutomation
             });
         }
 
-        public static IEnumerable<(string Schema, string FullPath)> ResolveModelFiles(DirectoryInfo testCasesFolder, IfcModelEntry model)
+        /// <summary>
+        /// Discovers all concrete .ifc files on disk for a logical model stem (e.g. "shared/wall_minimal"):
+        /// matches &lt;stem&gt;.&lt;schema&gt;.ifc and/or &lt;stem&gt;.&lt;variation&gt;.&lt;schema&gt;.ifc across all supported schemas.
+        /// </summary>
+        public static IEnumerable<(string Schema, string FullPath)> ResolveModelFiles(DirectoryInfo testCasesFolder, string modelId)
         {
-            var baseFullPath = Path.GetFullPath(Path.Combine(testCasesFolder.FullName, model.Path.Replace('/', Path.DirectorySeparatorChar)));
-            if (string.Equals(model.Source, "static", StringComparison.OrdinalIgnoreCase))
-            {
-                yield return (model.Schemas.FirstOrDefault() ?? "", baseFullPath);
-                yield break;
-            }
-
+            var baseFullPath = Path.GetFullPath(Path.Combine(testCasesFolder.FullName, modelId.Replace('/', Path.DirectorySeparatorChar)));
             var dir = Path.GetDirectoryName(baseFullPath) ?? testCasesFolder.FullName;
-            var stem = Path.GetFileNameWithoutExtension(baseFullPath);
-            var ext = Path.GetExtension(baseFullPath);
-            foreach (var schema in model.Schemas)
+            var stem = Path.GetFileName(baseFullPath);
+            if (!Directory.Exists(dir))
+                yield break;
+
+            foreach (var schema in ValidSchemasOrdered)
             {
-                var exactPath = Path.Combine(dir, $"{stem}.{schema}{ext}");
-                var foundAny = false;
-
+                var exactPath = Path.Combine(dir, $"{stem}.{schema}.ifc");
                 if (File.Exists(exactPath))
-                {
                     yield return (schema, exactPath);
-                    foundAny = true;
-                }
 
-                if (Directory.Exists(dir))
+                // Discover filesystem variations: <stem>.<variation>.<schema>.ifc (single dot-free variation segment)
+                var suffix = $".{schema}.ifc";
+                var prefix = $"{stem}.";
+                foreach (var candidate in Directory.GetFiles(dir, $"{stem}.*.{schema}.ifc").OrderBy(p => p, StringComparer.OrdinalIgnoreCase))
                 {
-                    // Discover filesystem variations: <stem>.<variation>.<schema>.ifc (single dot-free variation segment)
-                    var suffix = $".{schema}{ext}";
-                    var prefix = $"{stem}.";
-                    foreach (var candidate in Directory.GetFiles(dir, $"{stem}.*.{schema}{ext}").OrderBy(p => p, StringComparer.OrdinalIgnoreCase))
-                    {
-                        var fileName = Path.GetFileName(candidate);
-                        if (!fileName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
-                            !fileName.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
-                            continue;
+                    var fileName = Path.GetFileName(candidate);
+                    if (!fileName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
+                        !fileName.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                        continue;
 
-                        var variation = fileName.Substring(prefix.Length, fileName.Length - prefix.Length - suffix.Length);
-                        if (variation.Length > 0 && !variation.Contains('.'))
-                        {
-                            yield return (schema, Path.GetFullPath(candidate));
-                            foundAny = true;
-                        }
-                    }
-                }
-
-                // If neither exact nor varied file exists, yield expected path so validation reports it as missing
-                if (!foundAny)
-                {
-                    yield return (schema, exactPath);
+                    var variation = fileName.Substring(prefix.Length, fileName.Length - prefix.Length - suffix.Length);
+                    if (variation.Length > 0 && !variation.Contains('.'))
+                        yield return (schema, Path.GetFullPath(candidate));
                 }
             }
         }
@@ -140,26 +122,8 @@ namespace SchemaProject.DocAutomation
             var referencedIdsFullPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var referencedIfcFullPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var referencedModels = new HashSet<string>(StringComparer.Ordinal);
+            var modelFilesCache = new Dictionary<string, List<(string Schema, string FullPath)>>(StringComparer.Ordinal);
             var seenTestIds = new HashSet<string>(StringComparer.Ordinal);
-
-            // Validate models
-            foreach (var (modelId, model) in suite.Models)
-            {
-                if (model.Source is not ("static" or "generated"))
-                    result.Errors.Add($"Model '{modelId}' has invalid source '{model.Source}'.");
-
-                if (string.IsNullOrWhiteSpace(model.Path))
-                    result.Errors.Add($"Model '{modelId}' has an empty path.");
-
-                if (model.Schemas.Count == 0)
-                    result.Errors.Add($"Model '{modelId}' declares no schemas.");
-
-                foreach (var schema in model.Schemas)
-                {
-                    if (!ValidSchemas.Contains(schema))
-                        result.Errors.Add($"Model '{modelId}' declares unsupported schema '{schema}'.");
-                }
-            }
 
             // Validate tests
             foreach (var test in suite.Tests)
@@ -187,14 +151,19 @@ namespace SchemaProject.DocAutomation
                 }
 
                 // Validate IFC model reference
-                IfcModelEntry? model = null;
-                if (string.IsNullOrWhiteSpace(test.Ifc) || !suite.Models.TryGetValue(test.Ifc, out model))
+                List<(string Schema, string FullPath)>? modelFiles = null;
+                if (string.IsNullOrWhiteSpace(test.Ifc))
                 {
-                    result.Errors.Add($"Test '{test.Id}' references unknown IFC model: '{test.Ifc}'.");
+                    result.Errors.Add($"Test '{test.Id}' has an empty ifc model stem.");
                 }
                 else
                 {
                     referencedModels.Add(test.Ifc);
+                    if (!modelFilesCache.TryGetValue(test.Ifc, out modelFiles))
+                    {
+                        modelFiles = ResolveModelFiles(testCasesFolder, test.Ifc).ToList();
+                        modelFilesCache[test.Ifc] = modelFiles;
+                    }
                 }
 
                 // Validate outcomes
@@ -226,42 +195,38 @@ namespace SchemaProject.DocAutomation
                     }
                 }
 
-                if (model is not null && !hasDefaultOutcome)
+                if (modelFiles is not null && !hasDefaultOutcome)
                 {
-                    foreach (var schema in model.Schemas)
+                    foreach (var schema in modelFiles.Select(m => m.Schema).Distinct(StringComparer.Ordinal))
                     {
                         if (!explicitSchemas.Contains(schema))
-                            result.Errors.Add($"Test '{test.Id}' has no outcome covering model schema '{schema}'.");
+                            result.Errors.Add($"Test '{test.Id}' has no outcome covering discovered model schema '{schema}'.");
                     }
                 }
             }
 
-            // Validate concrete IFC files and STEP FILE_SCHEMA headers for all models
-            foreach (var (modelId, model) in suite.Models)
+            // Validate concrete IFC files and STEP FILE_SCHEMA headers for all referenced models
+            foreach (var modelId in referencedModels.OrderBy(m => m, StringComparer.Ordinal))
             {
-                var isCoveredByTest = referencedModels.Contains(modelId);
-                if (!isCoveredByTest)
-                    result.Errors.Add($"Unreferenced model in test-suite.json (not covered by any test): '{modelId}'.");
-
-                foreach (var (declaredSchema, fullPath) in ResolveModelFiles(testCasesFolder, model))
+                var files = modelFilesCache[modelId];
+                if (files.Count == 0)
                 {
-                    if (isCoveredByTest)
-                        referencedIfcFullPaths.Add(fullPath);
+                    result.Errors.Add($"Model '{modelId}' has no matching .ifc files on disk.");
+                    continue;
+                }
 
-                    if (!File.Exists(fullPath))
-                    {
-                        result.Errors.Add($"Model '{modelId}' ({declaredSchema}) references missing IFC file: {fullPath}");
-                        continue;
-                    }
+                foreach (var (filenameSchema, fullPath) in files)
+                {
+                    referencedIfcFullPaths.Add(fullPath);
 
                     var actualSchema = ReadIfcFileSchema(fullPath);
                     if (actualSchema is null)
                     {
                         result.Errors.Add($"Model '{modelId}' IFC file has no readable FILE_SCHEMA header: {fullPath}");
                     }
-                    else if (!string.Equals(actualSchema, declaredSchema, StringComparison.Ordinal))
+                    else if (!string.Equals(actualSchema, filenameSchema, StringComparison.Ordinal))
                     {
-                        result.Errors.Add($"Model '{modelId}' schema mismatch: test-suite.json declares '{declaredSchema}', IFC header has '{actualSchema}' ({fullPath}).");
+                        result.Errors.Add($"Model '{modelId}' schema mismatch: filename declares '{filenameSchema}', IFC header has '{actualSchema}' ({fullPath}).");
                     }
                 }
             }
@@ -292,25 +257,13 @@ namespace SchemaProject.DocAutomation
             }
 
             result.TestCount = suite.Tests.Count;
-            result.ModelCount = suite.Models.Count;
+            result.ModelCount = referencedModels.Count;
             result.ReferencedIdsCount = referencedIdsFullPaths.Count;
             result.UnreferencedIdsCount = unreferencedIds.Count;
             result.UnreferencedIfcCount = unreferencedIfc.Count;
 
             return result;
         }
-    }
-
-    public class IfcModelEntry
-    {
-        [JsonPropertyName("source")]
-        public string Source { get; set; } = "static";
-
-        [JsonPropertyName("path")]
-        public string Path { get; set; } = "";
-
-        [JsonPropertyName("schemas")]
-        public List<string> Schemas { get; set; } = new();
     }
 
     public class TestCaseEntry
