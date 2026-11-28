@@ -8,6 +8,8 @@ Test cases in this folder are decoupled into three parts, linked together by [te
 
 If possible, contributions to the test suite should come as a Pull Request.
 
+> **Instrumenting a test runner / certification harness?** See [certification.md](certification.md) for the `test-suite.json` resolution rules, `ifcVersion` scoping, expected-outcome semantics, and reference pseudocode.
+
 ---
 
 ## 1. Authoring IDS specifications (`scripts.md`)
