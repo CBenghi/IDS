@@ -43,6 +43,7 @@ namespace IfcGenerator.Core
         {
             var generatedCount = 0;
             var allowedSchemasByModel = LoadAllowedSchemasByModel(testCasesFolder);
+            var fixtureErrors = new List<string>();
 
             foreach (var fixture in fixtures.OrderBy(f => f.ModelId, StringComparer.Ordinal))
             {
@@ -52,12 +53,22 @@ namespace IfcGenerator.Core
                 foreach (var knownSchema in AllKnownSchemas)
                     CleanExistingOutputs(testCasesFolder, relBase, knownSchema);
 
-                IReadOnlyList<string> targetSchemas = fixture.TargetSchemas;
-                if (allowedSchemasByModel.TryGetValue(fixture.ModelId, out var allowedSchemas))
+                if (!allowedSchemasByModel.TryGetValue(fixture.ModelId, out var allowedSchemas))
                 {
-                    targetSchemas = fixture.TargetSchemas
-                        .Where(s => allowedSchemas.Contains(s))
-                        .ToList();
+                    fixtureErrors.Add($"Fixture '{fixture.ModelId}' is not referenced by any test in test-suite.json.");
+                    continue;
+                }
+
+                var targetSchemas = fixture.TargetSchemas
+                    .Where(s => allowedSchemas.Contains(s))
+                    .ToList();
+
+                if (targetSchemas.Count == 0)
+                {
+                    fixtureErrors.Add(
+                        $"Fixture '{fixture.ModelId}' produced 0 files: no overlap between TargetSchemas ([{string.Join(", ", fixture.TargetSchemas)}]) " +
+                        $"and referencing IDS ifcVersion schemas ([{string.Join(", ", allowedSchemas.OrderBy(s => s, StringComparer.Ordinal))}]).");
+                    continue;
                 }
 
                 foreach (var schemaName in targetSchemas)
@@ -123,6 +134,9 @@ namespace IfcGenerator.Core
                     } while (FixtureBuildContext.TryAdvance(selection, optionCounts));
                 }
             }
+
+            if (fixtureErrors.Count > 0)
+                throw new InvalidOperationException("IFC fixture generation failed with configuration errors:\n- " + string.Join("\n- ", fixtureErrors));
 
             return generatedCount;
         }

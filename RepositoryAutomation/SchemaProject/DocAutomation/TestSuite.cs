@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 
 namespace SchemaProject.DocAutomation
 {
@@ -28,6 +29,7 @@ namespace SchemaProject.DocAutomation
         private static readonly HashSet<string> ValidSchemas = new(ValidSchemasOrdered, StringComparer.Ordinal);
 
         private static readonly Regex FileSchemaRegex = new(@"FILE_SCHEMA\s*\(\('([^']+)'\)\)", RegexOptions.Compiled);
+        private static readonly Regex IfcVersionAttrRegex = new(@"ifcVersion\s*=\s*""([^""]+)""", RegexOptions.Compiled);
 
         [JsonPropertyName("version")]
         public string Version { get; set; } = "";
@@ -92,6 +94,37 @@ namespace SchemaProject.DocAutomation
             return null;
         }
 
+        public static HashSet<string> ParseIdsIfcVersions(string idsFullPath)
+        {
+            var schemas = new HashSet<string>(StringComparer.Ordinal);
+            if (!File.Exists(idsFullPath))
+                return schemas;
+
+            try
+            {
+                var xml = XDocument.Load(idsFullPath);
+                foreach (var spec in xml.Descendants().Where(e => e.Name.LocalName == "specification"))
+                {
+                    var attr = spec.Attribute("ifcVersion")?.Value;
+                    if (string.IsNullOrWhiteSpace(attr))
+                        continue;
+                    foreach (var token in attr.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+                        schemas.Add(token);
+                }
+            }
+            catch
+            {
+                var raw = File.ReadAllText(idsFullPath);
+                foreach (Match match in IfcVersionAttrRegex.Matches(raw))
+                {
+                    foreach (var token in match.Groups[1].Value.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+                        schemas.Add(token);
+                }
+            }
+
+            return schemas;
+        }
+
         public static TestSuiteValidationResult Validate(DirectoryInfo testCasesFolder)
         {
             var result = new TestSuiteValidationResult();
@@ -123,6 +156,8 @@ namespace SchemaProject.DocAutomation
             var referencedIfcFullPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var referencedModels = new HashSet<string>(StringComparer.Ordinal);
             var modelFilesCache = new Dictionary<string, List<(string Schema, string FullPath)>>(StringComparer.Ordinal);
+            var idsSchemasCache = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+            var allowedSchemasByModel = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
             var seenTestIds = new HashSet<string>(StringComparer.Ordinal);
 
             // Validate tests
@@ -138,6 +173,7 @@ namespace SchemaProject.DocAutomation
                     result.Errors.Add($"Duplicate test id: '{test.Id}'.");
 
                 // Validate IDS reference
+                HashSet<string>? idsSchemas = null;
                 if (string.IsNullOrWhiteSpace(test.Ids))
                 {
                     result.Errors.Add($"Test '{test.Id}' has an empty ids path.");
@@ -147,7 +183,17 @@ namespace SchemaProject.DocAutomation
                     var idsFullPath = Path.GetFullPath(Path.Combine(testCasesFolder.FullName, test.Ids.Replace('/', Path.DirectorySeparatorChar)));
                     referencedIdsFullPaths.Add(idsFullPath);
                     if (!File.Exists(idsFullPath))
+                    {
                         result.Errors.Add($"Test '{test.Id}' references missing IDS file: {test.Ids}");
+                    }
+                    else
+                    {
+                        if (!idsSchemasCache.TryGetValue(idsFullPath, out idsSchemas))
+                        {
+                            idsSchemas = ParseIdsIfcVersions(idsFullPath);
+                            idsSchemasCache[idsFullPath] = idsSchemas;
+                        }
+                    }
                 }
 
                 // Validate IFC model reference
@@ -163,6 +209,17 @@ namespace SchemaProject.DocAutomation
                     {
                         modelFiles = ResolveModelFiles(testCasesFolder, test.Ifc).ToList();
                         modelFilesCache[test.Ifc] = modelFiles;
+                    }
+
+                    if (idsSchemas is not null)
+                    {
+                        if (!allowedSchemasByModel.TryGetValue(test.Ifc, out var modelAllowed))
+                        {
+                            modelAllowed = new HashSet<string>(StringComparer.Ordinal);
+                            allowedSchemasByModel[test.Ifc] = modelAllowed;
+                        }
+                        foreach (var s in idsSchemas)
+                            modelAllowed.Add(s);
                     }
                 }
 
@@ -203,6 +260,41 @@ namespace SchemaProject.DocAutomation
                             result.Errors.Add($"Test '{test.Id}' has no outcome covering discovered model schema '{schema}'.");
                     }
                 }
+
+                // Verify that every non-invalid_ids test with executable (pass/fail) outcomes matches >= 1 IFC file in its IDS ifcVersion
+                var isInvalidIdsTest = test.Outcomes.Any(o => string.Equals(o.Expected, "invalid_ids", StringComparison.Ordinal));
+                var hasExecutableOutcome = test.Outcomes.Any(o =>
+                    string.Equals(o.Expected, "pass", StringComparison.Ordinal) ||
+                    string.Equals(o.Expected, "fail", StringComparison.Ordinal));
+
+                if (!isInvalidIdsTest && hasExecutableOutcome && idsSchemas is not null && modelFiles is not null)
+                {
+                    var modelSchemaSet = new HashSet<string>(modelFiles.Select(m => m.Schema), StringComparer.Ordinal);
+                    var defaultOutcome = test.Outcomes.FirstOrDefault(o => string.IsNullOrWhiteSpace(o.IfcSchema));
+
+                    var hasExecutableMatch = false;
+                    foreach (var schema in idsSchemas)
+                    {
+                        if (!modelSchemaSet.Contains(schema))
+                            continue;
+                        var resolved = test.Outcomes.FirstOrDefault(o => string.Equals(o.IfcSchema, schema, StringComparison.Ordinal))
+                            ?? defaultOutcome;
+                        if (resolved is not null &&
+                            (string.Equals(resolved.Expected, "pass", StringComparison.Ordinal) ||
+                             string.Equals(resolved.Expected, "fail", StringComparison.Ordinal)))
+                        {
+                            hasExecutableMatch = true;
+                            break;
+                        }
+                    }
+
+                    if (!hasExecutableMatch)
+                    {
+                        result.Errors.Add(
+                            $"Test '{test.Id}' has no executable IFC file matching its IDS ifcVersion ([{string.Join(", ", idsSchemas.OrderBy(s => s, StringComparer.Ordinal))}]) " +
+                            $"for model '{test.Ifc}' (found on disk: [{string.Join(", ", modelSchemaSet.OrderBy(s => s, StringComparer.Ordinal))}]).");
+                    }
+                }
             }
 
             // Validate concrete IFC files and STEP FILE_SCHEMA headers for all referenced models
@@ -215,9 +307,19 @@ namespace SchemaProject.DocAutomation
                     continue;
                 }
 
+                allowedSchemasByModel.TryGetValue(modelId, out var allowedSchemas);
+
                 foreach (var (filenameSchema, fullPath) in files)
                 {
                     referencedIfcFullPaths.Add(fullPath);
+
+                    if (allowedSchemas is not null && allowedSchemas.Count > 0 && !allowedSchemas.Contains(filenameSchema))
+                    {
+                        result.Errors.Add(
+                            $"Model '{modelId}' has out-of-scope IFC file '{Path.GetFileName(fullPath)}' " +
+                            $"(schema '{filenameSchema}' is not declared in any referencing IDS file: [{string.Join(", ", allowedSchemas.OrderBy(s => s, StringComparer.Ordinal))}]). " +
+                            $"Run GenerateIfcModels to prune stale files.");
+                    }
 
                     var actualSchema = ReadIfcFileSchema(fullPath);
                     if (actualSchema is null)

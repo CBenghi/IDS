@@ -68,6 +68,8 @@ All canonical IFC models are generated deterministically from C# fixtures built 
 - Use `.WithDefaultPredefinedType(ctx)` on entities with optional `PredefinedType` so the default output preserves `$` and expands `.NOTDEFINED.` under `--expand-variations`.
 - Only target schemas where the tested IFC entities/attributes exist (`IFC2X3`, `IFC4`, `IFC4X3_ADD2`). Generated files are written as `<theme>/<stem>.<schema>.ifc` (or `<theme>/<stem>.<variation>.<schema>.ifc` when variations are expanded).
 
+> **Important**: `GenerateIfcModels` only emits `.ifc` files for schemas that are declared in at least one `.ids` file referencing that fixture's `ModelId` in [test-suite.json](test-suite.json) (`fixture.TargetSchemas ∩ ids_schemas`). A registered fixture with no matching entry in `test-suite.json` (or zero overlapping schemas because its referenced `.ids` files have not been generated yet via `CreateTestCases`) will fail `GenerateIfcModels` with an error. Always add the `test-suite.json` entry and run `CreateTestCases` before running `GenerateIfcModels`.
+
 ---
 
 ## 3. Registering tests in `test-suite.json`
@@ -101,7 +103,7 @@ Run the NUKE build wrapper from the repository root (or inside `RepositoryAutoma
 | --- | --- |
 | `CreateTestCases` | Generates `.ids` files from `scripts.md` and reports any extra/unscripted `.ids` files as HTML diffs. |
 | `GenerateIfcModels` | Generates `.ifc` models for each fixture's `TargetSchemas` intersected with its referencing `.ids` `ifcVersion` schemas, prunes stale out-of-scope `.ifc` files, and runs xBIM `AssertValid` on every file. Pass `--expand-variations` to generate all combinatorial variations. |
-| `ValidateTestSuite` | Validates `test-suite.json` against `test-suite.schema.json` and enforces that every `.ids` and `.ifc` file on disk is covered and valid. |
+| `ValidateTestSuite` | Validates `test-suite.json`, enforces that every `.ids` and `.ifc` file on disk is covered, rejects stale out-of-scope `.ifc` schema files, and ensures every executable test matches at least one `.ifc` file in its `.ids` `ifcVersion`. |
 | `AuditAllIdsFiles` | Runs `ValidateTestSuite`, IDS XML auditing, and invalid-IDS verification (also executed on every PR by `.github/workflows/check-test-cases.yml`). |
 
 Example full local workflow after adding or editing a test case:
