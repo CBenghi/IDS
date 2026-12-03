@@ -133,3 +133,11 @@ In addition to xBIM's built-in `AssertValid`, generated `.ifc` files can be vali
       --filter "classification/*" `
       --output-md bsi-validation-report.md
   ```
+- **Through the Validation Service API**: checks syntax, schema and header as well, and needs no other packages. Request a token from validate@buildingsmart.org:
+  ```powershell
+  $env:BSI_VALIDATION_API_TOKEN = "<token>"
+  python RepositoryAutomation/scripts/validate_bsi_ifc.py --api `
+    --filter "classification/*" `
+    --output-md bsi-validation-report.md
+  ```
+  The files are uploaded to `https://dev.validate.buildingsmart.org` (see `--api-url`), at most 10 at a time. The service accepts 10 uploads per hour per account by default; when that limit is reached the script waits until uploads are accepted again, so start with a small selection (`--filter`, `--limit`).

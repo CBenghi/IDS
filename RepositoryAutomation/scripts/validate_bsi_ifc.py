@@ -8,6 +8,11 @@ Usage (with uv):
         --rules-dir <path-to-ifc-gherkin-rules> \
         --filter "classification/*" \
         --output-md bsi-validation-report.md
+
+Or let the buildingSMART Validation Service do the checks through its API (no other packages needed):
+    BSI_VALIDATION_API_TOKEN=... python RepositoryAutomation/scripts/validate_bsi_ifc.py --api \
+        --filter "classification/*" \
+        --output-md bsi-validation-report.md
 """
 
 from __future__ import annotations
@@ -17,15 +22,21 @@ import base64
 import concurrent.futures
 import fnmatch
 import html
+import http.client
 import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
-from collections import defaultdict
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+from collections import defaultdict, deque
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 
 RULE_TYPE_TAGS = {
@@ -167,6 +178,196 @@ def validate_single_file(
                 pass
 
 
+# --- Validation Service API -------------------------------------------------------------------------
+
+API_PAGE_SIZE = 500  # the largest page the API returns
+API_CALL_TIMEOUT = 120  # seconds to wait for the answer to one call
+API_PAUSE = 60  # seconds to leave the API alone after a failed call, unless it says how long (Retry-After)
+API_ERRORS = (OSError, http.client.HTTPException)  # an error status, no connection or no complete answer
+# The API gives the severity as it is stored, before the service applies its allowlist: the same as a local run.
+API_SEVERITIES = {0: "NOT_APPLICABLE", 1: "EXECUTED", 2: "PASSED", 3: "WARNING", 4: "ERROR"}
+# Validation Service task type -> rule type of this script (None: not a gherkin rule, only reported with --rule-type ALL)
+API_TASK_TYPES = {
+    "PREREQ": "CRITICAL",
+    "NORMATIVE_IA": "IMPLEMENTER_AGREEMENT",
+    "NORMATIVE_IP": "INFORMAL_PROPOSITION",
+    "INDUSTRY": "INDUSTRY_PRACTICE",
+    "SYNTAX": None,
+    "HEADER_SYNTAX": None,
+    "SCHEMA": None,
+}
+
+
+class ApiClient:
+    """Every method makes its calls once: validate_with_api() decides when to try again after a failure."""
+
+    def __init__(self, base_url: str, token: str):
+        self.base_url = base_url.rstrip("/")
+        self.token = token
+
+    def request(self, path: str, data: bytes | None = None, content_type: str | None = None) -> Any:
+        headers = {"Authorization": f"Token {self.token}", "Accept": "application/json"}
+        if content_type:
+            headers["Content-Type"] = content_type
+        try:
+            with urllib.request.urlopen(
+                urllib.request.Request(self.base_url + path, data=data, headers=headers), timeout=API_CALL_TIMEOUT
+            ) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            if exc.code in (401, 403):
+                print(f"Error: the API refused the token (HTTP {exc.code})", file=sys.stderr)
+                raise SystemExit(2)
+            raise
+
+    def get_all(self, resource: str, **params: str) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        while True:
+            query = urllib.parse.urlencode({**params, "limit": API_PAGE_SIZE, "offset": len(rows)})
+            page = self.request(f"/{resource}?{query}")
+            rows.extend(page["results"])
+            if not page["results"] or len(rows) >= page["metadata"]["result_set"]["total"]:
+                return rows
+
+    def submit(self, path: Path) -> str:
+        boundary = uuid.uuid4().hex
+        body = (
+            f'--{boundary}\r\nContent-Disposition: form-data; name="file_name"\r\n\r\n{path.name}\r\n'
+            f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{path.name}"\r\n'
+            "Content-Type: application/octet-stream\r\n\r\n"
+        ).encode() + path.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
+        return self.request("/validationrequest", body, f"multipart/form-data; boundary={boundary}")["public_id"]
+
+    def fetch_finished(self, request_ids: Iterable[str]) -> list[dict[str, Any]]:
+        """Return the requests that are finished, each with its model and its outcomes.
+
+        A few calls for all requests together: the API also limits the number of GET requests per hour.
+        """
+        finished = {
+            r["public_id"]: r
+            for r in self.get_all("validationrequest", public_id=",".join(request_ids))
+            if r["status"] in ("COMPLETED", "FAILED")
+        }
+        if finished:
+            ids = ",".join(finished)
+            models = {m["public_id"]: m for m in self.get_all("model", request_public_id=ids)}
+            for request in finished.values():
+                request["model"] = models.get(request["model_public_id"]) or {}
+                request["outcomes"] = []
+            tasks = {t["public_id"]: t for t in self.get_all("validationtask", request_public_id=ids)}
+            for outcome in self.get_all("validationoutcome", request_public_id=ids):
+                task = tasks[outcome["validation_task_public_id"]]
+                finished[task["request_public_id"]]["outcomes"].append({**outcome, "task_type": task["type"]})
+        return list(finished.values())
+
+
+def pause_after(exc: Exception) -> int:
+    """Seconds to leave the API alone after a failed call: as long as it asks for (it does with HTTP 429), else a minute."""
+    asked = exc.headers.get("Retry-After") if isinstance(exc, urllib.error.HTTPError) else None
+    return max(1, int(asked)) if asked and asked.isdigit() else API_PAUSE
+
+
+def build_api_result(request: dict[str, Any], rel: str, rule_type: str) -> dict[str, Any]:
+    """Turn a request from fetch_finished() into the same structure as validate_single_file()."""
+    request_id = request["public_id"]
+    if request["status"] == "FAILED":
+        return {"file": rel, "status": "runner_error", "error": f"{request_id}: processing failed", "rules": []}
+    if not request["outcomes"]:
+        # the file type and virus check rejected the file: the service runs no other check then
+        return {"file": rel, "status": "runner_error", "error": f"{request_id}: the service did not check the file", "rules": []}
+
+    by_rule: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in request["outcomes"]:
+        task_type = row["task_type"]
+        if task_type not in API_TASK_TYPES or rule_type not in ("ALL", API_TASK_TYPES[task_type]):
+            continue
+        name = row["feature"] if API_TASK_TYPES[task_type] else f"IFC {task_type.lower().replace('_', ' ')}"
+        by_rule[name].append({**row, "severity": API_SEVERITIES[row["severity_in_db"]]})
+
+    header = request["model"].get("header_validation") or {}
+    if rule_type == "ALL" and "validation_errors" in header:
+        # the header policy has no outcomes: its findings are stored on the model, and only when that check has run
+        fields = header["validation_errors"]
+        by_rule["IFC header policy"] = [
+            {"severity": "ERROR", "outcome_code": "", "expected": None, "observed": f"invalid: {', '.join(fields)}"}
+            if fields else {"severity": "PASSED"}
+        ]
+
+    rules = []
+    for name, outcomes in sorted(by_rule.items()):
+        severities = {o["severity"] for o in outcomes}
+        if "ERROR" in severities:
+            status = "fail"
+        elif "WARNING" in severities:
+            status = "warning"
+        elif severities & {"EXECUTED", "PASSED"}:
+            status = "pass"
+        else:
+            status = "not_applicable"
+        rules.append({"feature": name, "location": "", "status": status, "outcomes": outcomes, "errors": []})
+    return {"file": rel, "status": "ok", "request": request_id, "rules": rules}
+
+
+def validate_with_api(files: list[Path], args: argparse.Namespace) -> list[dict[str, Any]]:
+    """Submit the files, with at most --max-pending in progress, and collect the results as they finish.
+
+    The loop never waits inside a call to the API: next_submit and next_poll hold when it may upload or ask again.
+    """
+    api = ApiClient(args.api_url, os.environ["BSI_VALIDATION_API_TOKEN"])
+    todo = deque(files)
+    pending: dict[str, tuple[str, float]] = {}  # request id -> (relative path, time of upload)
+    results: list[dict[str, Any]] = []
+    next_submit = next_poll = 0.0
+
+    def finish(result: dict[str, Any]) -> None:
+        results.append(result)
+        failing = sum(1 for r in result["rules"] if r["status"] == "fail")
+        print(f"[{len(results)}/{len(files)}] {result['file']} -> status={result['status']}, failing_rules={failing}", flush=True)
+
+    while todo or pending:
+        now = time.monotonic()
+        if todo and len(pending) < args.max_pending and now >= next_submit:
+            path = todo.popleft()
+            rel = path.relative_to(args.testcases_dir).as_posix()
+            try:
+                pending[api.submit(path)] = (rel, now)
+            except API_ERRORS as exc:
+                code = exc.code if isinstance(exc, urllib.error.HTTPError) else None  # None: no answer at all
+                if code in (429, 502, 503):
+                    # the upload limit is reached or the service is not running: nothing was stored, so the same file again
+                    wait = pause_after(exc)
+                    print(f"Upload not accepted yet ({exc}), next upload in {wait} s", flush=True)
+                    todo.appendleft(path)
+                    next_submit = now + wait
+                else:
+                    # not sent again: the API rejected the file, or the file may have arrived although the call failed
+                    detail = exc.read().decode("utf-8", "replace") if code else ""
+                    error = " ".join(f"upload failed: {exc} {detail}".split())[:300]
+                    finish({"file": rel, "status": "runner_error", "error": error, "rules": []})
+                    if code is None or code >= 500:
+                        next_submit = now + API_PAUSE  # the API has a problem: no burst of failing uploads
+            continue
+        if pending and now >= next_poll:
+            wait = args.poll_interval
+            try:
+                for request in api.fetch_finished(pending):
+                    rel, _ = pending.pop(request["public_id"])
+                    finish(build_api_result(request, rel, args.rule_type))
+            except API_ERRORS as exc:
+                wait = max(wait, pause_after(exc))
+                print(f"Status check failed ({exc}), next check in {wait} s", flush=True)
+            for request_id, (rel, since) in list(pending.items()):
+                if now - since > args.timeout:
+                    del pending[request_id]
+                    finish({"file": rel, "status": "timeout", "error": f"{request_id}: no result after {args.timeout}s", "rules": []})
+            next_poll = time.monotonic() + wait
+        time.sleep(0.5)  # until an upload or a status check may be due
+    return results
+
+
+# ----------------------------------------------------------------------------------------------------
+
+
 def index_fixture_locations(fixtures_dir: Path, repo_root: Path) -> dict[str, tuple[str, int]]:
     """Map model IDs (e.g. 'classification/wall_overrides_type_classification') to (rel_cs_path, line_no)."""
     index: dict[str, tuple[str, int]] = {}
@@ -232,7 +433,9 @@ def build_markdown_report(
                     code = o.get("outcome_code", "")
                     exp = o.get("expected")
                     obs = o.get("observed")
-                    sample_messages[fname] = f"{code}: expected={exp}, observed={obs}"[:180].replace("|", "/")
+                    # schema and syntax messages from the API span several lines, which would end the table row
+                    message = " ".join(f"{code}: expected={exp}, observed={obs}".split())
+                    sample_messages[fname] = message[:180].replace("|", "/")
 
     def format_rule_link(name: str) -> str:
         loc = rule_locations.get(name, "")
@@ -327,7 +530,12 @@ def build_markdown_report(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate generated IFC models using buildingSMART ifc-gherkin-rules.")
-    parser.add_argument("--rules-dir", required=True, type=Path, help="Path to cloned buildingSMART/ifc-gherkin-rules repo")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--rules-dir", type=Path, help="Path to cloned buildingSMART/ifc-gherkin-rules repo")
+    source.add_argument("--api", action="store_true", help="Use the Validation Service API (token in BSI_VALIDATION_API_TOKEN)")
+    parser.add_argument("--api-url", default="https://dev.validate.buildingsmart.org/api/v1", help="API: base URL")
+    parser.add_argument("--max-pending", type=int, default=10, help="API: maximum number of files in progress at the same time (1-100)")
+    parser.add_argument("--poll-interval", type=int, default=30, help="API: seconds between status checks")
     parser.add_argument(
         "--testcases-dir",
         type=Path,
@@ -337,15 +545,24 @@ def main() -> int:
     parser.add_argument("--filter", default="*", help="Glob filter on relative .ifc path (e.g. 'classification/*')")
     parser.add_argument("--schema", default="ALL", choices=["ALL", "IFC2X3", "IFC4", "IFC4X3_ADD2"])
     parser.add_argument("--rule-type", default="ALL", choices=list(RULE_TYPE_TAGS.keys()))
-    parser.add_argument("--max-outcomes", type=int, default=5)
-    parser.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 2))
-    parser.add_argument("--timeout", type=int, default=120, help="Per-file timeout in seconds")
+    parser.add_argument("--max-outcomes", type=int, default=5, help="Local: outcomes kept per rule (the API keeps up to 10)")
+    parser.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 2), help="Local: files validated at the same time")
+    parser.add_argument("--timeout", type=int, default=None, help="Per-file timeout in seconds (default: 120; with --api 3600 from the upload)")
     parser.add_argument("--limit", type=int, default=0, help="Optional cap on number of files to validate (0 = all)")
     parser.add_argument("--output-md", type=Path, default=None)
     parser.add_argument("--output-json", type=Path, default=None)
     args = parser.parse_args()
 
-    if not args.rules_dir.is_dir():
+    if args.timeout is None:
+        args.timeout = 3600 if args.api else 120
+    if args.api and not os.environ.get("BSI_VALIDATION_API_TOKEN"):
+        print("Error: BSI_VALIDATION_API_TOKEN is not set", file=sys.stderr)
+        return 2
+    if args.api and not 1 <= args.max_pending <= 100:
+        # the ids of all files in progress go into the URL of one status check: about 300 fit
+        print("Error: --max-pending must be between 1 and 100", file=sys.stderr)
+        return 2
+    if not args.api and not args.rules_dir.is_dir():
         print(f"Error: rules-dir not found: {args.rules_dir}", file=sys.stderr)
         return 2
 
@@ -362,32 +579,39 @@ def main() -> int:
     if args.limit > 0:
         matched = matched[: args.limit]
 
-    print(f"Validating {len(matched)} IFC file(s) with ifc-gherkin-rules (rule_type={args.rule_type}, workers={args.workers})...")
+    if args.api:
+        engine = f"the Validation Service API at {args.api_url} (rule_type={args.rule_type})"
+    else:
+        engine = f"ifc-gherkin-rules (rule_type={args.rule_type}, workers={args.workers})"
+    print(f"Validating {len(matched)} IFC file(s) with {engine}...")
     if not matched:
         print("No matching IFC files found.")
         return 0
 
     results: list[dict[str, Any]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {
-            pool.submit(
-                validate_single_file,
-                p,
-                args.testcases_dir,
-                args.rules_dir,
-                args.rule_type,
-                args.max_outcomes,
-                args.timeout,
-            ): p
-            for p in matched
-        }
-        completed = 0
-        for fut in concurrent.futures.as_completed(futures):
-            completed += 1
-            res = fut.result()
-            results.append(res)
-            fail_cnt = sum(1 for r in res.get("rules", []) if r["status"] in ("fail", "error"))
-            print(f"[{completed}/{len(matched)}] {res['file']} -> status={res['status']}, failing_rules={fail_cnt}")
+    if args.api:
+        results = validate_with_api(matched, args)
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futures = {
+                pool.submit(
+                    validate_single_file,
+                    p,
+                    args.testcases_dir,
+                    args.rules_dir,
+                    args.rule_type,
+                    args.max_outcomes,
+                    args.timeout,
+                ): p
+                for p in matched
+            }
+            completed = 0
+            for fut in concurrent.futures.as_completed(futures):
+                completed += 1
+                res = fut.result()
+                results.append(res)
+                fail_cnt = sum(1 for r in res.get("rules", []) if r["status"] in ("fail", "error"))
+                print(f"[{completed}/{len(matched)}] {res['file']} -> status={res['status']}, failing_rules={fail_cnt}")
 
     results.sort(key=lambda r: r["file"])
     repo_root = Path.cwd()
