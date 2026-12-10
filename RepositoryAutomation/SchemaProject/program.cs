@@ -23,7 +23,10 @@ class Program
 		Console.WriteLine("Hello IDS!");
 		var delete_ids_first = args.Any(x => x.Equals("--delete-ids-first"));
 		var validate_only = args.Any(x => x.Equals("--validate-only"));
-		var ok = validate_only ? ValidateOnly() : RegenIDS(delete_ids_first);
+		var update_certification_cases = args.Any(x => x.Equals("--update-certification-cases"));
+		var ok = validate_only ? ValidateOnly()
+			: update_certification_cases ? UpdateCertificationCases()
+			: RegenIDS(delete_ids_first);
 		Console.WriteLine("Done");
 		return ok ? 0 : 1;
 	}
@@ -49,7 +52,41 @@ class Program
 		var testCasesFolder = FindTestCasesFolder();
 		if (testCasesFolder is null)
 			return false;
-		return ValidateTestSuite(testCasesFolder);
+		if (!ValidateTestSuite(testCasesFolder))
+			return false;
+
+		// certification-cases.json is a derived artifact: it must match test-suite.json and the files on disk
+		var staleError = CertificationCases.CheckUpToDate(testCasesFolder);
+		if (staleError is not null)
+		{
+			Message($"Test suite error: {staleError}", ConsoleColor.Red);
+			return false;
+		}
+		Message($"{CertificationCases.FileName} is up to date.", ConsoleColor.Green);
+		return true;
+	}
+
+	private static bool UpdateCertificationCases()
+	{
+		var testCasesFolder = FindTestCasesFolder();
+		if (testCasesFolder is null)
+			return false;
+		if (!ValidateTestSuite(testCasesFolder))
+		{
+			Message($"{CertificationCases.FileName} not written: fix test-suite.json errors first.", ConsoleColor.Red);
+			return false;
+		}
+		return WriteCertificationCases(testCasesFolder);
+	}
+
+	private static bool WriteCertificationCases(DirectoryInfo testCasesFolder)
+	{
+		var changed = CertificationCases.Write(testCasesFolder, out var caseCount);
+		Message(changed
+			? $"{CertificationCases.FileName} updated: {caseCount} certification cases."
+			: $"{CertificationCases.FileName} unchanged: {caseCount} certification cases.",
+			ConsoleColor.Green);
+		return true;
 	}
 
 	private static bool ValidateTestSuite(DirectoryInfo testCasesFolder)
@@ -162,8 +199,11 @@ class Program
 			}
 		}
 
-		// Validate test-suite.json against generated IDS files and IFC fixtures
-		return ValidateTestSuite(testCasesFolder);
+		// Validate test-suite.json against generated IDS files and IFC fixtures,
+		// then refresh certification-cases.json (IDS ifcVersion changes alter the triplets)
+		if (!ValidateTestSuite(testCasesFolder))
+			return false;
+		return WriteCertificationCases(testCasesFolder);
 	}
 
 	internal static void Message(string v, ConsoleColor messageColor)

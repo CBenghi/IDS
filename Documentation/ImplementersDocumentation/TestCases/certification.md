@@ -14,6 +14,51 @@ The IDS Implementers Documentation test suite is designed to be **machine-readab
 
 ---
 
+## Pre-resolved cases: `certification-cases.json`
+
+Implementers who do not want to write the resolution logic below can consume [certification-cases.json](certification-cases.json) (schema: [certification-cases.schema.json](certification-cases.schema.json)). It is the output of the rules in this document applied to [test-suite.json](test-suite.json) and the files on disk: one entry per concrete execution, ready to run.
+
+```json
+{
+  "testId": "attribute/a_prohibited_facet_returns_the_opposite_of_a_required_facet",
+  "ids": "attribute/prohibited_name.ids",
+  "ifc": "attribute/wall_name_foobar.IFC4.ifc",
+  "ifcSchema": "IFC4",
+  "expected": "fail",
+  "description": "A prohibited facet returns the opposite of a required facet"
+}
+```
+
+- Paths are relative to the folder holding the file.
+- `expected` is `pass` or `fail` for an IFC check, or `invalid_ids` when IDS validation must reject the file. `invalid_ids` entries have no `ifc` or `ifcSchema`.
+- `not_applicable` outcomes, schemas outside the IDS `ifcVersion` and schemas with no file on disk produce no entry.
+
+A certification runner then reduces to:
+
+```python
+cases = json.loads((base_dir / "certification-cases.json").read_text(encoding="utf-8"))["cases"]
+for case in cases:
+    ids_path = base_dir / case["ids"]
+    if case["expected"] == "invalid_ids":
+        assert validate_ids(ids_path) is False, case["testId"]
+    else:
+        assert run_ids_checker(ids_path, base_dir / case["ifc"]) == case["expected"], (case["testId"], case["ifc"])
+```
+
+The file is generated, never edited by hand. The repository automation keeps it in step:
+
+| When | What updates it |
+| --- | --- |
+| IFC models are regenerated | `GenerateIfcModels` triggers `UpdateCertificationCases` |
+| IDS files are regenerated from `ids-definitions.md` | `CreateTestCases` |
+| `test-suite.json` is edited | run `.\RepositoryAutomation\build.ps1 UpdateCertificationCases` |
+
+`ValidateTestSuite` (part of `AuditAllIdsFiles`, run on every PR) fails if the committed file does not match what would be generated, so a stale file cannot be merged.
+
+The file always describes the IFC files currently on disk. After a local `GenerateIfcModels --expand-variations` run it lists every variation; the committed copy lists the baseline files.
+
+---
+
 ## Resolution & Execution Contract
 
 ### 1. Base directory

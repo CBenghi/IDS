@@ -174,18 +174,6 @@ class Build : NukeBuild
 			);
 		});
 
-	Target CreateTestCasesRenameSingleIfc => _ => _
-		.DependsOn(CleanSchemaProject)
-		.Executes(() =>
-		{
-			DotNetTasks.DotNetRun(s => s
-				.SetProjectFile(SchemaProjectFileName)
-				.SetConfiguration("Release")
-				.EnableNoLaunchProfile()
-				.SetApplicationArguments("--rename-single-ifc")
-			);
-		});
-
 	// private string IdsToolPath => Path.GetDirectoryName(ToolPathResolver.Get ("ids-tool.CommandLine", "tools/net8.0/ids-tool.dll"));
 
 	/// <summary>
@@ -305,6 +293,7 @@ class Build : NukeBuild
 	/// Generates deterministic multi-schema IFC test fixtures via IfcGenerator (Xbim.Essentials FluentModelBuilder).
 	/// </summary>
 	Target GenerateIfcModels => _ => _
+		.Triggers(UpdateCertificationCases)
 		.Executes(() =>
 		{
 			DotNetTasks.DotNetRun(s =>
@@ -318,7 +307,26 @@ class Build : NukeBuild
 		});
 
 	/// <summary>
-	/// Validates test-suite.json references, STEP FILE_SCHEMA headers, outcome rules, and ensures no uncovered IDS or IFC files exist.
+	/// Regenerates TestCases/certification-cases.json: the flat list of (IDS file, IFC file, expected outcome) triplets
+	/// resolved from test-suite.json and the files on disk, following the rules in certification.md.
+	/// Triggered automatically after <see cref="GenerateIfcModels"/>; <see cref="CreateTestCases"/> also refreshes it.
+	/// Run it manually after editing test-suite.json.
+	/// </summary>
+	Target UpdateCertificationCases => _ => _
+		.DependsOn(CleanSchemaProject)
+		.Executes(() =>
+		{
+			DotNetTasks.DotNetRun(s => s
+				.SetProjectFile(SchemaProjectFileName)
+				.SetConfiguration("Release")
+				.EnableNoLaunchProfile()
+				.SetApplicationArguments("--update-certification-cases")
+			);
+		});
+
+	/// <summary>
+	/// Validates test-suite.json references, STEP FILE_SCHEMA headers, outcome rules, ensures no uncovered IDS or IFC files exist,
+	/// and that certification-cases.json is up to date.
 	/// </summary>
 	Target ValidateTestSuite => _ => _
 		.AssuredAfterFailure()

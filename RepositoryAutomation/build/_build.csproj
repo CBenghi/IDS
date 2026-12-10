@@ -13,7 +13,7 @@
 
   <ItemGroup>
     <PackageReference Include="Nuke.Common" Version="9.0.4" />
-    <PackageDownload Include="ids-tool.CommandLine" Version="[1.0.124]" />
+    <PackageDownload Include="ids-tool.CommandLine" Version="[1.0.126]" />
     <PackageDownload Include="dotnet-xscgen" Version="[2.1.1182]" />
   </ItemGroup>
   

@@ -35,20 +35,25 @@ Attribute: ''LayerOn''
 Each code block commencing with ```` ``` ids ```` followed by a relative `.ids` path will be converted into an IDS XML file. The syntax within the [fenced code block](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-and-highlighting-code-blocks#fenced-code-blocks) is:
 
 ### Title
+
 The first line is always interpreted as the title of the IDS and the name of the specification included. This is a required line.
 
 ### Schemas
+
 If the following line is a sequence of `IFC2X3`, `IFC4`, and `IFC4X3_ADD2` tokens, in any order, it defines the `ifcVersion` schemas for the specification.
 This line is optional; when omitted, the default schemas of the IDS are `IFC2X3 IFC4 IFC4X3_ADD2`. Note that capitalization matters.
 
 ### Applicability cardinality
+
 If the following line is one of `Optional`, `Required`, or `Prohibited`, it defines the cardinality for the applicability of the IDS.
 This line is optional; when omitted, the default cardinality is `Required`. Capitalization matters.
 
 ### Applicability facets
+
 Each subsequent line is interpreted as an applicability facet until the `Requirements:` token is encountered.
 
 ### Requirements facets
+
 Once `Requirements:` has been found, each subsequent line is interpreted as a requirement facet.
 
 ---
@@ -58,11 +63,13 @@ Once `Requirements:` has been found, each subsequent line is interpreted as a re
 All canonical IFC models are generated deterministically from C# fixtures built on `Xbim.Essentials` (`Xbim.Ifc.Fluent` + `MemoryModel`) with stable GUIDs, fixed timestamps, portable `FILE_NAME` headers, and built-in `AssertValid` checks.
 
 ### Project layout
+
 - `RepositoryAutomation/IfcGenerator/Fixtures/` — Theme-organized fixture classes (`AttributeFixtures.cs`, `ClassificationFixtures.cs`, `EntityFixtures.cs`, `IdsFixtures.cs`, `MaterialFixtures.cs`, `PartOfFixtures.cs`, `PropertyFixtures.cs`, `RestrictionFixtures.cs`, `SharedFixtures.cs`, `ToleranceFixtures.cs`), registered in `Program.cs`.
 - `RepositoryAutomation/IfcGenerator/XbimFluentExtensions/` — Pure, schema-aware fluent extensions (`SpatialExtensions`, `RelationshipExtensions`, `PropertyExtensions`, `MaterialExtensions`, `ClassificationExtensions`) with no test-harness dependencies.
 - `RepositoryAutomation/IfcGenerator/VariantExtensions/` — Choice-point helpers (`VariantEntityExtensions`, `VariantPropertyExtensions`, `VariantMaterialExtensions`, `VariantClassificationExtensions`) that preserve exact 1:1 defaults when `ExpandVariations = false` and expand combinatorial IFC variations (e.g. `direct` vs `via_type`, `unset` vs `notdefined` `PredefinedType`, IFC2X3 vs IFC4+ classification/material structures, `*Usage` wrappers, multi-item sets, STEP21 real-literal and non-ASCII encodings) when `--expand-variations` is enabled.
 
 ### Minimal IFC context & conventions
+
 - Use `model.CreateMinimalSpatialStructure()` for standard element fixtures (creates `IfcProject` → `IfcSite` → `IfcBuilding` → `IfcBuildingStorey` with minimal SI units and no 3D geometric representation context).
 - Use `model.CreateMinimalProject()` when a test explicitly controls spatial containment, aggregation, nesting, or grouping (such as `partof/` negative tests).
 - Use `.WithDefaultPredefinedType(ctx)` on entities with optional `PredefinedType` so the default output preserves `$` and expands `.NOTDEFINED.` under `--expand-variations`.
@@ -77,6 +84,7 @@ All canonical IFC models are generated deterministically from C# fixtures built 
 Every `.ids` and `.ifc` file in `Documentation/ImplementersDocumentation/TestCases/` must be referenced by an entry in [test-suite.json](test-suite.json) — uncovered files or broken references are treated as hard validation errors.
 
 Add an entry under `"tests"` with:
+
 - a unique `"id"`,
 - `"ids"` — relative `.ids` path,
 - `"ifc"` — logical model stem matching the fixture's `ModelId` (e.g. `"shared/wall_minimal"`, which resolves on disk to `<ifc>.<schema>.ifc` or `<ifc>.<variation>.<schema>.ifc`),
@@ -91,7 +99,7 @@ Add an entry under `"tests"` with:
 
 Running the build targets requires the **.NET 8.0 and .NET 9.0 SDKs** (available for Windows, macOS, and Linux).
 
-Run the NUKE build wrapper from the repository root (or inside `RepositoryAutomation/`):
+Run the NUKE build wrapper from any folder inside the repository (paths below are relative to the root):
 
 - **Windows PowerShell**: `.\RepositoryAutomation\build.ps1 <Target>`
 - **Windows Command Prompt**: `RepositoryAutomation\build.cmd <Target>`
@@ -99,11 +107,14 @@ Run the NUKE build wrapper from the repository root (or inside `RepositoryAutoma
 
 ### Common targets
 
+The targets you need for test-case work are below. [RepositoryAutomation/README.md](../../../RepositoryAutomation/README.md) documents every target, the console apps and the GitHub workflows.
+
 | Target | Purpose |
 | --- | --- |
-| `CreateTestCases` | Generates `.ids` files from `ids-definitions.md` and reports any extra/unscripted `.ids` files as HTML diffs. |
-| `GenerateIfcModels` | Generates `.ifc` models for each fixture's `TargetSchemas` intersected with its referencing `.ids` `ifcVersion` schemas, prunes stale out-of-scope `.ifc` files, and runs xBIM `AssertValid` on every file. Pass `--expand-variations` to generate all combinatorial variations. |
-| `ValidateTestSuite` | Validates `test-suite.json`, enforces that every `.ids` and `.ifc` file on disk is covered, rejects stale out-of-scope `.ifc` schema files, and ensures every executable test matches at least one `.ifc` file in its `.ids` `ifcVersion`. |
+| `CreateTestCases` | Generates `.ids` files from `ids-definitions.md`, reports any extra/unscripted `.ids` files as HTML diffs, and refreshes [certification-cases.json](certification-cases.json). |
+| `GenerateIfcModels` | Generates `.ifc` models for each fixture's `TargetSchemas` intersected with its referencing `.ids` `ifcVersion` schemas, prunes stale out-of-scope `.ifc` files, and runs xBIM `AssertValid` on every file. Pass `--expand-variations` to generate all combinatorial variations. Triggers `UpdateCertificationCases` when done. |
+| `UpdateCertificationCases` | Regenerates [certification-cases.json](certification-cases.json), the resolved IDS/IFC/expected triplets described in [certification.md](certification.md). Run it after editing `test-suite.json`. |
+| `ValidateTestSuite` | Validates `test-suite.json`, enforces that every `.ids` and `.ifc` file on disk is covered, rejects stale out-of-scope `.ifc` schema files, ensures every executable test matches at least one `.ifc` file in its `.ids` `ifcVersion`, and fails if `certification-cases.json` is out of date. |
 | `AuditAllIdsFiles` | Runs `ValidateTestSuite`, IDS XML auditing, and invalid-IDS verification (also executed on every PR by `.github/workflows/check-test-cases.yml`). |
 
 Example full local workflow after adding or editing a test case:
@@ -115,6 +126,7 @@ Example full local workflow after adding or editing a test case:
 ```
 
 ### Converting an existing `.ids` file to `ids-definitions.md` syntax
+
 If you drop an unscripted `.ids` file into a theme subfolder and run `CreateTestCases`, the output prints an `Extra IDS report generated:` HTML file containing the converted scripting syntax and any diff against your original `.ids`, which you can paste into [ids-definitions.md](ids-definitions.md).
 
 ---
@@ -125,6 +137,7 @@ In addition to xBIM's built-in `AssertValid`, generated `.ifc` files can be vali
 
 - **On GitHub Actions**: Manually trigger the **validate-ifc-bsi** workflow (`.github/workflows/validate-ifc-bsi.yml`) from the **Actions** tab, choosing a `theme` (or `all`), `schema`, `rule_type`, and optional `expand_variations`. A grouped Markdown report with clickable links to each bSI rule definition is published to the workflow summary and uploaded as an artifact.
 - **Locally** (requires [`uv`](https://docs.astral.sh/uv/)):
+
   ```powershell
   git clone --depth 1 --recurse-submodules https://github.com/buildingSMART/ifc-gherkin-rules.git /tmp/ifc-gherkin-rules
   uv run --python 3.12 --with-requirements /tmp/ifc-gherkin-rules/requirements.txt --with ifcopenshell `
